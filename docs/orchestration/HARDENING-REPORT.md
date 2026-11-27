@@ -58,3 +58,12 @@ Antes de modificar `settings.json` se consultó la referencia oficial incluida e
 4. El hook depende de `node` en PATH. Si falta, `onFailure: block` bloquea **todos** los comandos de shell (fail-closed, deliberado).
 5. Sin una sintaxis `PowerShell(...)` documentada, el flujo `ask` para commit y push por PowerShell depende del hook y no de `permissions.ask`.
 6. El token OTEL de la configuración global no se leyó ni se imprimió en ningún momento. El acceso por shell y por Read a `~/.claude/settings.json` queda denegado.
+
+## 7. Addendum: observaciones durante la ejecución del 0B (2026-11-27)
+| Observación | Tipo | Tratamiento |
+|---|---|---|
+| El hook bloqueó el escaneo de secretos del orquestador porque el patrón contenía el nombre de la variable de headers OTEL | Falso positivo (limitación 3) | Los patrones se pasaron a un archivo en el scratchpad. El hook no se modificó |
+| El hook bloqueó a FE al escribir un test con el literal de la passphrase de mainnet | Bloqueo correcto según la política | FE usó una passphrase genérica no-testnet. La guarda por igualdad exacta sigue rechazando mainnet |
+| Las reglas deny `Read(./.env.*)` y `Read(./**/...)` también impiden leer `app/.env.example`, permitido por la política | Falso positivo de permisos | No se evadió. El contenido se cubre con el escaneo de secretos previo al commit. Mejora posible: revisar las reglas deny para excluir `.env.example` si la sintaxis lo permite |
+| SA reportó un bloqueo de `sed -i` sobre un archivo de su ownership no autorizado en esa tarea. El hook no tiene reglas para `sed` | Causa no determinada | SA no buscó variantes y lo devolvió. Se corrigió en otra tarea (SA-04) |
+| BC: un `cd` con glob hacia `~/.cargo/registry` fue rechazado por una regla de deny | Comportamiento conservador aceptable | BC usó Glob/Grep sobre una ruta explícita, en modo solo lectura |

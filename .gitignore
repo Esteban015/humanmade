@@ -8,6 +8,10 @@
 *.p12
 *.pfx
 *.keystore
+*.keystore.json
+*.secret
+*.seed
+*mnemonic*
 secrets/
 **/identity/*.toml
 .stellar/
