@@ -1,6 +1,6 @@
 # HumanMade: arquitectura P0 (INC0B-SA-02)
 
-Fecha: 2026-11-27. Estado: propuesta para G1. Solo testnet. Reutilización de componentes: ver `COMPONENT-REUSE.md` (no se repite). Decisión de stack: `ADR-001-STELLAR-STACK.md`. Modelo de datos y TTL: `DATA-MODEL.md`. Interfaz del contrato (fuente de verdad para BC y FE): `CONTRACT-INTERFACE.md` v0.2 FROZEN (ronda de corrección INC0B-SA-03: hallazgos SEC/QA incorporados).
+Fecha: 2026-11-27. Estado: propuesta para G1. Solo testnet. Reutilización de componentes: ver `COMPONENT-REUSE.md` (no se repite). Decisión de stack: `ADR-001-STELLAR-STACK.md`. Modelo de datos y TTL: `DATA-MODEL.md`. Interfaz del contrato (fuente de verdad para BC y FE): `CONTRACT-INTERFACE.md` v0.2.1 FROZEN (ronda de corrección INC0B-SA-03: hallazgos SEC/QA incorporados).
 Etiquetas: **[E]** evidencia (skill `stellar-dev:smart-contracts`, escrita contra protocolo 29, sin verificar aún contra SDK 30), **[H]** hipótesis, **[R]** recomendación.
 
 ## 1. Componentes
@@ -72,7 +72,7 @@ Notación: `FE` navegador, `W` wallet, `C` contrato, `RPC`. Toda escritura = `si
 | 5 | Publicar | FE+C | `publish_terms(owner, work_id, expected_version=current_version+1, terms_hash, price, terms_uri="")` -> `version`; la obra pasa a estar listada. `StaleVersion` si el doble clic/otra pestaña ya publicó | si (3) |
 | 6 | Conectar wallet comprador | FE+W | Igual que 1 con otra cuenta; bloquear si `buyer == work.owner` | no |
 | 7 | Seleccionar publicación | FE+C | `list_listings(start, limit<=20)` (paginado por id, páginas pueden venir con huecos; CONTRACT-INTERFACE §5.2) y `get_listing(work_id)`; lectura por simulate, sin firma | no |
-| 8 | Aceptar versión | FE | Checkbox "acepto vN, hash..., precio..."; fija `terms_version`, `expected_price`, `expected_terms_hash` en memoria; recomputa y verifica el JSON (**obligatorio**: pago deshabilitado si no coincide, §10.1 de la interfaz). Alcance IA mostrado = `terms.ai_training_allowed`, no `work.consent` | no |
+| 8 | Aceptar versión | FE | Checkbox "acepto vN, hash..., precio..."; fija `terms_version`, `expected_price`, `expected_terms_hash` en memoria; recomputa y verifica el JSON (**obligatorio**: pago deshabilitado si no coincide, §10.1 de la interfaz). Alcance IA mostrado = `terms.ai_training_allowed`, no `work.consent_ai_training_allowed` | no |
 | 9-10 | Pagar; creador recibe | FE+W+C+SAC | Precheck de fondos `price + fee + 2 XLM` (interfaz §10.3), luego `purchase(buyer, work_id, terms_version, expected_price, expected_terms_hash)`: valida, escribe licencia y `token.transfer(buyer -> owner, price)` en la misma invocación | si (4) |
 | 11 | Licencia registrada | C | Misma tx que 9-10 (atomicidad: no hay licencia sin pago ni pago sin licencia) | (4) |
 | 12 | Consultar resultado | FE+C | `licenses_of_buyer(buyer, start, limit)`, `licenses_of_work`/`works_of_owner` (paginados, con `*_count`), `get_license` | no |
@@ -133,5 +133,5 @@ Detalle de comandos: `COMPONENT-REUSE.md` §5 (corregido para constructor). Secu
 - Índices por clave de elemento + contador, paginados (<= 20): `purchase` es O(1) con N licencias. Pendiente de medir (C13): lecturas por tx de `list_listings` con 20 ids (~41 entradas [H]). Páginas de `list_listings` con huecos por spam (SEC-03), sin moderación.
 - Sin verificación on-chain de que el `terms_hash` corresponde al JSON: confianza en el cliente; mitigado por reconstrucción pública.
 - Skill escrita contra SDK 29; BC debe validar las APIs en SDK 30 al compilar (verificación obligatoria, CONTRACT-INTERFACE §8.5).
-- Consentimiento mutable (`declare_consent` repetible): la fuente de verdad del alcance es `terms.ai_training_allowed` / `License`, no `Work.consent` (interfaz §10.5).
+- Consentimiento mutable (`declare_consent` repetible): la fuente de verdad del alcance es `terms.ai_training_allowed` / `License`, no el consentimiento actual de `Work` (interfaz §10.5).
 - Códigos `Error(Contract, #n)` colisionan entre HumanMade y el SAC; el FE mapea según el contrato emisor (interfaz §10.3).

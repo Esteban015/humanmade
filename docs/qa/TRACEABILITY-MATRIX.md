@@ -1,6 +1,6 @@
 # HumanMade: matriz de trazabilidad P0 (INC0B-QA-01)
 
-Fecha: 2026-11-27. Casos: `TEST-CASES.md`. Estrategia: `TEST-STRATEGY.md`. Estado: todos los TC **pendientes** (diseño). Gate = gate donde el TC aporta evidencia obligatoria por primera vez; los TC prioridad C se re-ejecutan en G5 (R-full). Nivel: UC, IC, FE, E2E, MAN, TN, REV.
+Fecha: 2026-11-27. Casos: `TEST-CASES.md`. Estrategia: `TEST-STRATEGY.md`. Estado: los 63 TC aplicables al contrato fueron ejecutados/mapeados en INC1-QA-02 (§E.1, reporte `INC1-TEST-REPORT.md`); el resto sigue **pendiente** (FE, E2E, testnet, proceso). Gate = gate donde el TC aporta evidencia obligatoria por primera vez; los TC prioridad C se re-ejecutan en G5 (R-full). Nivel: UC, IC, FE, E2E, MAN, TN, REV.
 
 ## A. US -> criterio -> TC -> nivel -> gate
 
@@ -62,7 +62,7 @@ Cobertura: US-01..US-18 = 18/18 con al menos un TC. Transversales: accesibilidad
 | 6 | Licencias no se revocan | TC-25 (ninguna API de escritura/borrado), TC-24 (legible tras publicar) | `set_active(false)` P1: repetir TC-24 si se implementa | REV, IC | G2 |
 | 7 | No afirmar autoría ni control de usos | TC-52, TC-70 (aviso visible, ausencia de lenguaje de "propiedad/prueba de autoría" en la UI: revisión de texto) | — | FE, E2E, REV | G4 |
 
-Errores del contrato (§3) -> TC: 1 WorkNotFound (TC-06, 11, 15, 30); 2 LicenseNotFound (TC-23, 30); 3 DuplicateContent (TC-02); 4 InvalidPrice (TC-10); 5 ConsentRequired (TC-06, 09, 11); 6 NotOwner (TC-06, 07, 11); 7 NotPublished (TC-09, 15, 28); 8 WorkInactive (solo con `set_active`, P1: sin TC mientras no exista; ver QA-06); 9 SelfPurchase (TC-16); 10 VersionMismatch (TC-17, 18); 11 PriceMismatch (TC-19); 12 TermsHashMismatch (TC-20); 13 AlreadyLicensed (TC-21); 14 InvalidInput (TC-03, 11); 15 TooManyVersions (TC-12); 16 VersionNotFound (TC-28).
+Errores del contrato (§3) -> TC (lista v0.1; la vigente con 17 errores está en §E.5): 1 WorkNotFound (TC-06, 11, 15, 30); 2 LicenseNotFound (TC-23, 30); 3 DuplicateContent (TC-02); 4 InvalidPrice (TC-10); 5 ConsentRequired (TC-06, 09, 11); 6 NotOwner (TC-06, 07, 11); 7 NotPublished (TC-09, 15, 28); 8 WorkInactive (solo con `set_active`, P1: sin TC mientras no exista; ver QA-06); 9 SelfPurchase (TC-16); 10 VersionMismatch (TC-17, 18); 11 PriceMismatch (TC-19); 12 TermsHashMismatch (TC-20); 13 AlreadyLicensed (TC-21); 14 InvalidInput (TC-03, 11); 15 TooManyVersions (TC-12); 16 VersionNotFound (TC-28).
 
 Invariantes DATA-MODEL §4: 1-6 en TC-31 (6 además en TC-14/TC-82).
 
@@ -79,7 +79,7 @@ Severidad: Crítica/Alta/Media/Baja/Info. **No se encontraron defectos Críticos
 | QA-05 | Baja | US-09 ("menos comisión si el contrato la define") vs CONTRACT-INTERFACE §8.3 | v0.1 no tiene comisión; el criterio deja oráculo abierto | TC-14/TC-82 usan `ΔA == +price` exacto | PR | Fijar en US-09: sin comisión en P0; saldo de C sube exactamente el precio |
 | QA-06 | Baja | CONTRACT-INTERFACE §8.2 ("los 16 errores alcanzables") y §5 | `WorkInactive` solo es alcanzable con `set_active` (P1); `VersionNotFound` en `purchase` es inalcanzable (solo por `get_terms`); no se define `get_terms` para `version = 0` o > `current_version` | TC-28; cobertura "16 errores" no verificable en P0 | SA | Corregir a 15 alcanzables sin P1 (o declarar `WorkInactive` fuera de G2); definir `get_terms(…, 0)` |
 | QA-07 | Media | CONTRACT-INTERFACE §5 `list_listings` | `limit > 50` indefinido (clamp, panic o error; devuelve `Vec`, no `Result`); `start = 0` (ids desde 1) y huecos sin definir; sin paginación declarada de cara al FE | TC-28 no tiene oráculo para `limit=60` | SA | Definir comportamiento (clamp a 50 recomendado) en v0.1.1 **antes** de que BC implemente (interfaz congelada para Inc 1) |
-| QA-08 | Media | `Listing{work, terms}`, `declare_consent` repetible | Tras re-declarar consentimiento, `work.consent.ai_training_allowed` puede diferir de `terms.ai_training_allowed` de la versión vigente; US-07 pide mostrar "alcance de uso" sin decir de dónde | TC-56 | SA, FE | Definir que la UI y las pruebas usan `terms.ai_training_allowed` de la versión vigente (la licencia copia ese valor) |
+| QA-08 | Media | `Listing{work, terms}`, `declare_consent` repetible | Tras re-declarar consentimiento, `work.consent_ai_training_allowed` (v0.2.1) puede diferir de `terms.ai_training_allowed` de la versión vigente; US-07 pide mostrar "alcance de uso" sin decir de dónde | TC-56 | SA, FE | Definir que la UI y las pruebas usan `terms.ai_training_allowed` de la versión vigente (la licencia copia ese valor) |
 | QA-09 | Info | US-13 vs diseño | `PriceMismatch` y `TermsHashMismatch` no son alcanzables por la UI (el precio solo cambia con una versión nueva, que dispara `VersionMismatch`): solo se prueban directo contra el contrato | TC-19, TC-20, TC-84 son UC/IC/TN, no E2E | QA | Sin acción de diseño; documentado |
 | QA-10 | Media | CONTRACT-INTERFACE §5.1 [H] | La cadena de auth buyer -> contrato -> SAC (la firma de B cubre la sub-invocación `transfer`) está marcada como hipótesis y la skill es de SDK 29 | Riesgo de que TC-26/TC-27(d) o TC-82 fallen en G2/G3 | BC | Cubierto por TC-26, TC-27 y confirmación real TC-82/TC-85; no avanzar G2 sin ellos |
 | QA-11 | Baja | ARCHITECTURE §1, SETUP §4 | SAC de XLM `CDLZFC3S...GYSC` "derivado localmente, falta confirmar on-chain" | TC-80 | BC | Confirmar en TC-80 y registrar en `testnet.json` |
@@ -93,3 +93,177 @@ Severidad: Crítica/Alta/Media/Baja/Info. **No se encontraron defectos Críticos
 - Condiciones recomendadas antes de que BC inicie el Inc 1: resolver QA-06 y QA-07 en una v0.1.1 (afectan la interfaz). Antes de G4: QA-01, QA-02, QA-03, QA-08. Ninguna bloquea el veredicto QA de **diseño** de G1.
 - Este veredicto no cubre SEC (threat model) ni el estado del entorno (Rust, Stellar CLI), que G1 evalúa por separado.
 - P1 (US-20..US-23) fuera del alcance de esta matriz; si se implementa `set_active`, agregar TC para regla 6 y `WorkInactive`.
+
+## C-bis. Estado de los defectos de testeabilidad tras interfaz v0.2 y PR-03 (INC1-QA-01)
+
+Solo se reclasifica lo que los artefactos ya corrigieron (revisado leyendo `CONTRACT-INTERFACE.md` v0.2 y `USER-STORIES.md`); la verificación en código llega en INC1-QA-02 y G3/G4.
+
+| ID | Estado | Base |
+|---|---|---|
+| QA-01 | Cerrado en diseño; verificación pendiente (TC-82, TC-69) | §10.4 (eventos + `License.ledger`), US-10/US-12 acotadas |
+| QA-03 | Cerrado en diseño; verificación pendiente (TC-86, TC-112) | §10.3 fórmula `price+fee+RESERVE_MARGIN` y detección por emisor; el código real del SAC sigue [H] |
+| QA-04 | Cerrado | US-14/US-15: fee solo si la tx se aplicó; ΔB == 0 si falla en simulación (oráculos de TC-23, 83, 84, 86 alineados) |
+| QA-05 | Cerrado | US-09: sin comisión en P0, ΔA == +price (TC-14, TC-82 alineados) |
+| QA-06 | Cerrado en diseño | §8.2: 16 errores alcanzables, `get_terms` definido (TC-111); `WorkInactive` fuera de Inc 1 |
+| QA-07 | Cerrado en diseño | §5.2 clamp a `MAX_PAGE=20` (TC-103..106) |
+| QA-08 | Cerrado en diseño (v0.2.1) | §10.5 fuente = `terms.ai_training_allowed`; `Work.consent_declared_at`/`consent_ai_training_allowed` son informativos (TC-05, 56, 110, 115 alineados) |
+| QA-10 | Abierto (hipótesis) | Cadena de auth buyer -> SAC: TC-26, TC-27(d), TC-125 en INC1-QA-02 y TC-82/85 en G3 |
+| QA-14 | **Cerrado: criterio confirmado por QA** | TC-72: 0 violaciones axe `critical`/`serious` con tags WCAG 2.0/2.1 A y AA en cada pantalla del flujo, teclado y `aria-live`. Pendiente de PR: quitar "propuesta, a confirmar" del texto de US-17; QA agrega `@axe-core/playwright` a `e2e/` |
+| QA-02, 09, 11, 12, 13, 15 | Sin cambio | No dependen de v0.2 |
+
+## E. Cobertura Inc 1: clasificación de aplicabilidad y matriz TC -> test Rust esperado
+
+Estado tras la revalidacion INC1-QA-04 (2026-11-27, `cargo test --workspace`: **75 passed / 0 failed / 0 ignored**; `lib.rs` sin cambios, `test.rs` sha256 `b4e8ea2d...e9be`): **PASS 62** (54 completos + 8 parciales), **FAIL 0**, **BLOCKED 0**, **NOT RUN 1** (TC-124, limitacion del test env, cubierta en TN TC-87). Antes (INC1-QA-02, 59 tests): PASS 54, NOT RUN 9. Los nombres de test son los **reales** de `contracts/license-registry/src/test.rs` (`modulo::test`). "PASS (parcial)" = el test pasa pero no cubre todos los pasos del TC (nota e ID de defecto). Evidencia: `INC1-TEST-REPORT.md` (la salida de `cargo test` es unica para toda la suite).
+
+### E.1 Aplicables al contrato en el Inc 1 (63): UC / IC / REV
+
+| TC | Prio | Nivel | Test Rust real (mapeo INC1-QA-02) | Notas | Estado |
+|---|---|---|---|---|---|
+| TC-01 | C | UC | register::valid_registration_stores_work_index_and_event | campos nuevos `owner_seq`, evento. | PASS |
+| TC-02 | C | UC | register::duplicate_content_same_owner_rejected_other_owner_allowed |  | PASS |
+| TC-03 | A | UC | register::invalid_inputs_rejected, register::boundary_lengths_accepted | bytes, multibyte, hash cero. falta multibyte; I1-QA-10 | PASS (parcial) |
+| TC-04 | C | UC | auth::register_work_requires_exact_owner_auth | sin auth, auth de X y auth exacta; error exacto `Error(Context, InvalidAction)`. Revalidado INC1-QA-04 | PASS |
+| TC-05 | A | UC | consent::declare_consent_by_owner_and_event, consent::consent_is_repeatable |  | PASS |
+| TC-06 | C | UC | consent::rights_not_declared_rejected, consent::consent_unknown_work, consent::third_party_cannot_declare_consent | 5, 1, 6. | PASS |
+| TC-07 | C | UC | auth::publish_terms_requires_exact_owner_auth, auth::declare_consent_requires_exact_owner_auth, consent::third_party_cannot_declare_consent, publish::only_owner_can_publish | auth de X y exacta, error exacto, estado intacto; (c) `NotOwner`. Revalidado INC1-QA-04 | PASS |
+| TC-08 | C | UC | publish::publish_v1_v2_with_snapshot_event_and_listing | con `expected_version`. | PASS |
+| TC-09 | C | UC | publish::publish_requires_work_and_consent | codigo 5 exacto; no-efecto no verificado; I1-QA-05 | PASS (parcial) |
+| TC-10 | C | UC | publish::price_must_be_positive | 0, -1, MIN, 1, MAX. | PASS |
+| TC-11 | A | UC | gaps::tc11_publish_terms_validation_order | precedencias NotOwner, WorkNotFound, ConsentRequired, InvalidPrice, InvalidInput con no-efecto. Revalidado INC1-QA-04 | PASS |
+| TC-12 | A | UC | publish::too_many_versions |  | PASS |
+| TC-13 | C | UC | publish::publish_v1_v2_with_snapshot_event_and_listing, purchase::previous_licenses_immutable_after_new_version |  | PASS |
+| TC-14 | C | IC | purchase::valid_purchase_pays_exact_amount_and_stores_license | ΔA == +P, ΔB == -P. saldos A, B y contrato (0) exactos | PASS |
+| TC-15 | C | IC | purchase::self_purchase_not_published_and_unknown_work | caso (b) consentimiento sin publicar no distinto; I1-QA-05 | PASS (parcial) |
+| TC-16 | C | IC | purchase::self_purchase_not_published_and_unknown_work, gaps::tc117_purchase_validation_order | precedencia (b) SelfPurchase antes de VersionMismatch cubierta en `tc117`. Revalidado INC1-QA-04 | PASS |
+| TC-17 | C | IC | purchase::new_version_after_buyer_accepted_v1_gives_version_mismatch |  | PASS |
+| TC-18 | A | IC | purchase::wrong_price_version_hash_rejected_without_charge |  | PASS |
+| TC-19 | C | IC | purchase::wrong_price_version_hash_rejected_without_charge | P±1, 0, -1. P-1, P+1, 0, -1, -P | PASS |
+| TC-20 | C | IC | purchase::wrong_price_version_hash_rejected_without_charge | falta 1 bit y ceros (sonda QA: ceros ok); I1-QA-05 | PASS (parcial) |
+| TC-21 | C | IC | purchase::duplicate_purchase_rejected_but_new_version_allowed |  | PASS |
+| TC-22 | C | IC | purchase::duplicate_purchase_rejected_but_new_version_allowed |  | PASS |
+| TC-23 | C | IC | gaps::purchase_without_funds_fails_with_same_error_as_direct_sac_transfer, purchase::insufficient_funds_fails_without_license_or_balance_change | error de `purchase` == error del `transfer` directo (oraculo reescrito); sin licencia, saldos y evento intactos. Revalidado INC1-QA-04 | PASS |
+| TC-23b | A | IC | purchase::failed_purchase_leaves_counters_aligned_for_next_one, purchase::auth_subject_is_buyer_with_transfer_sub_invocation | saldo exacto P -> B queda en 0 | PASS |
+| TC-24 | C | IC | purchase::previous_licenses_immutable_after_new_version |  | PASS |
+| TC-25 | C | REV | REV `lib.rs` | checklist §5. `License` solo se escribe en `lib.rs:449` (`purchase`), `Terms` solo en `lib.rs:375` (`publish_terms`); sin `remove(` | PASS |
+| TC-26 | C | IC | auth::purchase_with_exact_tree_including_sac_transfer_succeeds | Auth NM. | PASS |
+| TC-27 | C | IC | auth::purchase_signed_by_someone_else_is_rejected, auth::purchase_without_any_auth_is_rejected_with_auth_error, auth::purchase_auth_bound_to_work_id, auth::purchase_auth_bound_to_expected_price, auth::purchase_without_sac_sub_invocation_auth_is_rejected, auth::purchase_signed_only_by_owner_is_rejected | (a)-(d) con error de auth exacto y no-efecto; (c) caso limpio por `work_id` y por precio (auth antes que validacion). Revalidado INC1-QA-04 | PASS |
+| TC-28 | A | UC | publish::get_terms_bounds_and_listing_errors, register::get_work_not_found, init::constructor_stores_config_and_zero_counters, pagination::list_listings_* |  | PASS |
+| TC-29 | A | UC | ttl::writes_extend_ttl_to_90_days, ttl::subsequent_writes_re_extend_when_below_threshold, ttl::extend_is_noop_above_threshold, ttl::queries_do_not_extend_ttl, ttl::bump_instance_extends_instance | [H] API `get_ttl`. | PASS |
+| TC-30 | A | UC | ttl::bump_unknown_entries_fail |  | PASS |
+| TC-31 | C | IC | gaps::tc31_full_invariant_sequence, purchase::data_model_invariants_hold_after_several_purchases | 3 obras, 3 versiones, re-declaraciones, 5 compras invalidas y duplicada, bump; invariantes 1-9 y conservacion de saldos tras cada fase. Revalidado INC1-QA-04 | PASS |
+| TC-32 | A | UC | init::constructor_stores_config_and_zero_counters, init::constructor_accepts_no_admin, init::constructor_cannot_be_called_again |  | PASS |
+| TC-33 | A | UC | register::valid_registration_*, consent::declare_consent_by_owner_and_event, publish::publish_v1_v2_*, purchase::valid_purchase_* | orden de topics. esperado construido con las mismas structs del contrato (no independiente); I1-QA-09 | PASS (parcial) |
+| TC-34 | A | IC | gaps::purchase_at_i128_max_price_fails_cleanly_for_lack_of_funds | error == error del SAC directo, saldos y contadores intactos. Revalidado INC1-QA-04 | PASS |
+| TC-100 | C | UC | publish::stale_version_rejected_and_does_not_consume_version | falta `u32::MAX`, `get_terms(1,2)`, evento; I1-QA-10 | PASS (parcial) |
+| TC-101 | C | UC | publish::stale_version_rejected_and_does_not_consume_version |  | PASS |
+| TC-102 | A | UC | gaps::tc102_stale_version_is_the_last_validation | TooManyVersions antes de StaleVersion (33, 99, 1, 0), InvalidPrice, InvalidInput, ConsentRequired y por ultimo StaleVersion. Revalidado INC1-QA-04 | PASS |
+| TC-103 | A | UC | pagination::works_of_owner_limit_clamp_and_ranges, pagination::licenses_indexes_paginate_and_clamp | 3 índices. | PASS |
+| TC-104 | A | UC | pagination::works_of_owner_limit_clamp_and_ranges, pagination::licenses_indexes_paginate_and_clamp |  | PASS |
+| TC-105 | A | UC | pagination::works_of_owner_limit_clamp_and_ranges, pagination::licenses_indexes_paginate_and_clamp |  | PASS |
+| TC-106 | A | UC | pagination::list_listings_skips_gaps_and_handles_start_zero, pagination::list_listings_clamps_to_20 |  | PASS |
+| TC-107 | A | UC | register::*, purchase::*, pagination::* |  | PASS |
+| TC-108 | C | UC | register::valid_registration_*, register::duplicate_content_*, purchase::data_model_invariants_* |  | PASS |
+| TC-109 | C | IC | purchase::duplicate_purchase_rejected_but_new_version_allowed, purchase::data_model_invariants_hold_after_several_purchases |  | PASS |
+| TC-110 | C | IC | gaps::license_copies_ai_flag_and_declared_at_from_accepted_version_not_from_work, purchase::valid_purchase_pays_exact_amount_and_stores_license | t1<t2<t3, re-declaracion sin v2, compra de v1: licencia ai=true y declared_at=t1 con `Work` en t2/false. Mutantes M1 y M2 mueren. No asierta la v2/licencia 2 (menor). Revalidado INC1-QA-04 | PASS |
+| TC-111 | A | UC | publish::get_terms_bounds_and_listing_errors |  | PASS |
+| TC-112 | C | IC | gaps::purchase_without_funds_fails_with_same_error_as_direct_sac_transfer, purchase::insufficient_funds_error_code_observed_in_test_env, purchase::new_version_after_buyer_accepted_v1_gives_version_mismatch | igualdad asertada, colision #10 observada y documentada; control VersionMismatch con fondos. Revalidado INC1-QA-04 | PASS |
+| TC-113 | A | UC | ttl::bump_work_extends_work_terms_and_index_entries, ttl::bump_license_extends_license_and_index_entries, ttl::bump_work_without_versions_or_licenses_succeeds | [H] API `get_ttl`. `bump_work` no verifica `WorkLicenseCount`; `bump_license` sin auth no probado; I1-QA-10 | PASS (parcial) |
+| TC-114 | A | IC | gaps::tc114_purchase_touches_constant_number_of_entries | `cost_estimate().resources()`: (lecturas, escrituras) identicas con 0, 10 y 50 licencias previas. Revalidado INC1-QA-04 | PASS |
+| TC-115 | C | UC | consent::rights_not_declared_preserves_previous_consent, consent::consent_is_repeatable |  | PASS |
+| TC-116 | C | IC | purchase::failed_purchase_leaves_counters_aligned_for_next_one |  | PASS |
+| TC-117 | A | IC | gaps::tc117_purchase_validation_order | casos (a)-(f) y (b2) con no-efecto y sin cobro. Revalidado INC1-QA-04 | PASS |
+| TC-118 | A | UC | gaps::tc118_register_work_validation_order | InvalidInput antes de DuplicateContent. Revalidado INC1-QA-04 | PASS |
+| TC-119 | A | UC | publish::invalid_hash_and_uri_rejected | falta titulo/descripcion vacios (sonda QA: aceptados); I1-QA-10 | PASS (parcial) |
+| TC-120 | C | IC | auth::replay_with_identical_auth_is_rejected_without_second_charge, purchase::duplicate_purchase_rejected_but_new_version_allowed | auth identica reinstalada -> `AlreadyLicensed` exacto, sin segundo cobro; sin reinstalar -> falla (solo `is_err()`, informativo). Revalidado INC1-QA-04 | PASS |
+| TC-121 | A | REV | REV `lib.rs`, `Cargo.toml` | `overflow-checks = true` (Cargo.toml:10); `checked_add`+`expect` en lib.rs:190, 297, 459, 465; `saturating_add` solo en 224 y 584 | PASS |
+| TC-122 | A | REV | REV `lib.rs` | `admin` solo en `Config`, constructor y getter (lib.rs:652); ninguna auth ni poder de admin | PASS |
+| TC-123 | C | REV | REV `lib.rs` + `stellar contract build` | 24 funciones con la firma de §5, constantes §1, errores 1..17, tipos §2, eventos §4 | PASS |
+| TC-124 | A | UC | (sin test: limitacion del test env, `test.rs:1333-1336`) | [H] posible limitación del test env. se cubre en TN (TC-87); I1-QA-08 | NOT RUN |
+| TC-125 | C | IC | auth::transfer_destination_and_amount_are_covered_by_buyer_auth | destino X, P-1, P+1 -> error de auth exacto, saldos de B/A/X intactos; la correcta cobra exactamente P. Mutantes M4/M5 mueren. Revalidado INC1-QA-04 | PASS |
+| TC-126 | C | IC | purchase::duplicate_purchase_rejected_but_new_version_allowed |  | PASS |
+| TC-127 | A | UC | gaps::tc127_work_immutable_fields_never_change | `Work` completo comparado tras cada operacion, compra, bump y rechazos. Revalidado INC1-QA-04 | PASS |
+
+Conteo: UC 34, IC 25, REV 4; prioridad C 35, A 28.
+
+### E.2 No aplican al Inc 1 (48): NOT RUN en este incremento
+
+| Grupo | TC | Nivel | Gate donde corren | Estado |
+|---|---|---|---|---|
+| Frontend (Vitest) | TC-40..TC-56 (17) | FE | G4 | NOT RUN (fuera de Inc 1) |
+| E2E y manual | TC-60..TC-64, TC-65, TC-65b, TC-66, TC-66b, TC-67..TC-74 (17) | E2E / MAN | G4, G5 | NOT RUN (fuera de Inc 1) |
+| Testnet | TC-80..TC-88 (9) | TN | G3, G4, G5 | NOT RUN (fuera de Inc 1; el deploy y las txs reales no son parte de INC1-QA-02) |
+| Proceso y transversales | TC-90..TC-94 (5): MAN (TC-90, TC-94), REV de repo final (TC-91, TC-92), TN (TC-93) | MAN / REV / TN | G5 | NOT RUN (fuera de Inc 1) |
+
+### E.3 Prioridad financiera, de autorización e integridad (orden de ejecución en INC1-QA-02)
+
+1. **Financiero (reglas 1, 2, 3, 5):** TC-14, 23, 116, 19, 17, 20, 21, 125, 34, 10.
+2. **Autorización (C1, C2, C8):** TC-04, 07, 26, 27, 120, 125 (todos sin `mock_all_auths`).
+3. **Integridad (reglas 4, 6; invariantes):** TC-13, 24, 25, 31, 100, 101, 108, 109, 110, 115, 127.
+4. **Resto de prioridad C, luego A** (paginación, TTL, eventos, órdenes de validación).
+
+### E.4 Controles SEC del threat model (§7) aplicables al contrato -> TC
+
+| Control | TC | Control | TC |
+|---|---|---|---|
+| C1 auth del titular (NM) | TC-04, 07 | C10 hash duplicado | TC-02, 118 |
+| C2 cadena buyer -> SAC (NM) | TC-26, 27, 125 | C11 límites de input | TC-03, 119 |
+| C3 atomicidad | TC-23, 116 | C12 tope de versiones y `expected_version` | TC-12, 100, 101, 102 |
+| C4 cobro exacto | TC-10, 19, 34, 125 | C13 peor caso de índices | TC-114, 106 (y TN) |
+| C5 vinculación | TC-17, 19, 20 | C14 TTL/archivado | TC-29, 113, 124 (y TN TC-87) |
+| C6 inmutabilidad | TC-13, 24, 25, 127 | C15 eventos | TC-33 |
+| C7 anti duplicado | TC-21, 22, 126 | C16 overflow | TC-121, 34 |
+| C8 replay | TC-120 (replay de tx solo en TN, TC-83) | C17 sin poderes de admin | TC-122 |
+| C9 autocompra/consentimiento | TC-06, 09, 16, 115 | C18..C22 | no aplican al contrato (C22: `cargo audit` si hay herramienta; checklist §10) |
+
+### E.5 Errores de `Error` (§3) -> TC
+
+1 WorkNotFound: TC-06, 11, 15, 111. 2 LicenseNotFound: TC-23, 30. 3 DuplicateContent: TC-02, 118, 124. 4 InvalidPrice: TC-10, 11, 102. 5 ConsentRequired: TC-06, 09, 11, 115. 6 NotOwner: TC-06, 07, 11. 7 NotPublished: TC-09, 15, 117. 8 WorkInactive: **fuera de Inc 1** (solo con `set_active`, P1). 9 SelfPurchase: TC-16, 117. 10 VersionMismatch: TC-17, 18, 112. 11 PriceMismatch: TC-19, 117. 12 TermsHashMismatch: TC-20, 117. 13 AlreadyLicensed: TC-21, 117, 120. 14 InvalidInput: TC-03, 11, 102, 119. 15 TooManyVersions: TC-12, 102. 16 VersionNotFound: TC-28, 111. 17 StaleVersion: TC-100, 101, 102. Alcanzables en Inc 1: 16 de 17 (todos salvo WorkInactive).
+
+## F. Estado tras INC1-QA-02 (2026-11-27)
+
+Veredicto QA para G2 en INC1-QA-02: **NO-GO** (superado por la revalidacion INC1-QA-04, ver al final: **GO**) (detalle y evidencia en `INC1-TEST-REPORT.md`). El codigo del contrato no mostro defectos funcionales: los NO-GO son de **cobertura de pruebas** en TC de prioridad C.
+
+| ID | Estado | Base |
+|---|---|---|
+| QA-10 | Confirmado en test env (simulado), pendiente en red | `auth::purchase_with_exact_tree_including_sac_transfer_succeeds` pasa solo con `sub_invokes=[transfer(B,A,P)]`; sin la sub-invocacion falla. Confirmacion real: TC-82/85 en G3 |
+| QA-03 | Observacion registrada | Test env (SDK 30.0.0): el transfer del SAC sin fondos devuelve `Error(Contract, #10)` y `try_purchase` lo entrega como `Err(Ok(VersionMismatch))`: colision confirmada, indistinguible por tipo; el FE debe decodificar por emisor (TC-44). El emisor real en red sigue en TC-86 |
+| QA-12 | Parcial | `TTL_EXTEND_TO <= env.ledger().get().max_entry_ttl` en test env; `max_entry_ttl` de testnet sigue pendiente (TC-87) |
+
+### Defectos Inc 1 (I1-QA-nn)
+
+| ID | Sev | TC | Defecto | Dueno | Bloquea G2 |
+|---|---|---|---|---|---|
+| I1-QA-01 | Alta | TC-125 (C) | Sin test del destino y monto del `transfer` (sub-invocacion con otro destino, P-1, P+1) | BC | Si |
+| I1-QA-02 | Alta | TC-110 (C), TC-14 | La licencia copia `ai_training_allowed`/`consent_declared_at` de la version aceptada: mutantes que copian de `Work` sobreviven (59/59 verdes) | BC | Si |
+| I1-QA-03 | Alta | TC-27(c), 04, 07(b), 120 (C) | Oraculos de auth debiles: `is_err()` sin distinguir el tipo de fallo; (c) ambiguo; faltan variantes NM de register/publish y replay | BC | Si |
+| I1-QA-04 | Media | TC-31 (C) | Secuencia de invariantes reducida | BC | No (corregir en la misma ronda) |
+| I1-QA-05 | Media | TC-09, 15, 16, 20, 100 (C) | Parciales menores: no-efecto, precedencias, casos de borde | BC | No |
+| I1-QA-06 | Media | TC-23, 112 (C) | Oraculo del TC erroneo (colision #10) y test que solo afirma `is_err()`; observacion no aserta | QA (TC) / BC (test) | No |
+| I1-QA-07 | Media | TC-11, 102, 117, 118 (A) | Orden de validacion sin test (sonda QA: correcto) | BC | No (antes de G5) |
+| I1-QA-08 | Media | TC-34, 114, 124, 127 (A) | Sin test: `i128::MAX`, coste constante, archivado (limitacion), inmutabilidad de `Work` | BC | No (antes de G5) |
+| I1-QA-09 | Baja | TC-33 (A) | Eventos con esperado derivado de las mismas structs; no-emision en rechazos/bump/consultas no asertada | BC | No |
+| I1-QA-10 | Baja | TC-03, 100, 107, 113, 119 (A) | Casos de borde menores | BC | No |
+
+### Asignación del ORC a BC, ronda 1 (INC1-QA-03)
+
+- **Obligatorios:** I1-QA-01, I1-QA-02, I1-QA-03, I1-SEC-02 y los Medios I1-QA-04, I1-QA-06 (lado BC), I1-QA-07, I1-QA-08 (TC-124 queda como limitación del test env, cubierta en TN TC-87; TC-114 solo si es barato).
+- **Opcionales:** I1-QA-05, I1-QA-10 (e I1-QA-09 sin asignar: Baja).
+- **I1-QA-06 (lado QA) cerrado en documentación:** oráculo de TC-23 y TC-112 reescrito en `TEST-CASES.md`: el error de `purchase` sin fondos debe ser igual al del `transfer` directo del SAC; el número no se fija como verdad de red; el emisor real queda en TC-86. El lado BC (aserción en el test) sigue abierto.
+- Revalidación pendiente: re-run de la suite y mutantes M1, M2, M3 cuando BC termine.
+
+## G. Revalidacion INC1-QA-04 (2026-11-27): estado de los defectos
+
+| ID | Estado | Motivo |
+|---|---|---|
+| I1-QA-01 | **Cerrado** | `auth::transfer_destination_and_amount_are_covered_by_buyer_auth`; mutantes M4 (destino = comprador) y M5 (monto - 1) mueren |
+| I1-QA-02 | **Cerrado** | `gaps::license_copies_ai_flag_and_declared_at_from_accepted_version_not_from_work`; M1 y M2 mueren (1 test falla cada uno) |
+| I1-QA-03 | **Cerrado** | auth exacta `Error(Context, InvalidAction)` en todos los negativos; caso limpio por work_id y precio; `OpenToken` aisla `buyer.require_auth()`; M3 muere por 24 tests, incluidos 3 negativos (`purchase_requires_buyer_auth_by_itself_even_if_token_does_not`, `purchase_auth_bound_to_work_id`, `purchase_auth_bound_to_expected_price`) |
+| I1-QA-04 | **Cerrado** | `gaps::tc31_full_invariant_sequence` |
+| I1-QA-05 | Abierto (Media, opcional) | TC-09 sin no-efecto, TC-15(b), TC-20 sin 1 bit/ceros, TC-100 sin `u32::MAX`/evento. TC-16 cubierto en `tc117` |
+| I1-QA-06 | **Cerrado** | oraculo reescrito (INC1-QA-03) y `gaps::purchase_without_funds_fails_with_same_error_as_direct_sac_transfer` |
+| I1-QA-07 | **Cerrado** | `gaps::tc11`, `tc102`, `tc117`, `tc118` |
+| I1-QA-08 | **Cerrado** con una limitacion | TC-34, 114, 127 con test; TC-124 sigue NOT RUN (limitacion del test env, TN TC-87) |
+| I1-QA-09 | Abierto (Baja, sin asignar) | eventos con esperado derivado de las mismas structs |
+| I1-QA-10 | Abierto (Baja, opcional) | TC-03 multibyte, TC-119 vacios, TC-113 (`WorkLicenseCount`, `bump_license` sin auth), TC-107 |
+
+Veredicto QA G2: **GO** (ver `INC1-TEST-REPORT.md` §9). Condicion externa: SEC GO.

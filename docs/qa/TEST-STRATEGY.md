@@ -56,7 +56,7 @@ Todo lo puro y determinista (prioridad C para hash y montos):
 - SHA-256 con vectores conocidos (vacío `e3b0c442...b855`, "abc" `ba7816bf...15ad`) y comparación contra `node:crypto` en archivos de varios tamaños (TC-40).
 - JSON canónico: orden de claves, sin espacios, UTF-8, enteros grandes como string, estabilidad ante cambio de orden de entrada, **vector dorado** fijado en el test (TC-41). El vector lo calcula FE con una segunda implementación independiente (p. ej. `node:crypto` + `sha256sum`) antes de congelarlo; QA lo revisa. No se inventa aquí.
 - Precios: `bigint` end-to-end; parseo/formato de XLM↔stroops sin `Number`; rechazo de ≤0, vacío, más de 7 decimales, texto, > i128 (TC-42, TC-43).
-- Mapeo de errores: códigos 1..16 del contrato, fallo del SAC por balance → "fondos insuficientes" con faltante, errores de wallet y red (TC-44..TC-48).
+- Mapeo de errores: códigos 1..17 del contrato (16 alcanzables en P0, `WorkInactive` es P1), fallo del SAC por balance → "fondos insuficientes" con faltante, errores de wallet y red (TC-44..TC-48).
 - Componentes: gating de botones (aceptación, declaración), bloqueo comprador=creador, guard de doble clic, avisos legales, rótulo de mocks, enlace a Expert (TC-49..TC-56).
 - Los bindings generados (`app/src/contract/`) no se testean unitariamente; se ejercitan en E2E/TN.
 

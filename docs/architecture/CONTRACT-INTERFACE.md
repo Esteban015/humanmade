@@ -1,7 +1,17 @@
-# CONTRATO `LicenseRegistry`: interfaz v0.2 FROZEN
+# CONTRATO `LicenseRegistry`: interfaz v0.2.1 FROZEN
 
-**Versión: v0.2 FROZEN (2026-11-27), congelada para el Inc 1.** Sustituye a v0.1. Fuente de verdad para blockchain-engineer (BC) y frontend-engineer (FE). Regla: BC implementa exactamente estas firmas, nombres, códigos de error y topics de eventos; cualquier cambio requiere v0.3 emitida por solution-architect (vía orquestador). Las discrepancias de API del SDK 30 que solo afecten a la forma (no a la semántica) se anotan como v0.2.1 sin descongelar.
+**Versión: v0.2.1 FROZEN (2026-11-27), congelada para el Inc 1** (parche de forma sobre v0.2, ver §0.1). Sustituye a v0.1. Fuente de verdad para blockchain-engineer (BC) y frontend-engineer (FE). Regla: BC implementa exactamente estas firmas, nombres, códigos de error y topics de eventos; cualquier cambio requiere v0.3 emitida por solution-architect (vía orquestador). Las discrepancias de API del SDK 30 que solo afecten a la forma (no a la semántica) se anotan como v0.2.1 sin descongelar.
 Entorno: soroban-sdk 30.0.0, `#![no_std]`, build con `stellar contract build`. Modelo de datos y TTL: `DATA-MODEL.md`. Flujo: `ARCHITECTURE.md` §3.
+
+## 0.1 Changelog v0.2 -> v0.2.1 (INC1-SA-01, parche de forma; sin cambio de semántica)
+
+Causa (bloqueo de INC1-BC-01, evidencia de BC): `Work.consent: Option<Consent>` con `Consent` un `#[contracttype]` no compila en `cargo test` (feature `testutils`, soroban-sdk 30.0.0): `E0277: ScVal: TryFrom<&Option<Consent>>`. El macro genera `TryFrom<&Struct> for ScMap` y `stellar-xdr` solo implementa `From<&Option<T>>` para `T: Into<ScVal>`. El WASM compila; solo falla el crate de test. Repro de BC: `Option<Consent>` falla; `Vec<Consent>` y `Option<u64>` + `bool` compilan.
+
+Cambios (únicos):
+1. `Work.consent: Option<Consent>` se reemplaza por **`consent_declared_at: Option<u64>`** + **`consent_ai_training_allowed: bool`** (opción A de BC; `Option<u64>` es un tipo primitivo que sí tiene `Into<ScVal>`). Semántica: `None` = sin consentimiento declarado (equivale al antiguo `consent == None`); `Some(t)` = declarado en el timestamp `t` (= antiguo `Consent.declared_at`). `consent_ai_training_allowed` es `false` mientras `consent_declared_at == None` (invariante) y refleja la última declaración después.
+2. El tipo `Consent` **deja de ser parte de la interfaz pública** (se elimina de §2). Si BC lo quiere como struct interno sin `#[contracttype]`, es libre de hacerlo; no puede aparecer en firmas, tipos almacenados ni eventos.
+3. Semántica de overflow de contadores definida (§5.3).
+No cambian: firmas, errores (siguen 1..=17), eventos (`ConsentDeclared` solo lleva `ai_training_allowed: bool` como data, nunca `Consent`; sin cambio), `TermsVersion`, `License`, claves de storage, `interface_version()` (sigue devolviendo **2**: la versión de interfaz es el nivel de compatibilidad de firmas; el patch no cambia ninguna firma ni código, y el único tipo afectado es la forma de `Work`, cuyo cambio de layout ya implica regenerar bindings, algo que FE hace igual al no haber contrato desplegado aún). Orden de campos de `Work` en §2.
 
 ## 0. Changelog v0.1 -> v0.2 y tabla de resolución
 
@@ -43,7 +53,7 @@ Verificación de APIs [E = confirmado en la skill `stellar-dev:smart-contracts` 
 ## 1. Constantes
 
 ```rust
-pub const INTERFACE_VERSION: u32 = 2;          // v0.2
+pub const INTERFACE_VERSION: u32 = 2;          // v0.2 / v0.2.1 (el patch no cambia firmas)
 pub const MAX_TITLE: u32 = 100;                // bytes
 pub const MAX_DESCRIPTION: u32 = 280;
 pub const MAX_TERMS_URI: u32 = 200;
@@ -61,9 +71,6 @@ pub const TTL_EXTEND_TO: u32 = 90 * DAY;
 pub struct Config { pub admin: Option<Address>, pub payment_token: Address }
 
 #[contracttype] #[derive(Clone)]
-pub struct Consent { pub ai_training_allowed: bool, pub declared_at: u64 }   // declared_at = env.ledger().timestamp()
-
-#[contracttype] #[derive(Clone)]
 pub struct Work {
     pub id: u64,
     pub owner: Address,
@@ -71,7 +78,8 @@ pub struct Work {
     pub title: String,
     pub description: String,
     pub created_at: u64,
-    pub consent: Option<Consent>,       // None hasta declare_consent. INFORMATIVO y mutable (§10.5)
+    pub consent_declared_at: Option<u64>,      // v0.2.1: None hasta declare_consent; Some(env.ledger().timestamp()) de la última declaración. INFORMATIVO y mutable (§10.5)
+    pub consent_ai_training_allowed: bool,     // v0.2.1: false mientras consent_declared_at == None; luego, valor de la última declaración. INFORMATIVO y mutable
     pub current_version: u32,           // 0 = sin publicar
     pub active: bool,                   // true al crear; false solo por set_active (P1)
     pub owner_seq: u32,                 // posición en WorkOfOwner(owner, seq); interno, inmutable
@@ -84,7 +92,7 @@ pub struct TermsVersion {
     pub terms_hash: BytesN<32>,         // SHA-256 del JSON canónico (ARCHITECTURE §2.1)
     pub price: i128,                    // stroops (1 XLM = 10_000_000), > 0
     pub ai_training_allowed: bool,      // copia del consentimiento vigente al publicar (FUENTE DE VERDAD del alcance)
-    pub consent_declared_at: u64,       // copia de Consent.declared_at vigente al publicar
+    pub consent_declared_at: u64,       // copia de Work.consent_declared_at (unwrap; Some garantizado por ConsentRequired) vigente al publicar
     pub terms_uri: String,              // "" en P0
     pub published_at: u64,
 }
@@ -197,9 +205,9 @@ impl LicenseRegistry {
 | Función | `require_auth` | Orden de validación y efectos |
 |---|---|---|
 | `__constructor` | ninguna (el deployer ya firma el deploy) | Guarda `Config`, `WorkCount=0`, `LicenseCount=0`. El admin **no tiene funciones privilegiadas en v0.2** (reservado para P1/comisión; no hay upgrade ni pausa) |
-| `register_work` | `owner` | `InvalidInput` (título/descr. > máx, hash todo ceros) -> `DuplicateContent` si existe `WorkByHash(owner, hash)` -> `id = ++WorkCount`; `seq = OwnerWorkCount(owner)` (0 si no existe); escribe `WorkOfOwner(owner, seq) = id` y `OwnerWorkCount(owner) = seq+1`; crea `Work{active=true, consent=None, current_version=0, owner_seq=seq}`; extiende TTL; evento `WorkRegistered`. Devuelve `work_id` |
-| `declare_consent` | `owner` | `WorkNotFound` -> `NotOwner` si `owner != work.owner` -> `ConsentRequired` si `rights_declared == false` -> guarda `Consent{declared_at = now}`; puede repetirse; **afecta solo a versiones futuras**, no a las ya publicadas ni a licencias (§10.5); evento `ConsentDeclared` |
-| `publish_terms` | `owner` | `WorkNotFound` -> `NotOwner` -> `ConsentRequired` si `consent==None` -> `InvalidPrice` si `price <= 0` -> `InvalidInput` (hash ceros, uri larga) -> `TooManyVersions` si `current_version == MAX_VERSIONS` -> `StaleVersion` si `expected_version != current_version + 1` -> `v = expected_version`; escribe `Terms(id,v)` con snapshot de `ai_training_allowed` y `consent_declared_at`; `current_version = v`. No toca licencias. Evento `TermsPublished`. Devuelve `v`. La primera publicación = obra "en el marketplace" (US-05). Un doble clic o segunda pestaña recibe `StaleVersion` y no consume versión |
+| `register_work` | `owner` | `InvalidInput` (título/descr. > máx, hash todo ceros) -> `DuplicateContent` si existe `WorkByHash(owner, hash)` -> `id = ++WorkCount`; `seq = OwnerWorkCount(owner)` (0 si no existe); escribe `WorkOfOwner(owner, seq) = id` y `OwnerWorkCount(owner) = seq+1`; crea `Work{active=true, consent_declared_at=None, consent_ai_training_allowed=false, current_version=0, owner_seq=seq}`; extiende TTL; evento `WorkRegistered`. Devuelve `work_id` |
+| `declare_consent` | `owner` | `WorkNotFound` -> `NotOwner` si `owner != work.owner` -> `ConsentRequired` si `rights_declared == false` -> guarda `consent_declared_at = Some(now)` y `consent_ai_training_allowed = ai_training_allowed`; puede repetirse; **afecta solo a versiones futuras**, no a las ya publicadas ni a licencias (§10.5); evento `ConsentDeclared` |
+| `publish_terms` | `owner` | `WorkNotFound` -> `NotOwner` -> `ConsentRequired` si `consent_declared_at == None` -> `InvalidPrice` si `price <= 0` -> `InvalidInput` (hash ceros, uri larga) -> `TooManyVersions` si `current_version == MAX_VERSIONS` -> `StaleVersion` si `expected_version != current_version + 1` -> `v = expected_version`; escribe `Terms(id,v)` con snapshot de `ai_training_allowed` y `consent_declared_at`; `current_version = v`. No toca licencias. Evento `TermsPublished`. Devuelve `v`. La primera publicación = obra "en el marketplace" (US-05). Un doble clic o segunda pestaña recibe `StaleVersion` y no consume versión |
 | `purchase` | `buyer` (la auth cubre los args: `work_id, terms_version, expected_price, expected_terms_hash`, así la firma queda atada a lo que el comprador aceptó) | Ver §6 |
 | `bump_*` | ninguna | Extienden TTL según DATA-MODEL §3; error si la entrada no existe |
 | consultas | ninguna | Solo lectura; no extienden TTL |
@@ -215,6 +223,9 @@ Regla común: **clamp, nunca error ni panic**. Todas las consultas paginadas dev
 - **Índices por posición** (`works_of_owner`, `licenses_of_buyer`, `licenses_of_work`): `start` es una posición **0-based** en orden de inserción. Devuelve los ids de las posiciones `start .. min(start+limit_eff, count)`. `start >= count` -> vacío. `licenses_of_work` con `work_id` inexistente -> vacío (no `Result`; `work_license_count` = 0). Para saber el total: `owner_work_count`/`buyer_license_count`/`work_license_count`. Lecturas por llamada <= 20 entradas + 1 contador.
 - **`list_listings(start, limit)`**: `start` es un **work id** (ids desde 1). `start == 0` se trata como 1. Examina los ids `start .. min(start+limit_eff-1, WorkCount)` y devuelve **solo los listados** (`current_version > 0 && active`), en orden de id; los demás se omiten (huecos: obras sin publicar o inactivas), así una página puede traer menos de `limit_eff` o ninguna aunque existan obras más adelante. `start > WorkCount` -> vacío. Paginación en FE: `start_next = start + limit_pedido` (limit_pedido <= 20) hasta `start > work_count()`. Lecturas <= 20 `Work` + 20 `Terms` + instance (~41 entradas; límite real de red por tx [H], verificar en C13).
 - Coste de `purchase` con N licencias previas: constante (no lee ni reescribe ningún índice acumulado).
+
+### 5.3 Overflow de contadores (INC1-SA-01)
+Los contadores `u64` (`WorkCount`, `LicenseCount`) y `u32` (`OwnerWorkCount`, `BuyerLicenseCount`, `WorkLicenseCount` y las posiciones `owner_seq`/`buyer_seq`/`work_seq`) se incrementan con `checked_add(1).expect(..)` (coherente con `overflow-checks = true`). Decisión: **sin código de error nuevo**. El overflow es inalcanzable en la práctica: `u64` exigiría 1,8e19 registros y los `u32` 4,29e9 entradas de storage por owner/buyer/obra, cada una pagando rent. Si ocurriera, la tx hace trap: todos los efectos se revierten (falla cerrada, sin estado inconsistente ni reutilización de ids). Es un trap del VM, **no** un `Error(Contract, #n)`; el FE lo trata como error genérico. BC no necesita test (no es alcanzable sin pre-sembrar storage). Prohibido `saturating_add`/wrapping en contadores (reutilizaría posiciones). Los rangos de paginación siguen con `saturating_add` (§5.2).
 
 ## 6. `purchase`: algoritmo normativo
 
@@ -302,7 +313,7 @@ Límite declarado: US-12 se satisface para ambas partes dentro de la ventana de 
 
 ### 10.5 Fuente de verdad del consentimiento (QA-08, SEC-09)
 - La UI, las pruebas y la verificación de §10.1 usan **`terms.ai_training_allowed` de la versión vigente** (la que cubre el hash) y, para licencias, **`License.ai_training_allowed`** (copia de la versión aceptada): ésa es la prueba durable del alcance.
-- `Work.consent` es la **declaración actual** del titular: informativa, mutable y sin historial duradero (los eventos expiran). Si `work.consent.ai_training_allowed != terms.ai_training_allowed`, el FE muestra un aviso ("la declaración actual del titular difiere de la versión publicada; publica una nueva versión para reflejarla"), pero no cambia lo cobrado ni la licencia.
+- `Work.consent_declared_at` / `Work.consent_ai_training_allowed` son la **declaración actual** del titular: informativa, mutable y sin historial duradero (los eventos expiran). Si `work.consent_ai_training_allowed != terms.ai_training_allowed`, el FE muestra un aviso ("la declaración actual del titular difiere de la versión publicada; publica una nueva versión para reflejarla"), pero no cambia lo cobrado ni la licencia.
 - `declare_consent` es repetible (decisión aceptada: el titular puede cambiar de criterio; solo afecta a futuras versiones). `consent_declared_at` copiado en `TermsVersion` y `License` deja constancia durable de cuándo se hizo la declaración vigente al publicar/comprar.
 
 ### 10.6 Otros

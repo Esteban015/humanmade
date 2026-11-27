@@ -1,4 +1,6 @@
-# HumanMade: modelo de datos y TTL (v0.2, alineado con CONTRACT-INTERFACE v0.2 FROZEN)
+# HumanMade: modelo de datos y TTL (v0.2.1, alineado con CONTRACT-INTERFACE v0.2.1 FROZEN)
+
+Cambio v0.2 -> v0.2.1 (INC1-SA-01): `Work.consent: Option<Consent>` pasa a `consent_declared_at: Option<u64>` + `consent_ai_training_allowed: bool` (el primero no compila en tests con SDK 30; semántica idéntica); el tipo `Consent` desaparece de la interfaz.
 
 Cambios v0.1 -> v0.2: índices `Vec<u64>` reemplazados por clave por elemento + contador (SEC-01); campos `owner_seq`, `buyer_seq`, `work_seq`, `consent_declared_at`; TTL e invariantes actualizados.
 
@@ -9,7 +11,7 @@ Complementa `CONTRACT-INTERFACE.md` v0.2 (los tipos Rust canónicos están allí
 | Entidad | Tipo Rust | Descripción | Mutable |
 |---|---|---|---|
 | Config | `Config{admin: Option<Address>, payment_token: Address}` | Fijada en el constructor | No |
-| Content/Work | `Work` | Obra registrada por un titular: hash del contenido, título, descripción, consentimiento (informativo), versión vigente, `owner_seq` | Solo `consent`, `current_version`, `active` |
+| Content/Work | `Work` | Obra registrada por un titular: hash del contenido, título, descripción, consentimiento (informativo: `consent_declared_at`, `consent_ai_training_allowed`), versión vigente, `owner_seq` | Solo `consent_declared_at`, `consent_ai_training_allowed`, `current_version`, `active` |
 | TermsVersion | `TermsVersion` | Versión de términos: hash, precio, alcance, `terms_uri` | **Inmutable** |
 | Listing | `Listing{work, terms}` | Vista (no se almacena): obra publicada + sus términos vigentes | n/a |
 | License/Purchase | `License` | Licencia adquirida: copia de versión, hash, precio pagado, alcance IA y `consent_declared_at`; `buyer_seq`, `work_seq` | **Inmutable** |
@@ -41,7 +43,7 @@ Relaciones: Work 1..N TermsVersion; Work 1..N License; License -> (work_id, vers
 
 Límites de contenido (errores `InvalidInput`): título <= 100 bytes, descripción <= 280, `terms_uri` <= 200; `MAX_VERSIONS = 32` por obra (acota los bucles de TTL y el crecimiento).
 
-Índices (SEC-01, v0.2): cada elemento es una entrada propia; el contador es una entrada pequeña de tamaño fijo. Escribir una licencia o una obra toca un número **constante** de entradas (no crece con N), así que `purchase` no se degrada con licencias previas y un atacante no puede inflar una entrada compartida. Las lecturas son paginadas: `limit <= MAX_PAGE = 20`, es decir <= 20 entradas + 1 contador por llamada (semántica en CONTRACT-INTERFACE §5.2). Un atacante aún puede crear entradas pagando su propio rent; el costo recae en él y no afecta a otros usuarios. Las posiciones se asignan secuencialmente y nunca se reutilizan ni se borran (sin huecos). Los contadores `u32` no pueden desbordar en la práctica; `overflow-checks = true` lo convertiría en panic.
+Índices (SEC-01, v0.2): cada elemento es una entrada propia; el contador es una entrada pequeña de tamaño fijo. Escribir una licencia o una obra toca un número **constante** de entradas (no crece con N), así que `purchase` no se degrada con licencias previas y un atacante no puede inflar una entrada compartida. Las lecturas son paginadas: `limit <= MAX_PAGE = 20`, es decir <= 20 entradas + 1 contador por llamada (semántica en CONTRACT-INTERFACE §5.2). Un atacante aún puede crear entradas pagando su propio rent; el costo recae en él y no afecta a otros usuarios. Las posiciones se asignan secuencialmente y nunca se reutilizan ni se borran (sin huecos). Los contadores `u32` no pueden desbordar en la práctica; `overflow-checks = true` lo convertiría en trap (abort, sin cambios de estado): decisión en CONTRACT-INTERFACE §5.3, sin código de error nuevo.
 
 ## 3. Política de TTL (explícita)
 
@@ -95,5 +97,6 @@ Recordatorio: el TTL **no es un mecanismo de seguridad** (cualquiera lo extiende
 6. Saldo del comprador baja y el del dueño sube exactamente `price` (sin comisión en P0).
 7. Contadores: `BuyerLicenseCount(b)` = número de licencias con `buyer == b`; `WorkLicenseCount(w)` = número de licencias de la obra `w`; `OwnerWorkCount(o)` = número de obras de `o`; las posiciones `0..count` existen todas, sin huecos ni duplicados; `LicenseCount` = suma de licencias.
 8. `Work.owner_seq` apunta a `WorkOfOwner(owner, owner_seq) == id`.
-9. `TermsVersion.ai_training_allowed` y `License.ai_training_allowed` son copias y nunca cambian aunque `Work.consent` se redeclare (CONTRACT-INTERFACE §10.5); `License.ai_training_allowed == Terms(work, version).ai_training_allowed`.
+9. `TermsVersion.ai_training_allowed` y `License.ai_training_allowed` son copias y nunca cambian aunque el consentimiento de `Work` se redeclare (CONTRACT-INTERFACE §10.5); `License.ai_training_allowed == Terms(work, version).ai_training_allowed`.
 10. Una entrada de contador o índice archivada no debe leerse como 0/ausente dentro de una escritura (si no, se reutilizarían posiciones): verificar con test de avance de ledger (control C14) [H].
+11. Consentimiento de `Work` (v0.2.1): `consent_declared_at == None` implica `consent_ai_training_allowed == false` y `current_version == 0` (no se puede publicar sin consentimiento); `Some(t)` implica `t <=` timestamp actual y `Terms(id, v).consent_declared_at <= t` para toda `v`.
