@@ -1,0 +1,48 @@
+# --- Secrets & credentials (never commit) ---
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+secrets/
+**/identity/*.toml
+.stellar/
+
+# --- Claude Code: personal/local only ---
+.claude/settings.local.json
+.claude/.credentials.json
+
+# --- Rust / Soroban ---
+target/
+**/target/
+*.wasm
+!**/fixtures/*.wasm
+test_snapshots/
+
+# --- Node / Vite ---
+node_modules/
+dist/
+dist-ssr/
+*.local
+coverage/
+.vite/
+npm-debug.log*
+
+# --- Playwright ---
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
