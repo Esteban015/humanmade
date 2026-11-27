@@ -1,0 +1,465 @@
+{
+  "generatedAtUtc": "2026-11-27T11:08:28.497Z",
+  "network": {
+    "name": "testnet",
+    "passphrase": "Test SDF Network ; September 2015",
+    "rpc": "https://soroban-testnet.stellar.org/",
+    "protocolVersion": 30,
+    "latestLedger": 5950811
+  },
+  "contract": {
+    "id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+    "wasmHash": "5ca0cdbf9d2180b992fdc42e2f70dc0d532778813680105e144b62d0528300f0",
+    "wasmSha256Approved": "5ca0cdbf9d2180b992fdc42e2f70dc0d532778813680105e144b62d0528300f0",
+    "deployer": "GBPOS5OMTV6ZY4F65Z2GEJY7UZT6TUMLTRBHPG2LCXB4KYHLRLRTJ74C",
+    "interfaceVersion": 2,
+    "paymentToken": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "admin": null,
+    "stellarExpert": "https://stellar.expert/explorer/testnet/contract/CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+    "stellarExpertWebHttp": 200,
+    "stellarExpertApiIndexed": true
+  },
+  "sac": {
+    "id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "asset": "native (XLM)",
+    "onchainName": "native"
+  },
+  "ttl": {
+    "constantsLedgers": {
+      "DAY": 17280,
+      "TTL_THRESHOLD": 518400,
+      "TTL_EXTEND_TO": 1555200
+    },
+    "networkStateArchival": {
+      "max_entry_ttl": 3110400,
+      "min_temporary_ttl": 720,
+      "min_persistent_ttl": 120960,
+      "persistent_rent_rate_denominator": "1215",
+      "temp_rent_rate_denominator": "2430",
+      "max_entries_to_archive": 1000,
+      "live_soroban_state_size_window_sample_size": 30,
+      "live_soroban_state_size_window_sample_period": 64,
+      "eviction_scan_size": 500000,
+      "starting_eviction_scan_level": 7
+    },
+    "instance": {
+      "lastModifiedLedger": 5950795,
+      "liveUntilLedger": 7505954,
+      "remainingLedgersAtQuery": 1555143,
+      "approxDaysRemaining": 90
+    }
+  },
+  "addresses": {
+    "deployer": "GBPOS5OMTV6ZY4F65Z2GEJY7UZT6TUMLTRBHPG2LCXB4KYHLRLRTJ74C",
+    "creator": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+    "buyer": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E",
+    "outsider": "GD4WGSYEZ4WK2PQD2VIDGNQNQOB3A6HB7XH3ZFHJXAL3NDNT4U3JPFUS",
+    "pauper": "GBKF5EX3HMTKYGRLFZCPVQPR3FRV4QKOP4FC5HTVLD6JK5H6SDUS4RU4"
+  },
+  "transactions": {
+    "upload": {
+      "hash": "2fa60fc9017e9c0aedafeed7df5a102c1c6af95fdc13a837fa1980f17a40d813",
+      "status": "SUCCESS",
+      "ledger": 5950753,
+      "createdAtUnix": 1795777409,
+      "createdAtUtc": "2026-11-27T11:03:29.000Z",
+      "feeChargedStroops": "21372050",
+      "stellarExpert": "https://stellar.expert/explorer/testnet/tx/2fa60fc9017e9c0aedafeed7df5a102c1c6af95fdc13a837fa1980f17a40d813",
+      "stellarExpertWebHttp": 200,
+      "stellarExpertApiIndexed": true
+    },
+    "deploy": {
+      "hash": "cb6f7dcd8f6770dd73db0c1655c4ea8d2ee02cddbcc1f75d0cf1af972c25e3c3",
+      "status": "SUCCESS",
+      "ledger": 5950754,
+      "createdAtUnix": 1795777414,
+      "createdAtUtc": "2026-11-27T11:03:34.000Z",
+      "feeChargedStroops": "253388155",
+      "stellarExpert": "https://stellar.expert/explorer/testnet/tx/cb6f7dcd8f6770dd73db0c1655c4ea8d2ee02cddbcc1f75d0cf1af972c25e3c3",
+      "stellarExpertWebHttp": 200,
+      "stellarExpertApiIndexed": true
+    },
+    "register_work": {
+      "hash": "23e06680af678214f0bb9b9957a7b16dbba73f8edd7a0e34f82e5a90b648f57f",
+      "status": "SUCCESS",
+      "ledger": 5950759,
+      "createdAtUnix": 1795777439,
+      "createdAtUtc": "2026-11-27T11:03:59.000Z",
+      "feeChargedStroops": "2149363",
+      "stellarExpert": "https://stellar.expert/explorer/testnet/tx/23e06680af678214f0bb9b9957a7b16dbba73f8edd7a0e34f82e5a90b648f57f",
+      "stellarExpertWebHttp": 200,
+      "stellarExpertApiIndexed": true
+    },
+    "declare_consent": {
+      "hash": "3fa2498333e565340c2fdd666ddb965ed4083b60c3709151e4d0a301ee92fa91",
+      "status": "SUCCESS",
+      "ledger": 5950760,
+      "createdAtUnix": 1795777444,
+      "createdAtUtc": "2026-11-27T11:04:04.000Z",
+      "feeChargedStroops": "20418",
+      "stellarExpert": "https://stellar.expert/explorer/testnet/tx/3fa2498333e565340c2fdd666ddb965ed4083b60c3709151e4d0a301ee92fa91",
+      "stellarExpertWebHttp": 200,
+      "stellarExpertApiIndexed": true
+    },
+    "publish_terms": {
+      "hash": "30dec47327f0400da51c2d82f2bb29f3c085f5300eac9fbb52063386ca64ecc7",
+      "status": "SUCCESS",
+      "ledger": 5950789,
+      "createdAtUnix": 1795777589,
+      "createdAtUtc": "2026-11-27T11:06:29.000Z",
+      "feeChargedStroops": "815556",
+      "stellarExpert": "https://stellar.expert/explorer/testnet/tx/30dec47327f0400da51c2d82f2bb29f3c085f5300eac9fbb52063386ca64ecc7",
+      "stellarExpertWebHttp": 200,
+      "stellarExpertApiIndexed": true
+    },
+    "purchase": {
+      "hash": "5b3d3175e5b879c12b1f635164c31a7ff90c9e4d479b3b789cb5fb0a981c0b06",
+      "status": "SUCCESS",
+      "ledger": 5950795,
+      "createdAtUnix": 1795777619,
+      "createdAtUtc": "2026-11-27T11:06:59.000Z",
+      "feeChargedStroops": "2653836",
+      "stellarExpert": "https://stellar.expert/explorer/testnet/tx/5b3d3175e5b879c12b1f635164c31a7ff90c9e4d479b3b789cb5fb0a981c0b06",
+      "stellarExpertWebHttp": 200,
+      "stellarExpertApiIndexed": true
+    },
+    "pauper_funding_payment": {
+      "hash": "fda99230c7431679e8a0c8b00f64fe37fe74a0f67985c01eaaee41ab9ad9139a",
+      "status": "SUCCESS",
+      "ledger": 5950748,
+      "createdAtUnix": 1795777384,
+      "createdAtUtc": "2026-11-27T11:03:04.000Z",
+      "feeChargedStroops": "100",
+      "stellarExpert": "https://stellar.expert/explorer/testnet/tx/fda99230c7431679e8a0c8b00f64fe37fe74a0f67985c01eaaee41ab9ad9139a",
+      "stellarExpertWebHttp": 200,
+      "stellarExpertApiIndexed": true
+    }
+  },
+  "demo": {
+    "workId": "1",
+    "licenseId": "1",
+    "contentHashSha256": "159fc89fc64f0f3de6e2c0c183d5fddefa9579866999b3a81edff3f02cbd94ef",
+    "termsHash": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b",
+    "termsVersion": 1,
+    "priceStroops": "100000000",
+    "termsJsonFile": "docs/deployment/demo-terms-work-1-v1.json",
+    "aiTrainingAllowed": false
+  },
+  "state": {
+    "work": {
+      "active": true,
+      "consent_ai_training_allowed": false,
+      "consent_declared_at": 1795777444,
+      "content_hash": "159fc89fc64f0f3de6e2c0c183d5fddefa9579866999b3a81edff3f02cbd94ef",
+      "created_at": 1795777439,
+      "current_version": 1,
+      "description": "Fictional demo content for Stellar testnet. No personal data.",
+      "id": 1,
+      "owner": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+      "owner_seq": 0,
+      "title": "HumanMade demo work"
+    },
+    "terms": {
+      "ai_training_allowed": false,
+      "consent_declared_at": 1795777444,
+      "price": "100000000",
+      "published_at": 1795777589,
+      "terms_hash": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b",
+      "terms_uri": "",
+      "version": 1,
+      "work_id": 1
+    },
+    "listings": [
+      {
+        "terms": {
+          "ai_training_allowed": false,
+          "consent_declared_at": 1795777444,
+          "price": "100000000",
+          "published_at": 1795777589,
+          "terms_hash": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b",
+          "terms_uri": "",
+          "version": 1,
+          "work_id": 1
+        },
+        "work": {
+          "active": true,
+          "consent_ai_training_allowed": false,
+          "consent_declared_at": 1795777444,
+          "content_hash": "159fc89fc64f0f3de6e2c0c183d5fddefa9579866999b3a81edff3f02cbd94ef",
+          "created_at": 1795777439,
+          "current_version": 1,
+          "description": "Fictional demo content for Stellar testnet. No personal data.",
+          "id": 1,
+          "owner": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+          "owner_seq": 0,
+          "title": "HumanMade demo work"
+        }
+      }
+    ],
+    "license": {
+      "ai_training_allowed": false,
+      "buyer": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E",
+      "buyer_seq": 0,
+      "consent_declared_at": 1795777444,
+      "id": 1,
+      "ledger": 5950795,
+      "owner": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+      "price_paid": "100000000",
+      "purchased_at": 1795777619,
+      "terms_hash": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b",
+      "terms_version": 1,
+      "work_id": 1,
+      "work_seq": 0
+    },
+    "counters": {
+      "work_count": 1,
+      "owner_work_count_creator": 1,
+      "buyer_license_count_buyer": 1,
+      "work_license_count": 1,
+      "licenses_of_buyer": [
+        1
+      ],
+      "find_license": 1
+    }
+  },
+  "financialReconciliation": {
+    "licenseId": "1",
+    "txPurchase": "5b3d3175e5b879c12b1f635164c31a7ff90c9e4d479b3b789cb5fb0a981c0b06",
+    "rpcStatus": "SUCCESS",
+    "rpcLedger": 5950795,
+    "horizonFeeCharged": "2653836",
+    "horizonLedger": 5950795,
+    "balances": {
+      "buyerBefore": "100000000000",
+      "buyerAfter": "99897346164",
+      "creatorBefore": "99997014663",
+      "creatorAfter": "100097014663"
+    },
+    "deltaCreator": "100000000",
+    "deltaBuyer": "-102653836",
+    "reconciles": true,
+    "formula": "deltaCreator == price; deltaBuyer == -(price + fee_charged); fee_charged from RPC getTransaction resultJson.fee_charged",
+    "feeChargedRpc": "2653836",
+    "feeRpcEqualsHorizon": true
+  },
+  "balancesNow": {
+    "deployer": {
+      "address": "GBPOS5OMTV6ZY4F65Z2GEJY7UZT6TUMLTRBHPG2LCXB4KYHLRLRTJ74C",
+      "sacBalanceStroops": "199685239795",
+      "horizonNativeXLM": "19968.5239795"
+    },
+    "creator": {
+      "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+      "sacBalanceStroops": "100097014663",
+      "horizonNativeXLM": "10009.7014663"
+    },
+    "buyer": {
+      "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E",
+      "sacBalanceStroops": "99897346164",
+      "horizonNativeXLM": "9989.7346164"
+    },
+    "outsider": {
+      "address": "GD4WGSYEZ4WK2PQD2VIDGNQNQOB3A6HB7XH3ZFHJXAL3NDNT4U3JPFUS",
+      "sacBalanceStroops": "100000000000",
+      "horizonNativeXLM": "10000.0000000"
+    },
+    "pauper": {
+      "address": "GBKF5EX3HMTKYGRLFZCPVQPR3FRV4QKOP4FC5HTVLD6JK5H6SDUS4RU4",
+      "sacBalanceStroops": "39999900",
+      "horizonNativeXLM": "3.9999900"
+    }
+  },
+  "events": [
+    {
+      "ledger": 5950759,
+      "txHash": "23e06680af678214f0bb9b9957a7b16dbba73f8edd7a0e34f82e5a90b648f57f",
+      "contractId": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+      "topics": [
+        {
+          "symbol": "work_registered"
+        },
+        {
+          "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+        },
+        {
+          "u64": "1"
+        }
+      ],
+      "data": {
+        "map": [
+          {
+            "key": {
+              "symbol": "content_hash"
+            },
+            "val": {
+              "bytes": "159fc89fc64f0f3de6e2c0c183d5fddefa9579866999b3a81edff3f02cbd94ef"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ledger": 5950760,
+      "txHash": "3fa2498333e565340c2fdd666ddb965ed4083b60c3709151e4d0a301ee92fa91",
+      "contractId": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+      "topics": [
+        {
+          "symbol": "consent_declared"
+        },
+        {
+          "u64": "1"
+        },
+        {
+          "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+        }
+      ],
+      "data": {
+        "map": [
+          {
+            "key": {
+              "symbol": "ai_training_allowed"
+            },
+            "val": {
+              "bool": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ledger": 5950789,
+      "txHash": "30dec47327f0400da51c2d82f2bb29f3c085f5300eac9fbb52063386ca64ecc7",
+      "contractId": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+      "topics": [
+        {
+          "symbol": "terms_published"
+        },
+        {
+          "u64": "1"
+        }
+      ],
+      "data": {
+        "map": [
+          {
+            "key": {
+              "symbol": "price"
+            },
+            "val": {
+              "i128": "100000000"
+            }
+          },
+          {
+            "key": {
+              "symbol": "terms_hash"
+            },
+            "val": {
+              "bytes": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b"
+            }
+          },
+          {
+            "key": {
+              "symbol": "version"
+            },
+            "val": {
+              "u32": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ledger": 5950795,
+      "txHash": "5b3d3175e5b879c12b1f635164c31a7ff90c9e4d479b3b789cb5fb0a981c0b06",
+      "contractId": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+      "topics": [
+        {
+          "symbol": "license_purchased"
+        },
+        {
+          "u64": "1"
+        },
+        {
+          "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+        }
+      ],
+      "data": {
+        "map": [
+          {
+            "key": {
+              "symbol": "license_id"
+            },
+            "val": {
+              "u64": "1"
+            }
+          },
+          {
+            "key": {
+              "symbol": "owner"
+            },
+            "val": {
+              "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+            }
+          },
+          {
+            "key": {
+              "symbol": "price_paid"
+            },
+            "val": {
+              "i128": "100000000"
+            }
+          },
+          {
+            "key": {
+              "symbol": "terms_hash"
+            },
+            "val": {
+              "bytes": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b"
+            }
+          },
+          {
+            "key": {
+              "symbol": "terms_version"
+            },
+            "val": {
+              "u32": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "demoCanonical": {
+    "note": "Obra demo canonica para Inc 3 (limpia, sin comprar). La obra 1 es evidencia de test alterada por QA-D-01 (v2, hash abab..., ai=true) y NO se usa en la demo.",
+    "workId": "2",
+    "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+    "owner": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+    "contentFile": "scripts/stellar/demo/demo-content-canonical.txt",
+    "contentHash": "d9b819e991839d02e3899e6b3e0d9e8a2d90c91f2b259cc5d0e0b103f9a47e2c",
+    "termsVersion": 1,
+    "termsHash": "1cc70ae542e19ff8c77e71717e86a8f7fad3e4bddf4a13de6675a28766820791",
+    "termsFile": "docs/deployment/demo-terms-work-2-v1.json",
+    "termsUri": "",
+    "priceStroops": "100000000",
+    "aiTrainingAllowed": false,
+    "rightsDeclared": true,
+    "purchased": false,
+    "transactions": {
+      "register_work": {
+        "hash": "7ad0e398db4c9f626abeaf51cebbf89b4408372c3ae2390fe5a5a4eb63582aad",
+        "ledger": 5951894,
+        "status": "SUCCESS"
+      },
+      "declare_consent": {
+        "hash": "d78939ec294d2aff2c0c82287078849db1c01c6d44e4749824c16dbc470f7f79",
+        "ledger": 5951895,
+        "status": "SUCCESS"
+      },
+      "publish_terms": {
+        "hash": "7a969fe3eb1cd826230e7cf6bce6f9c4ffbaf2bcd8c4712c8b23cc0a9596f6a3",
+        "ledger": 5951896,
+        "status": "SUCCESS"
+      }
+    },
+    "seedLogs": "docs/deployment/raw/canonical-*.err, canonical-seed.json"
+  }
+}

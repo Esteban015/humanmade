@@ -29,6 +29,8 @@
 | `app/package.json`, `app/package-lock.json`, configs de Vite/TS/Vitest en `app/` | frontend-engineer | |
 | `Cargo.toml` y `Cargo.lock` (raíz o workspace de contratos), `contracts/**` | blockchain-engineer | |
 | `scripts/stellar/` | blockchain-engineer | Solo testnet |
+| `docs/deployment/` (evidencias de testnet, `testnet-evidence.json`) | blockchain-engineer | Solo datos públicos. QA y SEC aportan en sus propios reportes |
+| `app/src/contract/` (bindings TS generados) | blockchain-engineer (generación, Inc 2) → frontend-engineer (consumo, Inc 3+) | El orquestador secuencia: nunca concurrente con FE |
 | `scripts/dev/` | frontend-engineer | |
 | `scripts/qa/`, `.github/workflows/` (CI/CD) | qa-sdet | La pipeline no despliega en mainnet ni usa secretos de mainnet |
 | `docs/SETUP.md` | solution-architect | |

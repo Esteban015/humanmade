@@ -1,0 +1,12 @@
+{
+  "workId": "2",
+  "contentHash": "d9b819e991839d02e3899e6b3e0d9e8a2d90c91f2b259cc5d0e0b103f9a47e2c",
+  "creator": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+  "termsHash": "1cc70ae542e19ff8c77e71717e86a8f7fad3e4bddf4a13de6675a28766820791",
+  "termsVersion": 1,
+  "priceStroops": "100000000",
+  "termsFile": "docs/deployment/demo-terms-work-2-v1.json",
+  "txRegister": "7ad0e398db4c9f626abeaf51cebbf89b4408372c3ae2390fe5a5a4eb63582aad",
+  "txConsent": "d78939ec294d2aff2c0c82287078849db1c01c6d44e4749824c16dbc470f7f79",
+  "txPublish": "7a969fe3eb1cd826230e7cf6bce6f9c4ffbaf2bcd8c4712c8b23cc0a9596f6a3"
+}

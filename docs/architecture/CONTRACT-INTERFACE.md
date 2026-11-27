@@ -13,6 +13,9 @@ Cambios (únicos):
 3. Semántica de overflow de contadores definida (§5.3).
 No cambian: firmas, errores (siguen 1..=17), eventos (`ConsentDeclared` solo lleva `ai_training_allowed: bool` como data, nunca `Consent`; sin cambio), `TermsVersion`, `License`, claves de storage, `interface_version()` (sigue devolviendo **2**: la versión de interfaz es el nivel de compatibilidad de firmas; el patch no cambia ninguna firma ni código, y el único tipo afectado es la forma de `Work`, cuyo cambio de layout ya implica regenerar bindings, algo que FE hace igual al no haber contrato desplegado aún). Orden de campos de `Work` en §2.
 
+## 0.2 Parche documental INC2-SA-01 (v0.2.1 sigue FROZEN; sin cambio de firmas, errores ni semántica del contrato)
+- §10.3: la detección del emisor del error (`#10` = `VersionMismatch` de HumanMade vs. balance insuficiente del SAC) pasa de hipótesis [H] a regla normativa, con evidencia de INC2-QA-01 (`docs/qa/INC2-TESTNET-REPORT.md` §4); añade la trampa de `AssembledTransaction.result`. Cierra QA-D-02. Guía de implementación en `INC3-INTEGRATION-GUIDE.md`.
+
 ## 0. Changelog v0.1 -> v0.2 y tabla de resolución
 
 Cambios de interfaz (rompen v0.1; no hay código implementado aún):
@@ -301,7 +304,11 @@ El contrato no puede validar que `payment_token` sea un SAC genuino. El FE fija 
 ### 10.3 Precheck de fondos y mapeo del error del SAC (QA-03, US-15)
 Orden: (1) leer `balance(buyer)` del SAC; (2) simular `purchase`; (3) calcular
 `required = price + fee_tx + RESERVE_MARGIN`, con `fee_tx` = la comisión máxima que el FE pone en el sobre de la tx (= `minResourceFee` de la simulación + fee de inclusión del FE) y `RESERVE_MARGIN = 20_000_000` stroops (2 XLM, constante conservadora: cubre la reserva mínima de una cuenta de Friendbot con 0-2 subentradas; refinar con `numSubEntries` es opcional); (4) si `balance < required` -> "Fondos insuficientes" **sin firmar** (mensaje que muestra requerido y disponible); (5) si no, firmar. El precheck es conservador: puede rechazar un saldo "justo" que habría alcanzado; esa asimetría se acepta (nunca cobra de más ni deja una tx rota).
-Detección del fallo del SAC: si la simulación devuelve `Error(Contract, #n)`, el FE decide por el **contrato emisor** que figura en los diagnostic events [H: estructura exacta a confirmar en TC-86]: si es `VITE_SAC_ID` -> error del token (balance insuficiente es `#10` [H]) y se muestra "Fondos insuficientes"; si es `VITE_CONTRACT_ID` -> mapear con la tabla de §3. Si no puede determinarse el emisor, mensaje genérico "No se pudo completar la compra", nunca "VersionMismatch". Una tx aplicada que falla puede cobrar fee de red; una simulación fallida no cuesta nada (QA-04).
+Detección del fallo del SAC (regla normativa, confirmada en testnet por INC2-QA-01, caso 6 vs caso 2; deja de ser [H]): si la simulación falla con `Error(Contract, #n)`, el FE decide por el **contrato emisor** de los diagnostic events (`simulateTransaction.events`; en `getTransaction`, `diagnosticEventsXdr`), **antes** de interpretar el código:
+1. Si **algún** evento diagnostic de tipo `error` (topic[0] = `error`) tiene `contract_id == VITE_SAC_ID` -> error del token (balance insuficiente es `#10`, data `"resulting balance is not within the allowed range"`) y se muestra "Fondos insuficientes". No se usa la tabla de §3.
+2. Si todos los eventos `error` tienen `contract_id == VITE_CONTRACT_ID` -> mapear `#n` con la tabla de §3.
+3. Si no hay diagnostic events o no puede determinarse el emisor -> mensaje genérico "No se pudo completar la compra"; nunca "VersionMismatch" por defecto.
+No usar el último evento `error` ni el texto del mensaje: el contrato HumanMade re-emite "contract call failed" y "VM call trapped" con `{"error":{"contract":10}}` tras el error del SAC, por lo que el último evento siempre apunta a HumanMade. **Trampa del cliente generado:** `AssembledTransaction.result` convierte `#10` en `Err({message:"VersionMismatch"})` por el nombre del enum de HumanMade (el `Err` no trae código ni emisor); el FE debe ejecutar la regla anterior **antes** de leer `result`/`unwrapErr()` en `purchase`. Una tx aplicada que falla puede cobrar fee de red; una simulación fallida no cuesta nada (QA-04). Guía de implementación: `INC3-INTEGRATION-GUIDE.md` §5.
 
 ### 10.4 Hash de la tx para "ver transacción" (QA-01, US-12)
 Decisión (menor costo, sin backend ni cambios de contrato): **eventos + evidencia de demo**.

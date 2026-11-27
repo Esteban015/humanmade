@@ -1,0 +1,30 @@
+# flujo: invoke --build-only | tx simulate | tx sign --sign-with-key humanmade-outsider | tx send
+# fn/args: purchase --buyer GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E --work_id 1 --terms_version 2 --expected_price 200000000 --expected_terms_hash abababababababababababababababababababababababababababababababab
+# date: 2026-11-27T11:19:48Z
+# build exit: 0
+# simulate exit: 0
+# sign exit: 0
+ℹ️  Signing transaction: 441358baf058628686038b35581ea711d2274cc6bd71c109b6f9d84b714a6865
+# send exit: 1
+ℹ️  Transaction hash is 441358baf058628686038b35581ea711d2274cc6bd71c109b6f9d84b714a6865
+🔗 https://stellar.expert/explorer/testnet/tx/441358baf058628686038b35581ea711d2274cc6bd71c109b6f9d84b714a6865
+📔 CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV - Failure - Log: {"vec":[{"string":"VM call trapped with HostError"},{"symbol":"purchase"},{"error":{"auth":"invalid_action"}}]}
+❌ Error event: [{"symbol":"error"},{"error":{"auth":"invalid_action"}}] = {"vec":[{"string":"failed account authentication with error"},{"address":"GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"},{"error":{"value":"unexpected_type"}}]}
+❌ Error event: [{"symbol":"error"},{"error":{"auth":"invalid_action"}}] = {"string":"escalating error to VM trap from failed host function call: require_auth"}
+❌ error: transaction submission failed: Some(
+    TransactionResult {
+        fee_charged: 20611,
+        result: TxFailed(
+            VecM(
+                [
+                    OpInner(
+                        InvokeHostFunction(
+                            Trapped,
+                        ),
+                    ),
+                ],
+            ),
+        ),
+        ext: V0,
+    },
+)

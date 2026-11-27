@@ -1,0 +1,112 @@
+# cmd: stellar contract invoke --id CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV --network testnet --source humanmade-outsider --very-verbose -- declare_consent --owner GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM --work_id 1 --rights_declared true --ai_training_allowed true
+# date: 2026-11-27T11:15:51Z
+2026-11-27T11:15:51.167426Z TRACE soroban_cli::commands::contract::invoke: network=Network { rpc_url: "https://soroban-testnet.stellar.org/", rpc_headers: [], network_passphrase: "Test SDF Network ; September 2015" }
+2026-11-27T11:15:51.167936Z TRACE soroban_cli::get_spec: network=Network { rpc_url: "https://soroban-testnet.stellar.org/", rpc_headers: [], network_passphrase: "Test SDF Network ; September 2015" }
+2026-11-27T11:15:51.440394Z TRACE soroban_cli::get_spec: ContractDataEntry { ext: V0, contract: Contract(ContractId(Hash(bfd89d1c8bb508a15709ec1e3a3035795e70f1ff6046f6870f67e235a4ef8d57))), key: LedgerKeyContractInstance, durability: Persistent, val: ContractInstance(ScContractInstance { executable: Wasm(Hash(5ca0cdbf9d2180b992fdc42e2f70dc0d532778813680105e144b62d0528300f0)), storage: Some(ScMap(VecM([ScMapEntry { key: Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Config)))])))), val: Map(Some(ScMap(VecM([ScMapEntry { key: Symbol(ScSymbol(StringM(admin))), val: Void }, ScMapEntry { key: Symbol(ScSymbol(StringM(payment_token))), val: Address(Contract(ContractId(Hash(d7928b72c2703ccfeaf7eb9ff4ef4d504a55a8b979fc9b450ea2c842b4d1ce61)))) }])))) }, ScMapEntry { key: Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(LicenseCount)))])))), val: U64(1) }, ScMapEntry { key: Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(WorkCount)))])))), val: U64(1) }]))) }) }
+2026-11-27T11:15:51.441021Z TRACE soroban_cli::config::data: reading spec from "C:\\Users\\Esteban\\AppData\\Local\\stellar\\stellar-cli\\data\\spec\\5ca0cdbf9d2180b992fdc42e2f70dc0d532778813680105e144b62d0528300f0"
+2026-11-27T11:15:51.447116Z TRACE soroban_cli::assembled: Simulation transaction envelope: AAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAYAAAAAAAAAAG/2J0ci7UIoVcJ7B46MDV5XnDx/2BG9ocPZ+I1pO+NVwAAAA9kZWNsYXJlX2NvbnNlbnQAAAAABAAAABIAAAAAAAAAAFHfT8oqfC474JH3EyQWQUdZBT/ZTVd54+h06RZHdQK5AAAABQAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAQAAAAAAAAAAAAAAAA==
+2026-11-27T11:15:51.726737Z TRACE soroban_cli::assembled: SimulateTransactionResponse {
+    min_resource_fee: 189768,
+    cost: Cost {
+        cpu_insns: 0,
+        mem_bytes: 0,
+    },
+    results: [
+        SimulateHostFunctionResultRaw {
+            auth: [
+                "AAAAAQAAAAAAAAAAUd9Pyip8LjvgkfcTJBZBR1kFP9lNV3nj6HTpFkd1Arl9KwrMifdGnAAAAAAAAAABAAAAAAAAAAG/2J0ci7UIoVcJ7B46MDV5XnDx/2BG9ocPZ+I1pO+NVwAAAA9kZWNsYXJlX2NvbnNlbnQAAAAABAAAABIAAAAAAAAAAFHfT8oqfC474JH3EyQWQUdZBT/ZTVd54+h06RZHdQK5AAAABQAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAQAAAAA=",
+            ],
+            xdr: "AAAAAQ==",
+        },
+    ],
+    transaction_data: "AAAAAAAAAAMAAAAAAAAAAFHfT8oqfC474JH3EyQWQUdZBT/ZTVd54+h06RZHdQK5AAAABgAAAAG/2J0ci7UIoVcJ7B46MDV5XnDx/2BG9ocPZ+I1pO+NVwAAABQAAAABAAAAB1ygzb+dIYC5kv3ELi9w3A1TJ3iBNoAQXhRLYtBSgwDwAAAAAgAAAAYAAAAAAAAAAFHfT8oqfC474JH3EyQWQUdZBT/ZTVd54+h06RZHdQK5AAAAFX0rCsyJ90acAAAAAAAAAAYAAAABv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAAQAAAAAQAAAAIAAAAPAAAABFdvcmsAAAAFAAAAAAAAAAEAAAABABkf8AAAAJAAAAKUAAAAAAAC5Ug=",
+    events: [
+        "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAAPAAAAD2RlY2xhcmVfY29uc2VudAAAAAAQAAAAAQAAAAQAAAASAAAAAAAAAABR30/KKnwuO+CR9xMkFkFHWQU/2U1XeePodOkWR3UCuQAAAAUAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAE=",
+        "AAAAAQAAAAAAAAABv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAABAAAAAAAAAAMAAAAPAAAAEGNvbnNlbnRfZGVjbGFyZWQAAAAFAAAAAAAAAAEAAAASAAAAAAAAAABR30/KKnwuO+CR9xMkFkFHWQU/2U1XeePodOkWR3UCuQAAABEAAAABAAAAAQAAAA8AAAATYWlfdHJhaW5pbmdfYWxsb3dlZAAAAAAAAAAAAQ==",
+        "AAAAAQAAAAAAAAABv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAPZGVjbGFyZV9jb25zZW50AAAAAAE=",
+    ],
+    restore_preamble: None,
+    state_changes: Some(
+        [
+            Created {
+                key: "AAAABgAAAAAAAAAAUd9Pyip8LjvgkfcTJBZBR1kFP9lNV3nj6HTpFkd1ArkAAAAVfSsKzIn3RpwAAAAA",
+                after: "AAAAAAAAAAYAAAAAAAAAAAAAAABR30/KKnwuO+CR9xMkFkFHWQU/2U1XeePodOkWR3UCuQAAABV9KwrMifdGnAAAAAAAAAABAAAAAA==",
+            },
+            Updated {
+                key: "AAAABgAAAAG/2J0ci7UIoVcJ7B46MDV5XnDx/2BG9ocPZ+I1pO+NVwAAABAAAAABAAAAAgAAAA8AAAAEV29yawAAAAUAAAAAAAAAAQAAAAE=",
+                before: "AFrNtQAAAAYAAAAAAAAAAb/YnRyLtQihVwnsHjowNXlecPH/YEb2hw9n4jWk741XAAAAEAAAAAEAAAACAAAADwAAAARXb3JrAAAABQAAAAAAAAABAAAAAQAAABEAAAABAAAACwAAAA8AAAAGYWN0aXZlAAAAAAAAAAAAAQAAAA8AAAAbY29uc2VudF9haV90cmFpbmluZ19hbGxvd2VkAAAAAAAAAAAAAAAADwAAABNjb25zZW50X2RlY2xhcmVkX2F0AAAAAAUAAAAAawljpAAAAA8AAAAMY29udGVudF9oYXNoAAAADQAAACAVn8ifxk8PPebiwMGD1f3e+pV5hmmZs6ge3/PwLL2U7wAAAA8AAAAKY3JlYXRlZF9hdAAAAAAABQAAAABrCWOfAAAADwAAAA9jdXJyZW50X3ZlcnNpb24AAAAAAwAAAAIAAAAPAAAAC2Rlc2NyaXB0aW9uAAAAAA4AAAA9RmljdGlvbmFsIGRlbW8gY29udGVudCBmb3IgU3RlbGxhciB0ZXN0bmV0LiBObyBwZXJzb25hbCBkYXRhLgAAAAAAAA8AAAACaWQAAAAAAAUAAAAAAAAAAQAAAA8AAAAFb3duZXIAAAAAAAASAAAAAAAAAABR30/KKnwuO+CR9xMkFkFHWQU/2U1XeePodOkWR3UCuQAAAA8AAAAJb3duZXJfc2VxAAAAAAAAAwAAAAAAAAAPAAAABXRpdGxlAAAAAAAADgAAABNIdW1hbk1hZGUgZGVtbyB3b3JrAAAAAAA=",
+                after: "AFrNtQAAAAYAAAAAAAAAAb/YnRyLtQihVwnsHjowNXlecPH/YEb2hw9n4jWk741XAAAAEAAAAAEAAAACAAAADwAAAARXb3JrAAAABQAAAAAAAAABAAAAAQAAABEAAAABAAAACwAAAA8AAAAGYWN0aXZlAAAAAAAAAAAAAQAAAA8AAAAbY29uc2VudF9haV90cmFpbmluZ19hbGxvd2VkAAAAAAAAAAABAAAADwAAABNjb25zZW50X2RlY2xhcmVkX2F0AAAAAAUAAAAAawlmZQAAAA8AAAAMY29udGVudF9oYXNoAAAADQAAACAVn8ifxk8PPebiwMGD1f3e+pV5hmmZs6ge3/PwLL2U7wAAAA8AAAAKY3JlYXRlZF9hdAAAAAAABQAAAABrCWOfAAAADwAAAA9jdXJyZW50X3ZlcnNpb24AAAAAAwAAAAIAAAAPAAAAC2Rlc2NyaXB0aW9uAAAAAA4AAAA9RmljdGlvbmFsIGRlbW8gY29udGVudCBmb3IgU3RlbGxhciB0ZXN0bmV0LiBObyBwZXJzb25hbCBkYXRhLgAAAAAAAA8AAAACaWQAAAAAAAUAAAAAAAAAAQAAAA8AAAAFb3duZXIAAAAAAAASAAAAAAAAAABR30/KKnwuO+CR9xMkFkFHWQU/2U1XeePodOkWR3UCuQAAAA8AAAAJb3duZXJfc2VxAAAAAAAAAwAAAAAAAAAPAAAABXRpdGxlAAAAAAAADgAAABNIdW1hbk1hZGUgZGVtbyB3b3JrAAAAAAA=",
+            },
+        ],
+    ),
+    latest_ledger: 5950901,
+    error: None,
+}
+ℹ️  Simulating transaction…
+2026-11-27T11:15:52.077234Z TRACE soroban_cli::assembled: Simulation transaction envelope: AAAAAgAAAAD5Y0sEzyytPgPVUDM2DYODsHjh/c+8lOm4F7aNs+U2lwAAAGQAWs0aAAAAAgAAAAAAAAAAAAAAAQAAAAAAAAAYAAAAAAAAAAG/2J0ci7UIoVcJ7B46MDV5XnDx/2BG9ocPZ+I1pO+NVwAAAA9kZWNsYXJlX2NvbnNlbnQAAAAABAAAABIAAAAAAAAAAFHfT8oqfC474JH3EyQWQUdZBT/ZTVd54+h06RZHdQK5AAAABQAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAQAAAAAAAAAAAAAAAA==
+2026-11-27T11:15:52.267844Z TRACE soroban_cli::assembled: SimulateTransactionResponse {
+    min_resource_fee: 189768,
+    cost: Cost {
+        cpu_insns: 0,
+        mem_bytes: 0,
+    },
+    results: [
+        SimulateHostFunctionResultRaw {
+            auth: [
+                "AAAAAQAAAAAAAAAAUd9Pyip8LjvgkfcTJBZBR1kFP9lNV3nj6HTpFkd1ArkaayjW6SfVnwAAAAAAAAABAAAAAAAAAAG/2J0ci7UIoVcJ7B46MDV5XnDx/2BG9ocPZ+I1pO+NVwAAAA9kZWNsYXJlX2NvbnNlbnQAAAAABAAAABIAAAAAAAAAAFHfT8oqfC474JH3EyQWQUdZBT/ZTVd54+h06RZHdQK5AAAABQAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAQAAAAA=",
+            ],
+            xdr: "AAAAAQ==",
+        },
+    ],
+    transaction_data: "AAAAAAAAAAMAAAAAAAAAAFHfT8oqfC474JH3EyQWQUdZBT/ZTVd54+h06RZHdQK5AAAABgAAAAG/2J0ci7UIoVcJ7B46MDV5XnDx/2BG9ocPZ+I1pO+NVwAAABQAAAABAAAAB1ygzb+dIYC5kv3ELi9w3A1TJ3iBNoAQXhRLYtBSgwDwAAAAAgAAAAYAAAAAAAAAAFHfT8oqfC474JH3EyQWQUdZBT/ZTVd54+h06RZHdQK5AAAAFRprKNbpJ9WfAAAAAAAAAAYAAAABv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAAQAAAAAQAAAAIAAAAPAAAABFdvcmsAAAAFAAAAAAAAAAEAAAABABkf8AAAAJAAAAKUAAAAAAAC5Ug=",
+    events: [
+        "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAAPAAAAD2RlY2xhcmVfY29uc2VudAAAAAAQAAAAAQAAAAQAAAASAAAAAAAAAABR30/KKnwuO+CR9xMkFkFHWQU/2U1XeePodOkWR3UCuQAAAAUAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAE=",
+        "AAAAAQAAAAAAAAABv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAABAAAAAAAAAAMAAAAPAAAAEGNvbnNlbnRfZGVjbGFyZWQAAAAFAAAAAAAAAAEAAAASAAAAAAAAAABR30/KKnwuO+CR9xMkFkFHWQU/2U1XeePodOkWR3UCuQAAABEAAAABAAAAAQAAAA8AAAATYWlfdHJhaW5pbmdfYWxsb3dlZAAAAAAAAAAAAQ==",
+        "AAAAAQAAAAAAAAABv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAPZGVjbGFyZV9jb25zZW50AAAAAAE=",
+    ],
+    restore_preamble: None,
+    state_changes: Some(
+        [
+            Created {
+                key: "AAAABgAAAAAAAAAAUd9Pyip8LjvgkfcTJBZBR1kFP9lNV3nj6HTpFkd1ArkAAAAVGmso1ukn1Z8AAAAA",
+                after: "AAAAAAAAAAYAAAAAAAAAAAAAAABR30/KKnwuO+CR9xMkFkFHWQU/2U1XeePodOkWR3UCuQAAABUaayjW6SfVnwAAAAAAAAABAAAAAA==",
+            },
+            Updated {
+                key: "AAAABgAAAAG/2J0ci7UIoVcJ7B46MDV5XnDx/2BG9ocPZ+I1pO+NVwAAABAAAAABAAAAAgAAAA8AAAAEV29yawAAAAUAAAAAAAAAAQAAAAE=",
+                before: "AFrNtQAAAAYAAAAAAAAAAb/YnRyLtQihVwnsHjowNXlecPH/YEb2hw9n4jWk741XAAAAEAAAAAEAAAACAAAADwAAAARXb3JrAAAABQAAAAAAAAABAAAAAQAAABEAAAABAAAACwAAAA8AAAAGYWN0aXZlAAAAAAAAAAAAAQAAAA8AAAAbY29uc2VudF9haV90cmFpbmluZ19hbGxvd2VkAAAAAAAAAAAAAAAADwAAABNjb25zZW50X2RlY2xhcmVkX2F0AAAAAAUAAAAAawljpAAAAA8AAAAMY29udGVudF9oYXNoAAAADQAAACAVn8ifxk8PPebiwMGD1f3e+pV5hmmZs6ge3/PwLL2U7wAAAA8AAAAKY3JlYXRlZF9hdAAAAAAABQAAAABrCWOfAAAADwAAAA9jdXJyZW50X3ZlcnNpb24AAAAAAwAAAAIAAAAPAAAAC2Rlc2NyaXB0aW9uAAAAAA4AAAA9RmljdGlvbmFsIGRlbW8gY29udGVudCBmb3IgU3RlbGxhciB0ZXN0bmV0LiBObyBwZXJzb25hbCBkYXRhLgAAAAAAAA8AAAACaWQAAAAAAAUAAAAAAAAAAQAAAA8AAAAFb3duZXIAAAAAAAASAAAAAAAAAABR30/KKnwuO+CR9xMkFkFHWQU/2U1XeePodOkWR3UCuQAAAA8AAAAJb3duZXJfc2VxAAAAAAAAAwAAAAAAAAAPAAAABXRpdGxlAAAAAAAADgAAABNIdW1hbk1hZGUgZGVtbyB3b3JrAAAAAAA=",
+                after: "AFrNtQAAAAYAAAAAAAAAAb/YnRyLtQihVwnsHjowNXlecPH/YEb2hw9n4jWk741XAAAAEAAAAAEAAAACAAAADwAAAARXb3JrAAAABQAAAAAAAAABAAAAAQAAABEAAAABAAAACwAAAA8AAAAGYWN0aXZlAAAAAAAAAAAAAQAAAA8AAAAbY29uc2VudF9haV90cmFpbmluZ19hbGxvd2VkAAAAAAAAAAABAAAADwAAABNjb25zZW50X2RlY2xhcmVkX2F0AAAAAAUAAAAAawlmZQAAAA8AAAAMY29udGVudF9oYXNoAAAADQAAACAVn8ifxk8PPebiwMGD1f3e+pV5hmmZs6ge3/PwLL2U7wAAAA8AAAAKY3JlYXRlZF9hdAAAAAAABQAAAABrCWOfAAAADwAAAA9jdXJyZW50X3ZlcnNpb24AAAAAAwAAAAIAAAAPAAAAC2Rlc2NyaXB0aW9uAAAAAA4AAAA9RmljdGlvbmFsIGRlbW8gY29udGVudCBmb3IgU3RlbGxhciB0ZXN0bmV0LiBObyBwZXJzb25hbCBkYXRhLgAAAAAAAA8AAAACaWQAAAAAAAUAAAAAAAAAAQAAAA8AAAAFb3duZXIAAAAAAAASAAAAAAAAAABR30/KKnwuO+CR9xMkFkFHWQU/2U1XeePodOkWR3UCuQAAAA8AAAAJb3duZXJfc2VxAAAAAAAAAwAAAAAAAAAPAAAABXRpdGxlAAAAAAAADgAAABNIdW1hbk1hZGUgZGVtbyB3b3JrAAAAAAA=",
+            },
+        ],
+    ),
+    latest_ledger: 5950901,
+    error: None,
+}
+ℹ️  Signing transaction: 6a7dd9543ff17c1a30ea40e5d703a167204b37fa3027fde1ea469787c6a1bfd2
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/6a7dd9543ff17c1a30ea40e5d703a167204b37fa3027fde1ea469787c6a1bfd2
+2026-11-27T11:15:54.332892Z DEBUG soroban_cli::log::event: 0: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAAPAAAAD2RlY2xhcmVfY29uc2VudAAAAAAQAAAAAQAAAAQAAAASAAAAAAAAAABR30/KKnwuO+CR9xMkFkFHWQU/2U1XeePodOkWR3UCuQAAAAUAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAE= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"fn_call"},{"bytes":"bfd89d1c8bb508a15709ec1e3a3035795e70f1ff6046f6870f67e235a4ef8d57"},{"symbol":"declare_consent"}],"data":{"vec":[{"address":"GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"},{"u64":"1"},{"bool":true},{"bool":true}]}}}}}
+2026-11-27T11:15:54.332937Z DEBUG soroban_cli::log::event: 1: AAAAAQAAAAAAAAABv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAABAAAAAAAAAAMAAAAPAAAAEGNvbnNlbnRfZGVjbGFyZWQAAAAFAAAAAAAAAAEAAAASAAAAAAAAAABR30/KKnwuO+CR9xMkFkFHWQU/2U1XeePodOkWR3UCuQAAABEAAAABAAAAAQAAAA8AAAATYWlfdHJhaW5pbmdfYWxsb3dlZAAAAAAAAAAAAQ== {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":"CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV","type":"contract","body":{"v0":{"topics":[{"symbol":"consent_declared"},{"u64":"1"},{"address":"GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"}],"data":{"map":[{"key":{"symbol":"ai_training_allowed"},"val":{"bool":true}}]}}}}}
+2026-11-27T11:15:54.332950Z DEBUG soroban_cli::log::event: 2: AAAAAQAAAAAAAAABv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAPZGVjbGFyZV9jb25zZW50AAAAAAE= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":"CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV","type":"diagnostic","body":{"v0":{"topics":[{"symbol":"fn_return"},{"symbol":"declare_consent"}],"data":"void"}}}}
+2026-11-27T11:15:54.332962Z DEBUG soroban_cli::log::event: 3: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAACnJlYWRfZW50cnkAAAAAAAUAAAAAAAAABQ== {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"read_entry"}],"data":{"u64":"5"}}}}}
+2026-11-27T11:15:54.332972Z DEBUG soroban_cli::log::event: 4: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAAC3dyaXRlX2VudHJ5AAAAAAUAAAAAAAAAAg== {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"write_entry"}],"data":{"u64":"2"}}}}}
+2026-11-27T11:15:54.332982Z DEBUG soroban_cli::log::event: 5: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAAEGxlZGdlcl9yZWFkX2J5dGUAAAAFAAAAAAAAAJA= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"ledger_read_byte"}],"data":{"u64":"144"}}}}}
+2026-11-27T11:15:54.332990Z DEBUG soroban_cli::log::event: 6: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAAEWxlZGdlcl93cml0ZV9ieXRlAAAAAAAABQAAAAAAAAKU {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"ledger_write_byte"}],"data":{"u64":"660"}}}}}
+2026-11-27T11:15:54.332998Z DEBUG soroban_cli::log::event: 7: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAADXJlYWRfa2V5X2J5dGUAAAAAAAAFAAAAAAAAACg= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"read_key_byte"}],"data":{"u64":"40"}}}}}
+2026-11-27T11:15:54.333006Z DEBUG soroban_cli::log::event: 8: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAADndyaXRlX2tleV9ieXRlAAAAAAAFAAAAAAAAAAA= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"write_key_byte"}],"data":{"u64":"0"}}}}}
+2026-11-27T11:15:54.333081Z DEBUG soroban_cli::log::event: 9: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAADnJlYWRfZGF0YV9ieXRlAAAAAAAFAAAAAAAAAJA= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"read_data_byte"}],"data":{"u64":"144"}}}}}
+2026-11-27T11:15:54.333096Z DEBUG soroban_cli::log::event: 10: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAAD3dyaXRlX2RhdGFfYnl0ZQAAAAAFAAAAAAAAApQ= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"write_data_byte"}],"data":{"u64":"660"}}}}}
+2026-11-27T11:15:54.333107Z DEBUG soroban_cli::log::event: 11: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAADnJlYWRfY29kZV9ieXRlAAAAAAAFAAAAAAAAAAA= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"read_code_byte"}],"data":{"u64":"0"}}}}}
+2026-11-27T11:15:54.333118Z DEBUG soroban_cli::log::event: 12: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAAD3dyaXRlX2NvZGVfYnl0ZQAAAAAFAAAAAAAAAAA= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"write_code_byte"}],"data":{"u64":"0"}}}}}
+2026-11-27T11:15:54.333129Z DEBUG soroban_cli::log::event: 13: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAACmVtaXRfZXZlbnQAAAAAAAUAAAAAAAAAAQ== {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"emit_event"}],"data":{"u64":"1"}}}}}
+2026-11-27T11:15:54.333180Z DEBUG soroban_cli::log::event: 14: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAAD2VtaXRfZXZlbnRfYnl0ZQAAAAAFAAAAAAAAALg= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"emit_event_byte"}],"data":{"u64":"184"}}}}}
+2026-11-27T11:15:54.333195Z DEBUG soroban_cli::log::event: 15: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAACGNwdV9pbnNuAAAABQAAAAAAF7dE {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"cpu_insn"}],"data":{"u64":"1554244"}}}}}
+2026-11-27T11:15:54.333207Z DEBUG soroban_cli::log::event: 16: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAACG1lbV9ieXRlAAAABQAAAAAAE6lj {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"mem_byte"}],"data":{"u64":"1288547"}}}}}
+2026-11-27T11:15:54.333223Z DEBUG soroban_cli::log::event: 17: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAAEWludm9rZV90aW1lX25zZWNzAAAAAAAABQAAAAAABx6h {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"invoke_time_nsecs"}],"data":{"u64":"466593"}}}}}
+2026-11-27T11:15:54.333234Z DEBUG soroban_cli::log::event: 18: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAAD21heF9yd19rZXlfYnl0ZQAAAAAFAAAAAAAAAFA= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"max_rw_key_byte"}],"data":{"u64":"80"}}}}}
+2026-11-27T11:15:54.333246Z DEBUG soroban_cli::log::event: 19: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAAEG1heF9yd19kYXRhX2J5dGUAAAAFAAAAAAAAAkg= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"max_rw_data_byte"}],"data":{"u64":"584"}}}}}
+2026-11-27T11:15:54.333258Z DEBUG soroban_cli::log::event: 20: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAAEG1heF9yd19jb2RlX2J5dGUAAAAFAAAAAAAAAAA= {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"max_rw_code_byte"}],"data":{"u64":"0"}}}}}
+2026-11-27T11:15:54.333269Z DEBUG soroban_cli::log::event: 21: AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAACAAAADwAAAAxjb3JlX21ldHJpY3MAAAAPAAAAE21heF9lbWl0X2V2ZW50X2J5dGUAAAAABQAAAAAAAAC0 {"in_successful_contract_call":true,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"core_metrics"},{"symbol":"max_emit_event_byte"}],"data":{"u64":"180"}}}}}
+📅 CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV - Success - Event: ConsentDeclared (consent_declared), work_id: 1, owner: "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM", ai_training_allowed: true
+null
+# exit: 0

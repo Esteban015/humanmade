@@ -1,0 +1,7 @@
+# bump_license --license_id 1 --send=yes
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 71d950e26ca368d67fa3edd747fcb478d3b2c7fe0253df55170e06a11378bc4d
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/71d950e26ca368d67fa3edd747fcb478d3b2c7fe0253df55170e06a11378bc4d
+null

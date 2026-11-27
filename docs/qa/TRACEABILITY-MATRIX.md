@@ -267,3 +267,24 @@ Veredicto QA para G2 en INC1-QA-02: **NO-GO** (superado por la revalidacion INC1
 | I1-QA-10 | Abierto (Baja, opcional) | TC-03 multibyte, TC-119 vacios, TC-113 (`WorkLicenseCount`, `bump_license` sin auth), TC-107 |
 
 Veredicto QA G2: **GO** (ver `INC1-TEST-REPORT.md` §9). Condicion externa: SEC GO.
+
+## H. Estado tras INC2-QA-01 (2026-11-27, testnet, G3 lado QA)
+
+Detalle y evidencia: `docs/qa/INC2-TESTNET-REPORT.md` y `docs/qa/evidence/G3/`. Veredicto QA para G3: **GO** con condiciones.
+
+| TC | Estado | Evidencia / nota |
+|---|---|---|
+| TC-80 | PASS | `payment_token == CDLZFC3S...GYSC`, `interface_version == 2`, wasm hash de la instancia == aprobado `5ca0cdbf...00f0` (RPC `getLedgerEntries` + CLI) |
+| TC-81 | PASS (parcial en `bump_*`) | `register_work`, `declare_consent`, `publish_terms`, `purchase` confirmadas (hashes de BC, verificados por RPC y Expert API); `get_listing` y `bump_license` OK; `bump_instance`/`bump_work` enviados: NOT RUN (`bump_work` solo simulado) |
+| TC-82 | PASS | Compra v1 y compra v2 conciliadas al stroop: `dA == +P`, `dB == -(P + fee_charged)`; `price_paid`, `ledger` y evento con el `txHash` coinciden |
+| TC-83 | PASS con matiz | `AlreadyLicensed` (#13) probado sobre v2 (sin tx, saldos intactos). Sobre v1 no es alcanzable: v2 quedó vigente por el incidente documentado, y la simulación da #10 |
+| TC-84 | PASS | #10, #11, #12 y #17 rechazados por simulación con emisor HM; sin licencia nueva, saldos intactos |
+| TC-85 | PASS | Auth ajena rechazada **on-chain** (`Error(Auth, InvalidAction)`, tx FAILED) en `declare_consent`, `publish_terms` y `purchase`; NotOwner #6 por simulación. Hallazgo: el CLI auto-firma con identidades locales (QA-D-01) |
+| TC-86 | PARCIAL | Insuficiente: `Error(Contract, #10)` emitido por el SAC confirmado y distinguible por `contract_id` (hipótesis [H] confirmada). Subcasos de saldo exacto P y `P+fee+RESERVE_MARGIN-1`: NOT RUN (pasan a G4) |
+| TC-87 | PARCIAL | `max_entry_ttl` 3 110 400 >= `TTL_EXTEND_TO` 1 555 200; `liveUntil` leído; `bump_license` enviado sin cambio (no-op sobre el umbral, comportamiento esperado de `extend_ttl`); aumento de `liveUntil` no observable hoy; `restore` documentado, no ejecutado |
+| TC-88 | NOT RUN | No se despliegan contratos nuevos en esta tarea |
+| TC-93 | NOT RUN | Requiere la UI (G4); los hashes de este reporte sí resuelven en RPC y Expert |
+| TC-120 | PASS (parte TN) | Reenvío del XDR firmado no se reaplica (RPC `TRY_AGAIN_LATER`, CLI devuelve la tx original); sin segunda licencia ni cobro. No se observó el literal `txBadSeq` |
+| TC-124 | NOT RUN | Archivado real no alcanzable hoy (TTL ~90 días); procedimiento `stellar contract restore` documentado en el reporte |
+
+QA-03: **cerrado con evidencia en testnet** (regla por emisor del diagnostic event). QA-10: cadena de auth buyer -> SAC confirmada en red (compra v1 y v2 con transfer del SAC en la misma tx). QA-11: SAC confirmado on-chain. QA-12: `max_entry_ttl` verificado; la extensión de `liveUntil` sigue pendiente.

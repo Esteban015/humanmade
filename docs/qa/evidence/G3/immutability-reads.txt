@@ -1,0 +1,14 @@
+> get_license --license_id 1
+{"ai_training_allowed":false,"buyer":"GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E","buyer_seq":0,"consent_declared_at":1795777444,"id":1,"ledger":5950795,"owner":"GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM","price_paid":"100000000","purchased_at":1795777619,"terms_hash":"1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b","terms_version":1,"work_id":1,"work_seq":0}
+> get_license --license_id 2
+{"ai_training_allowed":false,"buyer":"GD4WGSYEZ4WK2PQD2VIDGNQNQOB3A6HB7XH3ZFHJXAL3NDNT4U3JPFUS","buyer_seq":0,"consent_declared_at":1795777444,"id":2,"ledger":5950938,"owner":"GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM","price_paid":"200000000","purchased_at":1795778334,"terms_hash":"abababababababababababababababababababababababababababababababab","terms_version":2,"work_id":1,"work_seq":1}
+> get_terms --work_id 1 --version 1
+{"ai_training_allowed":false,"consent_declared_at":1795777444,"price":"100000000","published_at":1795777589,"terms_hash":"1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b","terms_uri":"","version":1,"work_id":1}
+> get_terms --work_id 1 --version 2
+{"ai_training_allowed":false,"consent_declared_at":1795777444,"price":"200000000","published_at":1795778149,"terms_hash":"abababababababababababababababababababababababababababababababab","terms_uri":"x","version":2,"work_id":1}
+> get_work --work_id 1
+{"active":true,"consent_ai_training_allowed":true,"consent_declared_at":1795778154,"content_hash":"159fc89fc64f0f3de6e2c0c183d5fddefa9579866999b3a81edff3f02cbd94ef","created_at":1795777439,"current_version":2,"description":"Fictional demo content for Stellar testnet. No personal data.","id":1,"owner":"GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM","owner_seq":0,"title":"HumanMade demo work"}
+> buyer_license_count --buyer GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E
+1
+> work_license_count --work_id 1
+2

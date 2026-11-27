@@ -1,0 +1,2661 @@
+{
+ "latestLedger": 5950887,
+ "latestLedgerCloseTime": "1795778079",
+ "oldestLedger": 5829928,
+ "oldestLedgerCloseTime": "1795173280",
+ "status": "SUCCESS",
+ "txHash": "5b3d3175e5b879c12b1f635164c31a7ff90c9e4d479b3b789cb5fb0a981c0b06",
+ "applicationOrder": 20,
+ "feeBump": false,
+ "envelopeJson": {
+  "tx": {
+   "tx": {
+    "source_account": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E",
+    "fee": 3053930,
+    "seq_num": "25558255161835521",
+    "cond": "none",
+    "memo": "none",
+    "operations": [
+     {
+      "source_account": null,
+      "body": {
+       "invoke_host_function": {
+        "host_function": {
+         "invoke_contract": {
+          "contract_address": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+          "function_name": "purchase",
+          "args": [
+           {
+            "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+           },
+           {
+            "u64": "1"
+           },
+           {
+            "u32": 1
+           },
+           {
+            "i128": "100000000"
+           },
+           {
+            "bytes": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b"
+           }
+          ]
+         }
+        },
+        "auth": [
+         {
+          "credentials": "source_account",
+          "root_invocation": {
+           "function": {
+            "contract_fn": {
+             "contract_address": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+             "function_name": "purchase",
+             "args": [
+              {
+               "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+              },
+              {
+               "u64": "1"
+              },
+              {
+               "u32": 1
+              },
+              {
+               "i128": "100000000"
+              },
+              {
+               "bytes": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b"
+              }
+             ]
+            }
+           },
+           "sub_invocations": [
+            {
+             "function": {
+              "contract_fn": {
+               "contract_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+               "function_name": "transfer",
+               "args": [
+                {
+                 "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+                },
+                {
+                 "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+                },
+                {
+                 "i128": "100000000"
+                }
+               ]
+              }
+             },
+             "sub_invocations": []
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "ext": {
+     "v1": {
+      "ext": "v0",
+      "resources": {
+       "footprint": {
+        "read_only": [
+         {
+          "contract_data": {
+           "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+           "key": {
+            "vec": [
+             {
+              "symbol": "Terms"
+             },
+             {
+              "u64": "1"
+             },
+             {
+              "u32": 1
+             }
+            ]
+           },
+           "durability": "persistent"
+          }
+         },
+         {
+          "contract_data": {
+           "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+           "key": {
+            "vec": [
+             {
+              "symbol": "Work"
+             },
+             {
+              "u64": "1"
+             }
+            ]
+           },
+           "durability": "persistent"
+          }
+         },
+         {
+          "contract_data": {
+           "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+           "key": "ledger_key_contract_instance",
+           "durability": "persistent"
+          }
+         },
+         {
+          "contract_code": {
+           "hash": "5ca0cdbf9d2180b992fdc42e2f70dc0d532778813680105e144b62d0528300f0"
+          }
+         }
+        ],
+        "read_write": [
+         {
+          "account": {
+           "account_id": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+          }
+         },
+         {
+          "account": {
+           "account_id": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+          }
+         },
+         {
+          "contract_data": {
+           "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+           "key": {
+            "vec": [
+             {
+              "symbol": "BuyerLicenseCount"
+             },
+             {
+              "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+             }
+            ]
+           },
+           "durability": "persistent"
+          }
+         },
+         {
+          "contract_data": {
+           "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+           "key": {
+            "vec": [
+             {
+              "symbol": "License"
+             },
+             {
+              "u64": "1"
+             }
+            ]
+           },
+           "durability": "persistent"
+          }
+         },
+         {
+          "contract_data": {
+           "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+           "key": {
+            "vec": [
+             {
+              "symbol": "LicenseKey"
+             },
+             {
+              "u64": "1"
+             },
+             {
+              "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+             },
+             {
+              "u32": 1
+             }
+            ]
+           },
+           "durability": "persistent"
+          }
+         },
+         {
+          "contract_data": {
+           "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+           "key": {
+            "vec": [
+             {
+              "symbol": "LicenseOfBuyer"
+             },
+             {
+              "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+             },
+             {
+              "u32": 0
+             }
+            ]
+           },
+           "durability": "persistent"
+          }
+         },
+         {
+          "contract_data": {
+           "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+           "key": {
+            "vec": [
+             {
+              "symbol": "LicenseOfWork"
+             },
+             {
+              "u64": "1"
+             },
+             {
+              "u32": 0
+             }
+            ]
+           },
+           "durability": "persistent"
+          }
+         },
+         {
+          "contract_data": {
+           "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+           "key": {
+            "vec": [
+             {
+              "symbol": "WorkLicenseCount"
+             },
+             {
+              "u64": "1"
+             }
+            ]
+           },
+           "durability": "persistent"
+          }
+         },
+         {
+          "contract_data": {
+           "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+           "key": "ledger_key_contract_instance",
+           "durability": "persistent"
+          }
+         }
+        ]
+       },
+       "instructions": 1752421,
+       "disk_read_bytes": 288,
+       "write_bytes": 1908
+      },
+      "resource_fee": "3053830"
+     }
+    }
+   },
+   "signatures": [
+    {
+     "hint": "305b8748",
+     "signature": "5ae8a81e8a676851a24bb225558b9b97c809723bf54d97ca8aac3d21188316e7ce4d51a9e59c4d609301f3c97736b03229fba4301d8cd71bfcd95150d57a5d08"
+    }
+   ]
+  }
+ },
+ "resultJson": {
+  "fee_charged": "2653836",
+  "result": {
+   "tx_success": [
+    {
+     "op_inner": {
+      "invoke_host_function": {
+       "success": "3c8645acdd529d81abd39af9f22a80b5a9102a5a4414a730a8f9a252047daff4"
+      }
+     }
+    }
+   ]
+  },
+  "ext": "v0"
+ },
+ "resultMetaJson": {
+  "v4": {
+   "ext": "v0",
+   "tx_changes_before": [
+    {
+     "state": {
+      "last_modified_ledger_seq": 5950795,
+      "data": {
+       "account": {
+        "account_id": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E",
+        "balance": "99996946070",
+        "seq_num": "25558255161835520",
+        "num_sub_entries": 0,
+        "inflation_dest": null,
+        "flags": 0,
+        "home_domain": "",
+        "thresholds": "01000000",
+        "signers": [],
+        "ext": "v0"
+       }
+      },
+      "ext": "v0"
+     }
+    },
+    {
+     "updated": {
+      "last_modified_ledger_seq": 5950795,
+      "data": {
+       "account": {
+        "account_id": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E",
+        "balance": "99996946070",
+        "seq_num": "25558255161835521",
+        "num_sub_entries": 0,
+        "inflation_dest": null,
+        "flags": 0,
+        "home_domain": "",
+        "thresholds": "01000000",
+        "signers": [],
+        "ext": {
+         "v1": {
+          "liabilities": {
+           "buying": "0",
+           "selling": "0"
+          },
+          "ext": {
+           "v2": {
+            "num_sponsored": 0,
+            "num_sponsoring": 0,
+            "signer_sponsoring_i_ds": [],
+            "ext": {
+             "v3": {
+              "ext": "v0",
+              "seq_ledger": 5950795,
+              "seq_time": "1795777619"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "ext": "v0"
+     }
+    }
+   ],
+   "operations": [
+    {
+     "ext": "v0",
+     "changes": [
+      {
+       "created": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "ttl": {
+          "key_hash": "db47acf05efcaa9a594f654cef03cff45a386a2a9d883b3c9baad6e45dc9753d",
+          "live_until_ledger_seq": 7505995
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "created": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "contract_data": {
+          "ext": "v0",
+          "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+          "key": {
+           "vec": [
+            {
+             "symbol": "WorkLicenseCount"
+            },
+            {
+             "u64": "1"
+            }
+           ]
+          },
+          "durability": "persistent",
+          "val": {
+           "u32": 1
+          }
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "created": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "ttl": {
+          "key_hash": "5b26c47a1be763e71f3e9cb988147b3b42e9d08289d0f56a5e7267a39018dec2",
+          "live_until_ledger_seq": 7505995
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "created": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "ttl": {
+          "key_hash": "ece08fcd24aff5fd61c3bea06e998560e361289a4648abda32287f520b3f1bf0",
+          "live_until_ledger_seq": 7505995
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "created": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "contract_data": {
+          "ext": "v0",
+          "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+          "key": {
+           "vec": [
+            {
+             "symbol": "BuyerLicenseCount"
+            },
+            {
+             "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+            }
+           ]
+          },
+          "durability": "persistent",
+          "val": {
+           "u32": 1
+          }
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "created": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "contract_data": {
+          "ext": "v0",
+          "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+          "key": {
+           "vec": [
+            {
+             "symbol": "LicenseKey"
+            },
+            {
+             "u64": "1"
+            },
+            {
+             "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+            },
+            {
+             "u32": 1
+            }
+           ]
+          },
+          "durability": "persistent",
+          "val": {
+           "u64": "1"
+          }
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "created": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "ttl": {
+          "key_hash": "5f85c8b1a76125d23eb9d69489aaf952a97ea01ebb8e60bc948cdf8e6fe800b3",
+          "live_until_ledger_seq": 7505995
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "created": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "ttl": {
+          "key_hash": "fbd51ea482ea1fce96f725658922aca05a186bbed179f9a12bb01ccd49097b86",
+          "live_until_ledger_seq": 7505995
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "state": {
+        "last_modified_ledger_seq": 5950759,
+        "data": {
+         "contract_data": {
+          "ext": "v0",
+          "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+          "key": "ledger_key_contract_instance",
+          "durability": "persistent",
+          "val": {
+           "contract_instance": {
+            "executable": {
+             "wasm": "5ca0cdbf9d2180b992fdc42e2f70dc0d532778813680105e144b62d0528300f0"
+            },
+            "storage": [
+             {
+              "key": {
+               "vec": [
+                {
+                 "symbol": "Config"
+                }
+               ]
+              },
+              "val": {
+               "map": [
+                {
+                 "key": {
+                  "symbol": "admin"
+                 },
+                 "val": "void"
+                },
+                {
+                 "key": {
+                  "symbol": "payment_token"
+                 },
+                 "val": {
+                  "address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "key": {
+               "vec": [
+                {
+                 "symbol": "LicenseCount"
+                }
+               ]
+              },
+              "val": {
+               "u64": "0"
+              }
+             },
+             {
+              "key": {
+               "vec": [
+                {
+                 "symbol": "WorkCount"
+                }
+               ]
+              },
+              "val": {
+               "u64": "1"
+              }
+             }
+            ]
+           }
+          }
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "updated": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "contract_data": {
+          "ext": "v0",
+          "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+          "key": "ledger_key_contract_instance",
+          "durability": "persistent",
+          "val": {
+           "contract_instance": {
+            "executable": {
+             "wasm": "5ca0cdbf9d2180b992fdc42e2f70dc0d532778813680105e144b62d0528300f0"
+            },
+            "storage": [
+             {
+              "key": {
+               "vec": [
+                {
+                 "symbol": "Config"
+                }
+               ]
+              },
+              "val": {
+               "map": [
+                {
+                 "key": {
+                  "symbol": "admin"
+                 },
+                 "val": "void"
+                },
+                {
+                 "key": {
+                  "symbol": "payment_token"
+                 },
+                 "val": {
+                  "address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "key": {
+               "vec": [
+                {
+                 "symbol": "LicenseCount"
+                }
+               ]
+              },
+              "val": {
+               "u64": "1"
+              }
+             },
+             {
+              "key": {
+               "vec": [
+                {
+                 "symbol": "WorkCount"
+                }
+               ]
+              },
+              "val": {
+               "u64": "1"
+              }
+             }
+            ]
+           }
+          }
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "created": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "contract_data": {
+          "ext": "v0",
+          "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+          "key": {
+           "vec": [
+            {
+             "symbol": "License"
+            },
+            {
+             "u64": "1"
+            }
+           ]
+          },
+          "durability": "persistent",
+          "val": {
+           "map": [
+            {
+             "key": {
+              "symbol": "ai_training_allowed"
+             },
+             "val": {
+              "bool": false
+             }
+            },
+            {
+             "key": {
+              "symbol": "buyer"
+             },
+             "val": {
+              "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+             }
+            },
+            {
+             "key": {
+              "symbol": "buyer_seq"
+             },
+             "val": {
+              "u32": 0
+             }
+            },
+            {
+             "key": {
+              "symbol": "consent_declared_at"
+             },
+             "val": {
+              "u64": "1795777444"
+             }
+            },
+            {
+             "key": {
+              "symbol": "id"
+             },
+             "val": {
+              "u64": "1"
+             }
+            },
+            {
+             "key": {
+              "symbol": "ledger"
+             },
+             "val": {
+              "u32": 5950795
+             }
+            },
+            {
+             "key": {
+              "symbol": "owner"
+             },
+             "val": {
+              "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+             }
+            },
+            {
+             "key": {
+              "symbol": "price_paid"
+             },
+             "val": {
+              "i128": "100000000"
+             }
+            },
+            {
+             "key": {
+              "symbol": "purchased_at"
+             },
+             "val": {
+              "u64": "1795777619"
+             }
+            },
+            {
+             "key": {
+              "symbol": "terms_hash"
+             },
+             "val": {
+              "bytes": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b"
+             }
+            },
+            {
+             "key": {
+              "symbol": "terms_version"
+             },
+             "val": {
+              "u32": 1
+             }
+            },
+            {
+             "key": {
+              "symbol": "work_id"
+             },
+             "val": {
+              "u64": "1"
+             }
+            },
+            {
+             "key": {
+              "symbol": "work_seq"
+             },
+             "val": {
+              "u32": 0
+             }
+            }
+           ]
+          }
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "created": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "ttl": {
+          "key_hash": "767a7593141b5599f1848dfcc85cb3d2ac22495e71c2e238a3baf266e797ab8f",
+          "live_until_ledger_seq": 7505995
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "state": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "account": {
+          "account_id": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E",
+          "balance": "99996946070",
+          "seq_num": "25558255161835521",
+          "num_sub_entries": 0,
+          "inflation_dest": null,
+          "flags": 0,
+          "home_domain": "",
+          "thresholds": "01000000",
+          "signers": [],
+          "ext": {
+           "v1": {
+            "liabilities": {
+             "buying": "0",
+             "selling": "0"
+            },
+            "ext": {
+             "v2": {
+              "num_sponsored": 0,
+              "num_sponsoring": 0,
+              "signer_sponsoring_i_ds": [],
+              "ext": {
+               "v3": {
+                "ext": "v0",
+                "seq_ledger": 5950795,
+                "seq_time": "1795777619"
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "updated": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "account": {
+          "account_id": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E",
+          "balance": "99896946070",
+          "seq_num": "25558255161835521",
+          "num_sub_entries": 0,
+          "inflation_dest": null,
+          "flags": 0,
+          "home_domain": "",
+          "thresholds": "01000000",
+          "signers": [],
+          "ext": {
+           "v1": {
+            "liabilities": {
+             "buying": "0",
+             "selling": "0"
+            },
+            "ext": {
+             "v2": {
+              "num_sponsored": 0,
+              "num_sponsoring": 0,
+              "signer_sponsoring_i_ds": [],
+              "ext": {
+               "v3": {
+                "ext": "v0",
+                "seq_ledger": 5950795,
+                "seq_time": "1795777619"
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "created": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "contract_data": {
+          "ext": "v0",
+          "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+          "key": {
+           "vec": [
+            {
+             "symbol": "LicenseOfWork"
+            },
+            {
+             "u64": "1"
+            },
+            {
+             "u32": 0
+            }
+           ]
+          },
+          "durability": "persistent",
+          "val": {
+           "u64": "1"
+          }
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "created": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "contract_data": {
+          "ext": "v0",
+          "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+          "key": {
+           "vec": [
+            {
+             "symbol": "LicenseOfBuyer"
+            },
+            {
+             "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+            },
+            {
+             "u32": 0
+            }
+           ]
+          },
+          "durability": "persistent",
+          "val": {
+           "u64": "1"
+          }
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "state": {
+        "last_modified_ledger_seq": 5950789,
+        "data": {
+         "account": {
+          "account_id": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+          "balance": "99997014663",
+          "seq_num": "25558250866868227",
+          "num_sub_entries": 0,
+          "inflation_dest": null,
+          "flags": 0,
+          "home_domain": "",
+          "thresholds": "01000000",
+          "signers": [],
+          "ext": {
+           "v1": {
+            "liabilities": {
+             "buying": "0",
+             "selling": "0"
+            },
+            "ext": {
+             "v2": {
+              "num_sponsored": 0,
+              "num_sponsoring": 0,
+              "signer_sponsoring_i_ds": [],
+              "ext": {
+               "v3": {
+                "ext": "v0",
+                "seq_ledger": 5950789,
+                "seq_time": "1795777589"
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "ext": "v0"
+       }
+      },
+      {
+       "updated": {
+        "last_modified_ledger_seq": 5950795,
+        "data": {
+         "account": {
+          "account_id": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+          "balance": "100097014663",
+          "seq_num": "25558250866868227",
+          "num_sub_entries": 0,
+          "inflation_dest": null,
+          "flags": 0,
+          "home_domain": "",
+          "thresholds": "01000000",
+          "signers": [],
+          "ext": {
+           "v1": {
+            "liabilities": {
+             "buying": "0",
+             "selling": "0"
+            },
+            "ext": {
+             "v2": {
+              "num_sponsored": 0,
+              "num_sponsoring": 0,
+              "signer_sponsoring_i_ds": [],
+              "ext": {
+               "v3": {
+                "ext": "v0",
+                "seq_ledger": 5950789,
+                "seq_time": "1795777589"
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "ext": "v0"
+       }
+      }
+     ],
+     "events": [
+      {
+       "ext": "v0",
+       "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+       "type": "contract",
+       "body": {
+        "v0": {
+         "topics": [
+          {
+           "symbol": "license_purchased"
+          },
+          {
+           "u64": "1"
+          },
+          {
+           "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+          }
+         ],
+         "data": {
+          "map": [
+           {
+            "key": {
+             "symbol": "license_id"
+            },
+            "val": {
+             "u64": "1"
+            }
+           },
+           {
+            "key": {
+             "symbol": "owner"
+            },
+            "val": {
+             "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+            }
+           },
+           {
+            "key": {
+             "symbol": "price_paid"
+            },
+            "val": {
+             "i128": "100000000"
+            }
+           },
+           {
+            "key": {
+             "symbol": "terms_hash"
+            },
+            "val": {
+             "bytes": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b"
+            }
+           },
+           {
+            "key": {
+             "symbol": "terms_version"
+            },
+            "val": {
+             "u32": 1
+            }
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "ext": "v0",
+       "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+       "type": "contract",
+       "body": {
+        "v0": {
+         "topics": [
+          {
+           "symbol": "transfer"
+          },
+          {
+           "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+          },
+          {
+           "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+          },
+          {
+           "string": "native"
+          }
+         ],
+         "data": {
+          "i128": "100000000"
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "tx_changes_after": [],
+   "soroban_meta": {
+    "ext": {
+     "v1": {
+      "ext": "v0",
+      "total_non_refundable_resource_fee_charged": "18700",
+      "total_refundable_resource_fee_charged": "2635036",
+      "rent_fee_charged": "2633629"
+     }
+    },
+    "return_value": {
+     "u64": "1"
+    }
+   },
+   "events": [
+    {
+     "stage": "before_all_txs",
+     "event": {
+      "ext": "v0",
+      "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "type": "contract",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "fee"
+         },
+         {
+          "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+         }
+        ],
+        "data": {
+         "i128": "3053930"
+        }
+       }
+      }
+     }
+    },
+    {
+     "stage": "after_all_txs",
+     "event": {
+      "ext": "v0",
+      "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "type": "contract",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "fee"
+         },
+         {
+          "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+         }
+        ],
+        "data": {
+         "i128": "-400094"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "diagnostic_events": [
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "fn_call"
+         },
+         {
+          "bytes": "bfd89d1c8bb508a15709ec1e3a3035795e70f1ff6046f6870f67e235a4ef8d57"
+         },
+         {
+          "symbol": "purchase"
+         }
+        ],
+        "data": {
+         "vec": [
+          {
+           "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+          },
+          {
+           "u64": "1"
+          },
+          {
+           "u32": 1
+          },
+          {
+           "i128": "100000000"
+          },
+          {
+           "bytes": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b"
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+      "type": "contract",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "license_purchased"
+         },
+         {
+          "u64": "1"
+         },
+         {
+          "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+         }
+        ],
+        "data": {
+         "map": [
+          {
+           "key": {
+            "symbol": "license_id"
+           },
+           "val": {
+            "u64": "1"
+           }
+          },
+          {
+           "key": {
+            "symbol": "owner"
+           },
+           "val": {
+            "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+           }
+          },
+          {
+           "key": {
+            "symbol": "price_paid"
+           },
+           "val": {
+            "i128": "100000000"
+           }
+          },
+          {
+           "key": {
+            "symbol": "terms_hash"
+           },
+           "val": {
+            "bytes": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b"
+           }
+          },
+          {
+           "key": {
+            "symbol": "terms_version"
+           },
+           "val": {
+            "u32": 1
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "fn_call"
+         },
+         {
+          "bytes": "d7928b72c2703ccfeaf7eb9ff4ef4d504a55a8b979fc9b450ea2c842b4d1ce61"
+         },
+         {
+          "symbol": "transfer"
+         }
+        ],
+        "data": {
+         "vec": [
+          {
+           "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+          },
+          {
+           "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+          },
+          {
+           "i128": "100000000"
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "type": "contract",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "transfer"
+         },
+         {
+          "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+         },
+         {
+          "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+         },
+         {
+          "string": "native"
+         }
+        ],
+        "data": {
+         "i128": "100000000"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "fn_return"
+         },
+         {
+          "symbol": "transfer"
+         }
+        ],
+        "data": "void"
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "fn_return"
+         },
+         {
+          "symbol": "purchase"
+         }
+        ],
+        "data": {
+         "u64": "1"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "read_entry"
+         }
+        ],
+        "data": {
+         "u64": "13"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "write_entry"
+         }
+        ],
+        "data": {
+         "u64": "9"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "ledger_read_byte"
+         }
+        ],
+        "data": {
+         "u64": "288"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "ledger_write_byte"
+         }
+        ],
+        "data": {
+         "u64": "1908"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "read_key_byte"
+         }
+        ],
+        "data": {
+         "u64": "80"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "write_key_byte"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "read_data_byte"
+         }
+        ],
+        "data": {
+         "u64": "288"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "write_data_byte"
+         }
+        ],
+        "data": {
+         "u64": "1908"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "read_code_byte"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "write_code_byte"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "emit_event"
+         }
+        ],
+        "data": {
+         "u64": "2"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "emit_event_byte"
+         }
+        ],
+        "data": {
+         "u64": "576"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "cpu_insn"
+         }
+        ],
+        "data": {
+         "u64": "1583190"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "mem_byte"
+         }
+        ],
+        "data": {
+         "u64": "1344363"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "invoke_time_nsecs"
+         }
+        ],
+        "data": {
+         "u64": "782880"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "max_rw_key_byte"
+         }
+        ],
+        "data": {
+         "u64": "140"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "max_rw_data_byte"
+         }
+        ],
+        "data": {
+         "u64": "596"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "max_rw_code_byte"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": true,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "max_emit_event_byte"
+         }
+        ],
+        "data": {
+         "u64": "372"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "diagnosticEventsJson": [
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "fn_call"
+       },
+       {
+        "bytes": "bfd89d1c8bb508a15709ec1e3a3035795e70f1ff6046f6870f67e235a4ef8d57"
+       },
+       {
+        "symbol": "purchase"
+       }
+      ],
+      "data": {
+       "vec": [
+        {
+         "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+        },
+        {
+         "u64": "1"
+        },
+        {
+         "u32": 1
+        },
+        {
+         "i128": "100000000"
+        },
+        {
+         "bytes": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+    "type": "contract",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "license_purchased"
+       },
+       {
+        "u64": "1"
+       },
+       {
+        "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+       }
+      ],
+      "data": {
+       "map": [
+        {
+         "key": {
+          "symbol": "license_id"
+         },
+         "val": {
+          "u64": "1"
+         }
+        },
+        {
+         "key": {
+          "symbol": "owner"
+         },
+         "val": {
+          "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+         }
+        },
+        {
+         "key": {
+          "symbol": "price_paid"
+         },
+         "val": {
+          "i128": "100000000"
+         }
+        },
+        {
+         "key": {
+          "symbol": "terms_hash"
+         },
+         "val": {
+          "bytes": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b"
+         }
+        },
+        {
+         "key": {
+          "symbol": "terms_version"
+         },
+         "val": {
+          "u32": 1
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "fn_call"
+       },
+       {
+        "bytes": "d7928b72c2703ccfeaf7eb9ff4ef4d504a55a8b979fc9b450ea2c842b4d1ce61"
+       },
+       {
+        "symbol": "transfer"
+       }
+      ],
+      "data": {
+       "vec": [
+        {
+         "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+        },
+        {
+         "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+        },
+        {
+         "i128": "100000000"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "type": "contract",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "transfer"
+       },
+       {
+        "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+       },
+       {
+        "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+       },
+       {
+        "string": "native"
+       }
+      ],
+      "data": {
+       "i128": "100000000"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "fn_return"
+       },
+       {
+        "symbol": "transfer"
+       }
+      ],
+      "data": "void"
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "fn_return"
+       },
+       {
+        "symbol": "purchase"
+       }
+      ],
+      "data": {
+       "u64": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "read_entry"
+       }
+      ],
+      "data": {
+       "u64": "13"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "write_entry"
+       }
+      ],
+      "data": {
+       "u64": "9"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "ledger_read_byte"
+       }
+      ],
+      "data": {
+       "u64": "288"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "ledger_write_byte"
+       }
+      ],
+      "data": {
+       "u64": "1908"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "read_key_byte"
+       }
+      ],
+      "data": {
+       "u64": "80"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "write_key_byte"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "read_data_byte"
+       }
+      ],
+      "data": {
+       "u64": "288"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "write_data_byte"
+       }
+      ],
+      "data": {
+       "u64": "1908"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "read_code_byte"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "write_code_byte"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "emit_event"
+       }
+      ],
+      "data": {
+       "u64": "2"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "emit_event_byte"
+       }
+      ],
+      "data": {
+       "u64": "576"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "cpu_insn"
+       }
+      ],
+      "data": {
+       "u64": "1583190"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "mem_byte"
+       }
+      ],
+      "data": {
+       "u64": "1344363"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "invoke_time_nsecs"
+       }
+      ],
+      "data": {
+       "u64": "782880"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "max_rw_key_byte"
+       }
+      ],
+      "data": {
+       "u64": "140"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "max_rw_data_byte"
+       }
+      ],
+      "data": {
+       "u64": "596"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "max_rw_code_byte"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": true,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "max_emit_event_byte"
+       }
+      ],
+      "data": {
+       "u64": "372"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "events": {
+  "transactionEventsJson": [
+   {
+    "stage": "before_all_txs",
+    "event": {
+     "ext": "v0",
+     "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+     "type": "contract",
+     "body": {
+      "v0": {
+       "topics": [
+        {
+         "symbol": "fee"
+        },
+        {
+         "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+        }
+       ],
+       "data": {
+        "i128": "3053930"
+       }
+      }
+     }
+    }
+   },
+   {
+    "stage": "after_all_txs",
+    "event": {
+     "ext": "v0",
+     "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+     "type": "contract",
+     "body": {
+      "v0": {
+       "topics": [
+        {
+         "symbol": "fee"
+        },
+        {
+         "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+        }
+       ],
+       "data": {
+        "i128": "-400094"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "contractEventsJson": [
+   [
+    {
+     "ext": "v0",
+     "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+     "type": "contract",
+     "body": {
+      "v0": {
+       "topics": [
+        {
+         "symbol": "license_purchased"
+        },
+        {
+         "u64": "1"
+        },
+        {
+         "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+        }
+       ],
+       "data": {
+        "map": [
+         {
+          "key": {
+           "symbol": "license_id"
+          },
+          "val": {
+           "u64": "1"
+          }
+         },
+         {
+          "key": {
+           "symbol": "owner"
+          },
+          "val": {
+           "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+          }
+         },
+         {
+          "key": {
+           "symbol": "price_paid"
+          },
+          "val": {
+           "i128": "100000000"
+          }
+         },
+         {
+          "key": {
+           "symbol": "terms_hash"
+          },
+          "val": {
+           "bytes": "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b"
+          }
+         },
+         {
+          "key": {
+           "symbol": "terms_version"
+          },
+          "val": {
+           "u32": 1
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "ext": "v0",
+     "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+     "type": "contract",
+     "body": {
+      "v0": {
+       "topics": [
+        {
+         "symbol": "transfer"
+        },
+        {
+         "address": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"
+        },
+        {
+         "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+        },
+        {
+         "string": "native"
+        }
+       ],
+       "data": {
+        "i128": "100000000"
+       }
+      }
+     }
+    }
+   ]
+  ]
+ },
+ "ledger": 5950795,
+ "createdAt": "1795777619"
+}

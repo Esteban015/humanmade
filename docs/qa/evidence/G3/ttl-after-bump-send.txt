@@ -1,0 +1,4 @@
+latestLedger 5950959
+"ledger_key_contract_instance" | lastModified 5950938 | liveUntil 7505954 | remaining 1554995
+{"vec":[{"symbol":"Work"},{"u64":"1"}]} | lastModified 5950902 | liveUntil 7505959 | remaining 1555000
+{"vec":[{"symbol":"License"},{"u64":"1"}]} | lastModified 5950795 | liveUntil 7505995 | remaining 1555036

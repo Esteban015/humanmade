@@ -1,0 +1,6 @@
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 23e06680af678214f0bb9b9957a7b16dbba73f8edd7a0e34f82e5a90b648f57f
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/23e06680af678214f0bb9b9957a7b16dbba73f8edd7a0e34f82e5a90b648f57f
+📅 CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV - Success - Event: WorkRegistered (work_registered), owner: "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM", work_id: 1, content_hash: "159fc89fc64f0f3de6e2c0c183d5fddefa9579866999b3a81edff3f02cbd94ef"

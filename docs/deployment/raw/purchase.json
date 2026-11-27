@@ -1,0 +1,17 @@
+{
+  "licenseId": "1",
+  "txPurchase": "5b3d3175e5b879c12b1f635164c31a7ff90c9e4d479b3b789cb5fb0a981c0b06",
+  "rpcStatus": "SUCCESS",
+  "rpcLedger": 5950795,
+  "horizonFeeCharged": "2653836",
+  "horizonLedger": 5950795,
+  "balances": {
+    "buyerBefore": "100000000000",
+    "buyerAfter": "99897346164",
+    "creatorBefore": "99997014663",
+    "creatorAfter": "100097014663"
+  },
+  "deltaCreator": "100000000",
+  "deltaBuyer": "-102653836",
+  "reconciles": true
+}

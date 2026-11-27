@@ -1,0 +1,6 @@
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 3fa2498333e565340c2fdd666ddb965ed4083b60c3709151e4d0a301ee92fa91
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/3fa2498333e565340c2fdd666ddb965ed4083b60c3709151e4d0a301ee92fa91
+📅 CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV - Success - Event: ConsentDeclared (consent_declared), work_id: 1, owner: "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM", ai_training_allowed: false

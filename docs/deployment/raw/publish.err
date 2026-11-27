@@ -1,0 +1,6 @@
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 30dec47327f0400da51c2d82f2bb29f3c085f5300eac9fbb52063386ca64ecc7
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/30dec47327f0400da51c2d82f2bb29f3c085f5300eac9fbb52063386ca64ecc7
+📅 CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV - Success - Event: TermsPublished (terms_published), work_id: 1, version: 1, terms_hash: "1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b", price: "100000000"

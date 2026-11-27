@@ -1,0 +1,30 @@
+# cmd: stellar contract invoke --id CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV --network testnet --source humanmade-buyer --very-verbose -- purchase --buyer GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E --work_id 1 --terms_version 1 --expected_price 100000000 --expected_terms_hash 1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b
+# date: 2026-11-27T11:18:27Z
+2026-11-27T11:18:27.062725Z TRACE soroban_cli::commands::contract::invoke: network=Network { rpc_url: "https://soroban-testnet.stellar.org/", rpc_headers: [], network_passphrase: "Test SDF Network ; September 2015" }
+2026-11-27T11:18:27.063142Z TRACE soroban_cli::get_spec: network=Network { rpc_url: "https://soroban-testnet.stellar.org/", rpc_headers: [], network_passphrase: "Test SDF Network ; September 2015" }
+2026-11-27T11:18:27.329264Z TRACE soroban_cli::get_spec: ContractDataEntry { ext: V0, contract: Contract(ContractId(Hash(bfd89d1c8bb508a15709ec1e3a3035795e70f1ff6046f6870f67e235a4ef8d57))), key: LedgerKeyContractInstance, durability: Persistent, val: ContractInstance(ScContractInstance { executable: Wasm(Hash(5ca0cdbf9d2180b992fdc42e2f70dc0d532778813680105e144b62d0528300f0)), storage: Some(ScMap(VecM([ScMapEntry { key: Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Config)))])))), val: Map(Some(ScMap(VecM([ScMapEntry { key: Symbol(ScSymbol(StringM(admin))), val: Void }, ScMapEntry { key: Symbol(ScSymbol(StringM(payment_token))), val: Address(Contract(ContractId(Hash(d7928b72c2703ccfeaf7eb9ff4ef4d504a55a8b979fc9b450ea2c842b4d1ce61)))) }])))) }, ScMapEntry { key: Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(LicenseCount)))])))), val: U64(1) }, ScMapEntry { key: Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(WorkCount)))])))), val: U64(1) }]))) }) }
+2026-11-27T11:18:27.329912Z TRACE soroban_cli::config::data: reading spec from "C:\\Users\\Esteban\\AppData\\Local\\stellar\\stellar-cli\\data\\spec\\5ca0cdbf9d2180b992fdc42e2f70dc0d532778813680105e144b62d0528300f0"
+2026-11-27T11:18:27.334835Z TRACE soroban_cli::assembled: Simulation transaction envelope: AAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAYAAAAAAAAAAG/2J0ci7UIoVcJ7B46MDV5XnDx/2BG9ocPZ+I1pO+NVwAAAAhwdXJjaGFzZQAAAAUAAAASAAAAAAAAAACFJwkltC1EIXh9Gg2e/2Sh18fkY4lpMAw33/HBMFuHSAAAAAUAAAAAAAAAAQAAAAMAAAABAAAACgAAAAAAAAAAAAAAAAX14QAAAAANAAAAIBp9Fi3vp7k4AqrR7nt5RmmiDILjpao3DtwOVc0yy4JbAAAAAAAAAAAAAAAA
+2026-11-27T11:18:27.588033Z TRACE soroban_cli::assembled: SimulateTransactionResponse {
+    min_resource_fee: 0,
+    cost: Cost {
+        cpu_insns: 0,
+        mem_bytes: 0,
+    },
+    results: [],
+    transaction_data: "",
+    events: [
+        "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAAPAAAACHB1cmNoYXNlAAAAEAAAAAEAAAAFAAAAEgAAAAAAAAAAhScJJbQtRCF4fRoNnv9kodfH5GOJaTAMN9/xwTBbh0gAAAAFAAAAAAAAAAEAAAADAAAAAQAAAAoAAAAAAAAAAAAAAAAF9eEAAAAADQAAACAafRYt76e5OAKq0e57eUZpogyC46WqNw7cDlXNMsuCWw==",
+        "AAAAAAAAAAAAAAABv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAAKAAAADgAAADZlc2NhbGF0aW5nIE9rKFNjRXJyb3JUeXBlOjpDb250cmFjdCkgZnJhbWUtZXhpdCB0byBFcnIAAA==",
+    ],
+    restore_preamble: None,
+    state_changes: None,
+    latest_ledger: 5950932,
+    error: Some(
+        "HostError: Error(Contract, #10)",
+    ),
+}
+2026-11-27T11:18:27.588186Z DEBUG soroban_cli::log::event: 0: AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAAPAAAACHB1cmNoYXNlAAAAEAAAAAEAAAAFAAAAEgAAAAAAAAAAhScJJbQtRCF4fRoNnv9kodfH5GOJaTAMN9/xwTBbh0gAAAAFAAAAAAAAAAEAAAADAAAAAQAAAAoAAAAAAAAAAAAAAAAF9eEAAAAADQAAACAafRYt76e5OAKq0e57eUZpogyC46WqNw7cDlXNMsuCWw== {"in_successful_contract_call":false,"event":{"ext":"v0","contract_id":null,"type":"diagnostic","body":{"v0":{"topics":[{"symbol":"fn_call"},{"bytes":"bfd89d1c8bb508a15709ec1e3a3035795e70f1ff6046f6870f67e235a4ef8d57"},{"symbol":"purchase"}],"data":{"vec":[{"address":"GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E"},{"u64":"1"},{"u32":1},{"i128":"100000000"},{"bytes":"1a7d162defa7b93802aad1ee7b794669a20c82e3a5aa370edc0e55cd32cb825b"}]}}}}}
+2026-11-27T11:18:27.588270Z DEBUG soroban_cli::log::event: 1: AAAAAAAAAAAAAAABv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAAKAAAADgAAADZlc2NhbGF0aW5nIE9rKFNjRXJyb3JUeXBlOjpDb250cmFjdCkgZnJhbWUtZXhpdCB0byBFcnIAAA== {"in_successful_contract_call":false,"event":{"ext":"v0","contract_id":"CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV","type":"diagnostic","body":{"v0":{"topics":[{"symbol":"error"},{"error":{"contract":10}}],"data":{"string":"escalating Ok(ScErrorType::Contract) frame-exit to Err"}}}}}
+❌ error: transaction simulation failed: HostError: Error(Contract, #10)
+# exit: 1

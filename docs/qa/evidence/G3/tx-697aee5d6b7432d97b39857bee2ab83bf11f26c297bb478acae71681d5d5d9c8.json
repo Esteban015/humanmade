@@ -1,0 +1,1557 @@
+{
+ "latestLedger": 5950919,
+ "latestLedgerCloseTime": "1795778239",
+ "oldestLedger": 5829960,
+ "oldestLedgerCloseTime": "1795173440",
+ "status": "FAILED",
+ "txHash": "697aee5d6b7432d97b39857bee2ab83bf11f26c297bb478acae71681d5d5d9c8",
+ "applicationOrder": 17,
+ "feeBump": false,
+ "envelopeJson": {
+  "tx": {
+   "tx": {
+    "source_account": "GD4WGSYEZ4WK2PQD2VIDGNQNQOB3A6HB7XH3ZFHJXAL3NDNT4U3JPFUS",
+    "fee": 189868,
+    "seq_num": "25558259456802819",
+    "cond": "none",
+    "memo": "none",
+    "operations": [
+     {
+      "source_account": null,
+      "body": {
+       "invoke_host_function": {
+        "host_function": {
+         "invoke_contract": {
+          "contract_address": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+          "function_name": "declare_consent",
+          "args": [
+           {
+            "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+           },
+           {
+            "u64": "1"
+           },
+           {
+            "bool": true
+           },
+           {
+            "bool": false
+           }
+          ]
+         }
+        },
+        "auth": [
+         {
+          "credentials": {
+           "address": {
+            "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+            "nonce": "5934895734963966300",
+            "signature_expiration_ledger": 0,
+            "signature": "void"
+           }
+          },
+          "root_invocation": {
+           "function": {
+            "contract_fn": {
+             "contract_address": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+             "function_name": "declare_consent",
+             "args": [
+              {
+               "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+              },
+              {
+               "u64": "1"
+              },
+              {
+               "bool": true
+              },
+              {
+               "bool": false
+              }
+             ]
+            }
+           },
+           "sub_invocations": []
+          }
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "ext": {
+     "v1": {
+      "ext": "v0",
+      "resources": {
+       "footprint": {
+        "read_only": [
+         {
+          "account": {
+           "account_id": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+          }
+         },
+         {
+          "contract_data": {
+           "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+           "key": "ledger_key_contract_instance",
+           "durability": "persistent"
+          }
+         },
+         {
+          "contract_code": {
+           "hash": "5ca0cdbf9d2180b992fdc42e2f70dc0d532778813680105e144b62d0528300f0"
+          }
+         }
+        ],
+        "read_write": [
+         {
+          "contract_data": {
+           "contract": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+           "key": {
+            "ledger_key_nonce": {
+             "nonce": "5934895734963966300"
+            }
+           },
+           "durability": "temporary"
+          }
+         },
+         {
+          "contract_data": {
+           "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+           "key": {
+            "vec": [
+             {
+              "symbol": "Work"
+             },
+             {
+              "u64": "1"
+             }
+            ]
+           },
+           "durability": "persistent"
+          }
+         }
+        ]
+       },
+       "instructions": 1646576,
+       "disk_read_bytes": 144,
+       "write_bytes": 660
+      },
+      "resource_fee": "189768"
+     }
+    }
+   },
+   "signatures": [
+    {
+     "hint": "b3e53697",
+     "signature": "b85dab35a440ec6630dca42bed0dc9e016880f22e252ba7b3366081ca78f4eb939d69cc280441f9e656110e9341a629541280191b8030638fcb77a1136d5770d"
+    }
+   ]
+  }
+ },
+ "resultJson": {
+  "fee_charged": "6502",
+  "result": {
+   "tx_failed": [
+    {
+     "op_inner": {
+      "invoke_host_function": "trapped"
+     }
+    }
+   ]
+  },
+  "ext": "v0"
+ },
+ "resultMetaJson": {
+  "v4": {
+   "ext": "v0",
+   "tx_changes_before": [
+    {
+     "state": {
+      "last_modified_ledger_seq": 5950918,
+      "data": {
+       "account": {
+        "account_id": "GD4WGSYEZ4WK2PQD2VIDGNQNQOB3A6HB7XH3ZFHJXAL3NDNT4U3JPFUS",
+        "balance": "99998973463",
+        "seq_num": "25558259456802818",
+        "num_sub_entries": 0,
+        "inflation_dest": null,
+        "flags": 0,
+        "home_domain": "",
+        "thresholds": "01000000",
+        "signers": [],
+        "ext": {
+         "v1": {
+          "liabilities": {
+           "buying": "0",
+           "selling": "0"
+          },
+          "ext": {
+           "v2": {
+            "num_sponsored": 0,
+            "num_sponsoring": 0,
+            "signer_sponsoring_i_ds": [],
+            "ext": {
+             "v3": {
+              "ext": "v0",
+              "seq_ledger": 5950902,
+              "seq_time": "1795778154"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "ext": "v0"
+     }
+    },
+    {
+     "updated": {
+      "last_modified_ledger_seq": 5950918,
+      "data": {
+       "account": {
+        "account_id": "GD4WGSYEZ4WK2PQD2VIDGNQNQOB3A6HB7XH3ZFHJXAL3NDNT4U3JPFUS",
+        "balance": "99998973463",
+        "seq_num": "25558259456802819",
+        "num_sub_entries": 0,
+        "inflation_dest": null,
+        "flags": 0,
+        "home_domain": "",
+        "thresholds": "01000000",
+        "signers": [],
+        "ext": {
+         "v1": {
+          "liabilities": {
+           "buying": "0",
+           "selling": "0"
+          },
+          "ext": {
+           "v2": {
+            "num_sponsored": 0,
+            "num_sponsoring": 0,
+            "signer_sponsoring_i_ds": [],
+            "ext": {
+             "v3": {
+              "ext": "v0",
+              "seq_ledger": 5950918,
+              "seq_time": "1795778234"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "ext": "v0"
+     }
+    }
+   ],
+   "operations": [],
+   "tx_changes_after": [],
+   "soroban_meta": {
+    "ext": {
+     "v1": {
+      "ext": "v0",
+      "total_non_refundable_resource_fee_charged": "6402",
+      "total_refundable_resource_fee_charged": "0",
+      "rent_fee_charged": "0"
+     }
+    },
+    "return_value": null
+   },
+   "events": [
+    {
+     "stage": "before_all_txs",
+     "event": {
+      "ext": "v0",
+      "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "type": "contract",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "fee"
+         },
+         {
+          "address": "GD4WGSYEZ4WK2PQD2VIDGNQNQOB3A6HB7XH3ZFHJXAL3NDNT4U3JPFUS"
+         }
+        ],
+        "data": {
+         "i128": "189868"
+        }
+       }
+      }
+     }
+    },
+    {
+     "stage": "after_all_txs",
+     "event": {
+      "ext": "v0",
+      "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "type": "contract",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "fee"
+         },
+         {
+          "address": "GD4WGSYEZ4WK2PQD2VIDGNQNQOB3A6HB7XH3ZFHJXAL3NDNT4U3JPFUS"
+         }
+        ],
+        "data": {
+         "i128": "-183366"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "diagnostic_events": [
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "fn_call"
+         },
+         {
+          "bytes": "bfd89d1c8bb508a15709ec1e3a3035795e70f1ff6046f6870f67e235a4ef8d57"
+         },
+         {
+          "symbol": "declare_consent"
+         }
+        ],
+        "data": {
+         "vec": [
+          {
+           "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+          },
+          {
+           "u64": "1"
+          },
+          {
+           "bool": true
+          },
+          {
+           "bool": false
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "error"
+         },
+         {
+          "error": {
+           "auth": "invalid_action"
+          }
+         }
+        ],
+        "data": {
+         "vec": [
+          {
+           "string": "failed account authentication with error"
+          },
+          {
+           "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+          },
+          {
+           "error": {
+            "value": "unexpected_type"
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "error"
+         },
+         {
+          "error": {
+           "auth": "invalid_action"
+          }
+         }
+        ],
+        "data": {
+         "string": "escalating error to VM trap from failed host function call: require_auth"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "log"
+         }
+        ],
+        "data": {
+         "vec": [
+          {
+           "string": "VM call trapped with HostError"
+          },
+          {
+           "symbol": "declare_consent"
+          },
+          {
+           "error": {
+            "auth": "invalid_action"
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "host_fn_failed"
+         },
+         {
+          "error": {
+           "auth": "invalid_action"
+          }
+         }
+        ],
+        "data": "void"
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "read_entry"
+         }
+        ],
+        "data": {
+         "u64": "5"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "write_entry"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "ledger_read_byte"
+         }
+        ],
+        "data": {
+         "u64": "144"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "ledger_write_byte"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "read_key_byte"
+         }
+        ],
+        "data": {
+         "u64": "40"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "write_key_byte"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "read_data_byte"
+         }
+        ],
+        "data": {
+         "u64": "144"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "write_data_byte"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "read_code_byte"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "write_code_byte"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "emit_event"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "emit_event_byte"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "cpu_insn"
+         }
+        ],
+        "data": {
+         "u64": "551665"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "mem_byte"
+         }
+        ],
+        "data": {
+         "u64": "1269801"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "invoke_time_nsecs"
+         }
+        ],
+        "data": {
+         "u64": "305657"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "max_rw_key_byte"
+         }
+        ],
+        "data": {
+         "u64": "40"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "max_rw_data_byte"
+         }
+        ],
+        "data": {
+         "u64": "144"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "max_rw_code_byte"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    },
+    {
+     "in_successful_contract_call": false,
+     "event": {
+      "ext": "v0",
+      "contract_id": null,
+      "type": "diagnostic",
+      "body": {
+       "v0": {
+        "topics": [
+         {
+          "symbol": "core_metrics"
+         },
+         {
+          "symbol": "max_emit_event_byte"
+         }
+        ],
+        "data": {
+         "u64": "0"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "diagnosticEventsJson": [
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "fn_call"
+       },
+       {
+        "bytes": "bfd89d1c8bb508a15709ec1e3a3035795e70f1ff6046f6870f67e235a4ef8d57"
+       },
+       {
+        "symbol": "declare_consent"
+       }
+      ],
+      "data": {
+       "vec": [
+        {
+         "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+        },
+        {
+         "u64": "1"
+        },
+        {
+         "bool": true
+        },
+        {
+         "bool": false
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "error"
+       },
+       {
+        "error": {
+         "auth": "invalid_action"
+        }
+       }
+      ],
+      "data": {
+       "vec": [
+        {
+         "string": "failed account authentication with error"
+        },
+        {
+         "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM"
+        },
+        {
+         "error": {
+          "value": "unexpected_type"
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "error"
+       },
+       {
+        "error": {
+         "auth": "invalid_action"
+        }
+       }
+      ],
+      "data": {
+       "string": "escalating error to VM trap from failed host function call: require_auth"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "log"
+       }
+      ],
+      "data": {
+       "vec": [
+        {
+         "string": "VM call trapped with HostError"
+        },
+        {
+         "symbol": "declare_consent"
+        },
+        {
+         "error": {
+          "auth": "invalid_action"
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "host_fn_failed"
+       },
+       {
+        "error": {
+         "auth": "invalid_action"
+        }
+       }
+      ],
+      "data": "void"
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "read_entry"
+       }
+      ],
+      "data": {
+       "u64": "5"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "write_entry"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "ledger_read_byte"
+       }
+      ],
+      "data": {
+       "u64": "144"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "ledger_write_byte"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "read_key_byte"
+       }
+      ],
+      "data": {
+       "u64": "40"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "write_key_byte"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "read_data_byte"
+       }
+      ],
+      "data": {
+       "u64": "144"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "write_data_byte"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "read_code_byte"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "write_code_byte"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "emit_event"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "emit_event_byte"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "cpu_insn"
+       }
+      ],
+      "data": {
+       "u64": "551665"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "mem_byte"
+       }
+      ],
+      "data": {
+       "u64": "1269801"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "invoke_time_nsecs"
+       }
+      ],
+      "data": {
+       "u64": "305657"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "max_rw_key_byte"
+       }
+      ],
+      "data": {
+       "u64": "40"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "max_rw_data_byte"
+       }
+      ],
+      "data": {
+       "u64": "144"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "max_rw_code_byte"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  },
+  {
+   "in_successful_contract_call": false,
+   "event": {
+    "ext": "v0",
+    "contract_id": null,
+    "type": "diagnostic",
+    "body": {
+     "v0": {
+      "topics": [
+       {
+        "symbol": "core_metrics"
+       },
+       {
+        "symbol": "max_emit_event_byte"
+       }
+      ],
+      "data": {
+       "u64": "0"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "events": {
+  "transactionEventsJson": [
+   {
+    "stage": "before_all_txs",
+    "event": {
+     "ext": "v0",
+     "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+     "type": "contract",
+     "body": {
+      "v0": {
+       "topics": [
+        {
+         "symbol": "fee"
+        },
+        {
+         "address": "GD4WGSYEZ4WK2PQD2VIDGNQNQOB3A6HB7XH3ZFHJXAL3NDNT4U3JPFUS"
+        }
+       ],
+       "data": {
+        "i128": "189868"
+       }
+      }
+     }
+    }
+   },
+   {
+    "stage": "after_all_txs",
+    "event": {
+     "ext": "v0",
+     "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+     "type": "contract",
+     "body": {
+      "v0": {
+       "topics": [
+        {
+         "symbol": "fee"
+        },
+        {
+         "address": "GD4WGSYEZ4WK2PQD2VIDGNQNQOB3A6HB7XH3ZFHJXAL3NDNT4U3JPFUS"
+        }
+       ],
+       "data": {
+        "i128": "-183366"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "ledger": 5950918,
+ "createdAt": "1795778234"
+}

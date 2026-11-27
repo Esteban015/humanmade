@@ -1,0 +1,8 @@
+ℹ️  Deploying contract using wasm hash 5ca0cdbf9d2180b992fdc42e2f70dc0d532778813680105e144b62d0528300f0
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: cb6f7dcd8f6770dd73db0c1655c4ea8d2ee02cddbcc1f75d0cf1af972c25e3c3
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/cb6f7dcd8f6770dd73db0c1655c4ea8d2ee02cddbcc1f75d0cf1af972c25e3c3
+🔗 https://lab.stellar.org/r/testnet/contract/CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV
+✅ Deployed!

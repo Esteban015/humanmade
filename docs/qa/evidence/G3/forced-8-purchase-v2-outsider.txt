@@ -1,0 +1,10 @@
+# flujo: invoke --build-only | tx simulate | tx sign --sign-with-key humanmade-outsider | tx send
+# fn/args: purchase --buyer GD4WGSYEZ4WK2PQD2VIDGNQNQOB3A6HB7XH3ZFHJXAL3NDNT4U3JPFUS --work_id 1 --terms_version 2 --expected_price 200000000 --expected_terms_hash abababababababababababababababababababababababababababababababab
+# date: 2026-11-27T11:18:49Z
+# build exit: 0
+# simulate exit: 0
+# sign exit: 0
+ℹ️  Signing transaction: 5f23b8ab56a88a1bf6bcd9c876d23adc9087cc027bcd8401d582d28134b6445a
+# send exit: 0
+ℹ️  Transaction hash is 5f23b8ab56a88a1bf6bcd9c876d23adc9087cc027bcd8401d582d28134b6445a
+🔗 https://stellar.expert/explorer/testnet/tx/5f23b8ab56a88a1bf6bcd9c876d23adc9087cc027bcd8401d582d28134b6445a
