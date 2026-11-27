@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "name": "purchase-version-mismatch",
+    "recordedFrom": "simulateTransaction real de testnet (solo lectura, sin firma ni envio)",
+    "contractId": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+    "source": "GCCSOCJFWQWUIILYPUNA3HX7MSQ5PR7EMOEWSMAMG7P7DQJQLODUR33E",
+    "latestLedger": 5952332,
+    "failed": true
+  },
+  "result": {
+    "error": "HostError: Error(Contract, #10)",
+    "events": [
+      "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAAPAAAACHB1cmNoYXNlAAAAEAAAAAEAAAAFAAAAEgAAAAAAAAAAhScJJbQtRCF4fRoNnv9kodfH5GOJaTAMN9/xwTBbh0gAAAAFAAAAAAAAAAIAAAADAAAAAgAAAAoAAAAAAAAAAAAAAAAF9eEAAAAADQAAACAcxwrlQuGf+Md+cXF+hqj3+tPkvd9KE95mdaKHZoIHkQ==",
+      "AAAAAAAAAAAAAAABv9idHIu1CKFXCeweOjA1eV5w8f9gRvaHD2fiNaTvjVcAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAAKAAAADgAAADZlc2NhbGF0aW5nIE9rKFNjRXJyb3JUeXBlOjpDb250cmFjdCkgZnJhbWUtZXhpdCB0byBFcnIAAA=="
+    ],
+    "latestLedger": 5952332
+  }
+}

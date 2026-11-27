@@ -288,3 +288,31 @@ Detalle y evidencia: `docs/qa/INC2-TESTNET-REPORT.md` y `docs/qa/evidence/G3/`. 
 | TC-124 | NOT RUN | Archivado real no alcanzable hoy (TTL ~90 días); procedimiento `stellar contract restore` documentado en el reporte |
 
 QA-03: **cerrado con evidencia en testnet** (regla por emisor del diagnostic event). QA-10: cadena de auth buyer -> SAC confirmada en red (compra v1 y v2 con transfer del SAC en la misma tx). QA-11: SAC confirmado on-chain. QA-12: `max_entry_ttl` verificado; la extensión de `liveUntil` sigue pendiente.
+
+## I. Inc 3 (INC3-QA-01, preparacion: 2026-11-27)
+
+Plan: INC3-TEST-PLAN.md. Base: e2e/ (Playwright) y scripts/qa/. **Ningun escenario del Inc 3 se ejecuto contra la app**: todo es Pendiente salvo lo indicado. Tipos: MOCK, REAL-AUTO, MANUAL (Freighter).
+
+| US / TC | Escenarios Inc 3 | Tipo | Estado |
+|---|---|---|---|
+| US-01, TC-46/60/61/66/66b | S3-W-01..W-09, S3-W-10..13 | MOCK, REAL-AUTO, MANUAL | Pendiente (FE-02) |
+| US-02, TC-40/71/74 | S3-R-01..R-05 | MOCK, MANUAL | Pendiente |
+| US-03, US-17, TC-52/70/73 | S3-C-01..C-03, S3-P-05 | MOCK | Pendiente |
+| US-04/05, TC-42/43/100 | S3-P-01..P-04, S3-M-01..M-05 | MOCK, REAL-AUTO | Pendiente |
+| US-07/08, TC-41/50/56 | S3-T-01..T-07 | MOCK, REAL-AUTO | Pendiente |
+| US-09/10, TC-60/61/82/93 | S3-B-01, S3-B-16 | MOCK, MANUAL | Pendiente (conciliacion con reconcile-purchase.mjs) |
+| US-13, TC-17/19/20/62/84 | S3-B-05..B-08 | MOCK | Pendiente |
+| US-14, TC-21/53/63/83 | S3-B-09, B-11, B-18 | MOCK, MANUAL | Pendiente |
+| US-15, TC-45/64/86 | S3-B-03, B-04, B-14, B-19, B-20 | MOCK, MANUAL | Pendiente. **TC-86 sigue PARCIAL**: el subcaso de saldo exacto (P+fee+RESERVE_MARGIN-1) se cubre con S3-B-04 (mock) y S3-B-19 (manual, saldo aproximado); el subcaso exacto en red no esta planificado: queda PARCIAL |
+| US-16, TC-47/65/65b | S3-B-02, S3-B-15, S3-B-17 | MOCK, MANUAL | Pendiente |
+| US-11/12, TC-51/55/68/69 | S3-RC-01/02, S3-PN-01..05, S3-L-01..04, S3-N-01..05 | MOCK, REAL-AUTO, MANUAL | Pendiente |
+| TC-67 | S3-M-03 | MOCK | Pendiente |
+| TC-72 (QA-14) | S3-A-01..A-08, S3-RS-01..04 | REAL-AUTO, MOCK | Pendiente; @axe-core/playwright 4.14.1 ya instalado |
+| Config fail-closed (guia A.1/A.9), rutas (guia 11), XSS (guia 12) | S3-CF-01..10, S3-RT-01..05, S3-X-01..05, S3-S-01/02 | MOCK, REAL-AUTO | Pendiente; S3-X-05 (static-checks) ya ejecutable: hoy FAIL esperado (kit de wallets aun en app/) |
+
+TC-86, TC-87 y TC-124 (trazados):
+- **TC-86: PARCIAL** (heredado de G3: emisor SAC confirmado en red; saldo exacto sin ejecutar). Inc 3: S3-B-03/04 (MOCK, fixture real de simulacion con #10 del SAC) y S3-B-19 (MANUAL).
+- **TC-87: PARCIAL** (max_entry_ttl verificado; aumento de liveUntil no observable). Inc 3 no agrega escenario: sigue PARCIAL.
+- **TC-124: NOT RUN** (archivado no alcanzable, TTL ~90 dias). Inc 3: sin escenario; solo se cubre el mensaje de ExpiredStateError si FE lo implementa (no planificado). Sigue pendiente.
+
+Verificado de forma real en esta tarea (solo lectura, testnet): lectura de la obra 2 (v1, 10 XLM, 0 compras), snapshot de balances (buyer GCCSOC 99 897 346 164, creator 100 294 270 524 stroops) y getTransaction de la compra v1 de INC2 (fee 2 653 836, coincide con INC2); hashes de plantillas PASS; fixtures de simulacion real grabadas (ok, #10 SAC, #10 HM, #11, #12, #9).

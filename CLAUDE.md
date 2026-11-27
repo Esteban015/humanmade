@@ -4,6 +4,13 @@
 **Hackathon:** Sin Coordenadas 2026 (BAF + Stellar). Track principal Arte; secundarios Memoria y Territorio. **Deadline: sábado 2026-11-28 23:59.**
 **Base de research:** `docs/research/ecosystem-research.md` (veredicto preliminar GO 42/50). No modificarla ni repetirla.
 
+## Idioma (política permanente, Inc 3)
+- Toda comunicación entre orquestador, subagentes y usuario es **en español**: reportes, explicaciones, handoffs, hallazgos de seguridad, resultados de QA, documentación técnica y funcional interna, resúmenes y solicitudes de autorización.
+- Quedan en inglés: código fuente, nombres de funciones/clases/variables, APIs, identificadores técnicos, comandos, mensajes originales de error de herramientas, Conventional Commits, estados PASS/FAIL/BLOCKED y veredictos GO/NO-GO.
+- No se traducen masivamente documentos existentes ni se modifican archivos generados automáticamente.
+- Producto: la UI arranca en español, con una estructura simple de textos que permita sumar inglés después (sin infraestructura i18n compleja en el MVP).
+- El idioma de la documentación consultada no determina el de las respuestas.
+
 ## Retomar el contexto (siempre primero)
 1. Lee `docs/orchestration/EXECUTION-STATE.md`: incremento actual, último gate, próximas tareas.
 2. Inicia el orquestador como sesión principal: `claude --agent orchestrator`.

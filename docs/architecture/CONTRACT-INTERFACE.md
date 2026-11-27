@@ -16,6 +16,9 @@ No cambian: firmas, errores (siguen 1..=17), eventos (`ConsentDeclared` solo lle
 ## 0.2 Parche documental INC2-SA-01 (v0.2.1 sigue FROZEN; sin cambio de firmas, errores ni semántica del contrato)
 - §10.3: la detección del emisor del error (`#10` = `VersionMismatch` de HumanMade vs. balance insuficiente del SAC) pasa de hipótesis [H] a regla normativa, con evidencia de INC2-QA-01 (`docs/qa/INC2-TESTNET-REPORT.md` §4); añade la trampa de `AssembledTransaction.result`. Cierra QA-D-02. Guía de implementación en `INC3-INTEGRATION-GUIDE.md`.
 
+## 0.3 Parche documental INC3-SA-01 (v0.2.1 sigue FROZEN; sin cambio de firmas, errores ni semántica)
+- §8.7 y §10.2: se elimina la referencia al archivo inexistente `scripts/stellar/deployments/testnet.json`. Fuentes reales de ids: `docs/deployment/CONTRACTS.md` y `docs/deployment/testnet-evidence.json`; en runtime el FE compara con constantes compiladas. Detalle normativo de configuración, URLs y plantilla en `INC3-INTEGRATION-GUIDE.md` §10 a §14.
+
 ## 0. Changelog v0.1 -> v0.2 y tabla de resolución
 
 Cambios de interfaz (rompen v0.1; no hay código implementado aún):
@@ -284,7 +287,7 @@ Elegida la clave determinista **`(work_id, buyer, terms_version)`**, no un `purc
 4. TTL: usar las constantes de §1; confirmar que 90 días no excede el máximo de testnet. `bump_work`/`bump_license` extienden también las entradas de índice exactas usando `owner_seq`/`buyer_seq`/`work_seq` (DATA-MODEL §3).
 5. **APIs SDK 30 confirmadas por BC leyendo las fuentes (Inc 0B, sin cambio de firmas) [E]:** `register_stellar_asset_contract_v2`, `#[contractevent]`, `#[contracterror]`, `extend_ttl(&key, threshold, extend_to)`, `__constructor` + `env.register(Type, (args,))`. Resto: **Verificación obligatoria en compilación (Inc 1):** todo lo marcado [H] en la cabecera y en §5.1. Si una API de SDK 30 difiere, usar la real y notificar para anotar en v0.2.1 (sin cambiar la semántica).
 6. Bindings: tras compilar, FE genera cliente TS con `npx @stellar/stellar-sdk generate --contract-id <C...> --network testnet --output-dir app/src/contract` (`stellar contract bindings typescript` está Deprecated en CLI 30.0.1; fallback). `u64`/`i128` llegan como `bigint`: no usar `number` para precios; `u32` (versiones, posiciones, contadores) llegan como `number`.
-7. Contract-id y SAC id: BC los escribe en `scripts/stellar/deployments/testnet.json`.
+7. Contract-id y SAC id: BC los registra en `docs/deployment/CONTRACTS.md` y `docs/deployment/testnet-evidence.json` (parche INC3-SA-01: el archivo `scripts/stellar/deployments/testnet.json` citado antes **nunca existió**).
 
 ## 9. Límites declarados
 - El contrato no verifica que `terms_hash` corresponda a un JSON ni que `content_hash` sea un SHA-256 real; ni que `payment_token` sea realmente el SAC esperado (§10.2).
@@ -299,7 +302,7 @@ Elegida la clave determinista **`(work_id, buyer, terms_version)`**, no un `purc
 Antes de habilitar el botón de pago, el FE reconstruye el JSON canónico (ARCHITECTURE §2.1) con **datos leídos del contrato** (`work.content_hash`, `work.owner`, `terms.version`, `terms.price`, `terms.ai_training_allowed`, `VITE_CONTRACT_ID`, `payment_token()`) y el SHA-256 de la plantilla local; calcula `SHA-256` y exige: (a) igualdad con `terms.terms_hash`; (b) `price_stroops == terms.price`; (c) `ai_training_allowed == terms.ai_training_allowed`; (d) `version == terms.version`. Si algo falla, pago **deshabilitado** con mensaje explícito. Del lado del titular, antes de `publish_terms` el FE fija `version = expected_version = current_version + 1` en el JSON y usa ese mismo valor en la llamada; así un `StaleVersion` nunca deja una versión con JSON desalineado.
 
 ### 10.2 `payment_token` y contract id (SEC-06, control C21)
-El contrato no puede validar que `payment_token` sea un SAC genuino. El FE fija `VITE_CONTRACT_ID` y `VITE_SAC_ID`; al arrancar compara `payment_token()` con `VITE_SAC_ID` y con `scripts/stellar/deployments/testnet.json`; si no coinciden bloquea la app. Una licencia solo tiene sentido respecto de un contract id concreto (se documenta en la UI).
+El contrato no puede validar que `payment_token` sea un SAC genuino. El FE fija `VITE_CONTRACT_ID` y `VITE_SAC_ID`; al arrancar compara `payment_token()` con `VITE_SAC_ID`, y `VITE_CONTRACT_ID`/`VITE_SAC_ID` con las constantes desplegadas compiladas en el código del FE (`TESTNET_CONTRACT_ID` y su SAC, copiadas de `docs/deployment/CONTRACTS.md` / `docs/deployment/testnet-evidence.json`; el FE no lee esos archivos en runtime); si no coinciden bloquea la app (fail-closed, validación completa en `INC3-INTEGRATION-GUIDE.md` §10). Una licencia solo tiene sentido respecto de un contract id concreto (se documenta en la UI).
 
 ### 10.3 Precheck de fondos y mapeo del error del SAC (QA-03, US-15)
 Orden: (1) leer `balance(buyer)` del SAC; (2) simular `purchase`; (3) calcular

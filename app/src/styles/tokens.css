@@ -1,0 +1,38 @@
+/* Tokens de diseno HumanMade. Los pares de texto/fondo usados estan verificados (AA) en src/styles/contrast.test.ts */
+:root {
+  /* Paleta de marca */
+  --forest: #182b27; /* verde profundo */
+  --ivory: #f7f4ed; /* marfil */
+  --terracotta: #d97757; /* terracota: SOLO como relleno; no como color de texto sobre marfil (no pasa AA) */
+  --sage: #a4c3a2; /* salvia */
+  --carbon: #252525; /* carbon */
+
+  /* Derivados */
+  --terracotta-ink: #a8442a; /* terracota oscura, apta como texto sobre marfil */
+  --terracotta-tint: #f6e1d8;
+  --sage-tint: #e3ede2;
+  --paper: #fffdf9; /* superficie de tarjetas */
+  --ink-muted: #4a4a44;
+  --line: #cfc8b8;
+  --danger-ink: #8a2b1a;
+  --danger-tint: #f9ddd6;
+
+  /* Tipografia (fuentes del sistema; sin CDN) */
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+
+  /* Espaciado y forma */
+  --radius: 10px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --space-7: 4rem;
+  --maxw: 68rem;
+
+  --focus: #182b27;
+  --focus-on-dark: #f7f4ed;
+}

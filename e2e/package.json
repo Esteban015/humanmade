@@ -1,0 +1,21 @@
+{
+  "name": "humanmade-e2e",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "E2E de HumanMade (Inc 3). Solo testnet. Usa el navegador del sistema; no descarga navegadores.",
+  "scripts": {
+    "test": "playwright test",
+    "test:list": "playwright test --list",
+    "test:mock": "playwright test --grep @mock",
+    "test:real": "playwright test --grep @real-auto",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@stellar/stellar-sdk": "17.4.0",
+    "@types/node": "^26.6.6",
+    "typescript": "~7.0.2"
+  }
+}

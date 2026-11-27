@@ -1,6 +1,6 @@
 # Guía de integración del frontend para Inc 3 (INC2-SA-01)
 
-Versión 1.0 · 2026-11-27 · Autor: solution-architect. Solo testnet. **No cambia la interfaz**: `CONTRACT-INTERFACE.md` v0.2.1 sigue FROZEN (esta tarea solo aplica un parche documental a §10.3, ver su §0.2). Si esta guía y `CONTRACT-INTERFACE.md` difieren, manda `CONTRACT-INTERFACE.md`.
+Versión 1.1 (INC3-SA-01: añade §10 a §14 y reemplaza las reglas 2 a 4 de §2) · 2026-11-27 · Autor: solution-architect. Solo testnet. **No cambia la interfaz**: `CONTRACT-INTERFACE.md` v0.2.1 sigue FROZEN (esta tarea solo aplica un parche documental a §10.3, ver su §0.2). Si esta guía y `CONTRACT-INTERFACE.md` difieren, manda `CONTRACT-INTERFACE.md`.
 
 Convenciones: **[E]** evidencia verificada (código generado, SDK 17.4.0 en `app/node_modules`, reportes de Inc 2). **[H]** hipótesis a confirmar en Inc 3 con un test. Los fragmentos de código son **bocetos de referencia** (no están compilados ni ejecutados); las firmas que usan sí se verificaron contra `lib/esm/**/*.d.ts` del SDK y contra `app/src/contract/src/client.ts`.
 
@@ -35,9 +35,9 @@ Fuentes: `app/src/contract/**`, `app/src/config/network.ts`, `docs/deployment/{C
 
 Reglas:
 1. Solo variables `VITE_*` públicas. Nunca claves secretas, seeds ni credenciales en `.env*`, código ni docs. El FE no necesita ningún secreto: solo la wallet del usuario firma.
-2. Validación de arranque (SEC-06/07, CONTRACT-INTERFACE §10.2/§10.6): (a) `loadNetworkConfig`; (b) `VITE_CONTRACT_ID` y `VITE_SAC_ID` con formato `C...` válido (`StrKey.isValidContract`); (c) `getNetwork` del RPC devuelve la passphrase de testnet; (d) `client.payment_token()` == `VITE_SAC_ID`; (e) `client.interface_version()` == `2`. Si algo falla, la app se bloquea con un mensaje; no continúa en modo degradado.
-3. **Discrepancia**: §10.2 menciona `scripts/stellar/deployments/testnet.json`, que **no existe** en el repo. La fuente de ids es `docs/deployment/CONTRACTS.md` y `docs/deployment/testnet-evidence.json`. No bloquear el arranque contra ese archivo; comparar contra `VITE_SAC_ID` y `TESTNET_CONTRACT_ID`.
-4. **Discrepancia**: no hay `.env.example` en la raíz ni `app/.env*` (dueño: orquestador). FE pide al orquestador que cree `.env.example` con los cuatro nombres y los valores públicos de arriba.
+2. Validación de arranque (SEC-06/07, CONTRACT-INTERFACE §10.2/§10.6). **Reemplazada por la normativa de §10** (allowlist estricta, comparación con constantes desplegadas, fail-closed). Resumen previo: (a) `loadNetworkConfig`; (b) `VITE_CONTRACT_ID` y `VITE_SAC_ID` con formato `C...` válido (`StrKey.isValidContract`); (c) `getNetwork` del RPC devuelve la passphrase de testnet; (d) `client.payment_token()` == `VITE_SAC_ID`; (e) `client.interface_version()` == `2`. Si algo falla, la app se bloquea con un mensaje; no continúa en modo degradado.
+3. **Resuelta (INC3-SA-01)**: la referencia a `scripts/stellar/deployments/testnet.json` se corrigió en CONTRACT-INTERFACE §8.7/§10.2 (parche §0.3). Fuente de ids: `docs/deployment/CONTRACTS.md` y `docs/deployment/testnet-evidence.json`; en runtime se compara con constantes compiladas (§10).
+4. **Resuelta (INC3-SA-01)**: FE crea `app/.env.example` con el contenido exacto de §10.1 (el archivo vive en `app/`, ownership de FE).
 5. Dirección de explorador: `https://stellar.expert/explorer/testnet/tx/<hash>` y `.../contract/<id>` [E]. Aviso de Inc 2: la SPA devuelve HTTP 200 aunque el hash no exista; no usar ese 200 como prueba de indexación.
 
 ## 3. Métodos por vista P0
@@ -239,3 +239,115 @@ Reglas de clasificación:
 6. Timeout -> estado pendiente con hash y enlace; recarga no habilita una segunda compra.
 7. Éxito solo con `status === 'SUCCESS'`; hash y enlace Stellar Expert testnet visibles.
 8. Ninguna clave secreta en el bundle ni en `.env*`.
+9. (INC3-SA-01) Configuración fail-closed (§10), rutas u64 (§11), enlaces externos y texto plano (§12) y verificación de términos con el registro de plantillas (§14) cumplen sus casos de prueba.
+
+---
+
+## 10. Configuración y validación fail-closed (INC3-SA-01)
+
+Fuentes verificadas [E]: `app/src/config/network.ts` (hoy acepta además `localhost`/`127.0.0.1` y `http` local; tipo `RawNetworkEnv`), `app/src/contract/index.ts` (la fábrica acepta `contractId`/`rpcUrl` arbitrarios), `StrKey.isValidContract` y `StrKey.isValidEd25519PublicKey` presentes en `@stellar/stellar-sdk` (`lib/esm/base/strkey.d.ts`). Ownership: los cambios de código son de FE (config) y de BC (`app/src/contract/index.ts`, que mantiene BC según §1); el SA solo los especifica.
+
+### 10.1 Contenido exacto de `app/.env.example`
+
+```
+# Variables PUBLICAS de la app (Vite las incrusta en el bundle del navegador).
+# NUNCA claves privadas, seeds ni credenciales en VITE_*: todo VITE_* es publico.
+# Solo testnet. Fuente de los ids: docs/deployment/CONTRACTS.md
+VITE_NETWORK_PASSPHRASE=Test SDF Network ; September 2015
+VITE_RPC_URL=https://soroban-testnet.stellar.org/
+VITE_CONTRACT_ID=CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV
+VITE_SAC_ID=CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+```
+Nota: la passphrase contiene espacios y `;`. Vite lee el valor sin comillas hasta el fin de línea [H: confirmar con un test sobre `import.meta.env`; si falla, usar comillas dobles]. `.env.example` se versiona; los archivos de entorno reales quedan en `.gitignore` (orquestador).
+
+### 10.2 Constantes desplegadas (anclaje contra el entorno)
+
+FE crea `app/src/config/deployed.ts` con las constantes públicas copiadas de `docs/deployment/CONTRACTS.md`: `DEPLOYED_CONTRACT_ID`, `DEPLOYED_SAC_ID` (valores de §10.1) y `ALLOWED_RPC_URLS = ['https://soroban-testnet.stellar.org', 'https://soroban-testnet.stellar.org/']`. La app no lee `docs/` en runtime. Un redeploy exige editar esta constante y `VITE_*` a la vez (misma regla que `TESTNET_CONTRACT_ID`, §1).
+
+### 10.3 Algoritmo de validación (`validateConfig(env)`)
+
+Función pura que devuelve `{ok:true, config}` o `{ok:false, errors}`; no lanza hacia la UI. Se exigen todas las condiciones:
+1. `VITE_NETWORK_PASSPHRASE === 'Test SDF Network ; September 2015'` (comparación exacta, sin `trim`).
+2. `VITE_RPC_URL` definida; `new URL()` válido; `protocol === 'https:'`; sin credenciales, query ni hash (`username`, `password`, `search`, `hash` vacíos); `url.href` pertenece a `ALLOWED_RPC_URLS` (con o sin `/` final). **Se eliminan `localhost`/`127.0.0.1` y `http` del código de producción**: la allowlist de `network.ts` pasa a ser la de §10.2. Si FE necesita un RPC local en tests, lo inyecta como parámetro de la función en el test, nunca desde `import.meta.env`.
+3. `StrKey.isValidContract(VITE_CONTRACT_ID)` (56 caracteres, prefijo `C`, checksum) y `=== DEPLOYED_CONTRACT_ID`. Idem `VITE_SAC_ID` con `DEPLOYED_SAC_ID`. Vacío o con espacios -> inválido.
+4. Pruebas en red (asíncronas, solo si 1 a 3 pasaron): `getNetwork` del RPC devuelve la passphrase de testnet; `payment_token() === VITE_SAC_ID`; `interface_version() === 2`.
+
+**Fail-closed**: el resultado vive en un proveedor raíz (`ConfigGate`). Mientras no sea `ok` (incluido "validando"), no se monta ningún árbol que pueda crear un cliente con firma, no se conecta la wallet y no se llama a `signTransaction`. En fallo se renderiza una pantalla de error de configuración en español (claves `config.*`, §13) con el motivo corto, sin opción de continuar. Sin modo degradado.
+
+### 10.4 I2-SEC-06: la fábrica del cliente
+
+`createLicenseRegistryClient` **no debe aceptar** `contractId` ni `rpcUrl` arbitrarios. Cambio solicitado a BC (dueño de `app/src/contract/index.ts`; el orquestador lo secuencia sin concurrencia con FE): quitar ambos de `opts`; la fábrica los obtiene de `getValidatedConfig()` (lanza si la config no pasó §10.3) y mantiene la passphrase fija de testnet:
+```ts
+createLicenseRegistryClient(opts: { publicKey?: string; signTransaction?: SignTransaction }): Client
+```
+`TESTNET_CONTRACT_ID`/`TESTNET_RPC_URL` dejan de ser valores por defecto utilizables (un solo lugar de verdad: `DEPLOYED_*` de §10.2). Alternativa mínima si BC no llega antes de que FE consuma el cliente: FE nunca importa la fábrica directamente, solo un wrapper `getClient(publicKey?, signTransaction?)` en `app/src/config/` que pasa los valores validados, con una regla ESLint `no-restricted-imports` (o test por grep) que prohíbe importar la fábrica fuera del wrapper. Mismo tratamiento para `new rpc.Server(rpcUrl)` (balance del SAC, `getTransaction`): solo con `config.rpcUrl` validado.
+
+## 11. Parámetros de URL y rutas
+
+1. **Ninguna** query string ni hash puede alterar contrato, RPC, red, passphrase, SAC, wallet ni modo. El FE no lee `location.search`/`location.hash` para configuración; claves como `?contract=`, `?rpc=`, `?network=` no tienen efecto (se ignoran). Nada del URL se reenvía a `fetch`, a un `new URL(...)` de RPC ni al cliente.
+2. Rutas con parámetro: `/obra/:workId` y `/licencia/:licenseId`. Validador único `parseU64Id(raw: string): bigint | null`: acepta solo `/^[1-9][0-9]{0,19}$/` y luego `BigInt(raw) <= 18446744073709551615n`; rechaza vacío, signo `+`/`-`, ceros a la izquierda (`007`), decimales, notación científica, espacios, hex, texto y overflow. `0` se rechaza (los ids empiezan en 1). Devuelve `bigint`, nunca `number`. Con `null`: pantalla "No encontrado" (`route.notFound`) sin llamar al contrato.
+3. El id válido se usa solo como argumento `bigint` del cliente; nunca se interpola en HTML ni en otra URL. Rutas desconocidas: "No encontrado".
+4. Casos mínimos de unidad: `'1'` -> `1n`; `'18446744073709551615'` -> ok; `'18446744073709551616'`, `'-1'`, `'0'`, `'007'`, `'1.5'`, `'1e3'`, `'0x10'`, `'abc'`, `''`, `' 1'` -> `null`; `?rpc=https://evil` y `#contract=C...` no cambian `getValidatedConfig()`.
+
+## 12. Política de URLs externas y texto del creador (SEC-05)
+
+1. **Enlaces externos generados**: solo `https://stellar.expert/explorer/testnet/` + una de:
+   - `tx/<hash>` con `/^[0-9a-f]{64}$/` (normalizar a minúsculas antes de validar);
+   - `contract/<C...>` con `StrKey.isValidContract`;
+   - `account/<G...>` con `StrKey.isValidEd25519PublicKey`.
+   Un único módulo `explorerUrl.{tx,contract,account}(value): string | null` las construye; devuelve `null` si el formato falla y la UI muestra el valor como texto sin enlace. Ningún otro componente concatena URLs externas.
+2. Todo `<a>` externo lleva `target="_blank"` y `rel="noopener noreferrer"`.
+3. **Texto del creador** (`title`, `description`, `terms_uri`, cualquier string leído del contrato): texto plano con el escape normal de React (`{texto}`). Prohibidos `dangerouslySetInnerHTML`, `innerHTML`, `insertAdjacentHTML` y cualquier renderer de Markdown/HTML sobre esos campos. `terms_uri` **no** se convierte en enlace ni se abre: en P0 se publica vacío; si no lo está, se muestra como texto con la etiqueta "URI declarada por el titular (no verificada)". Presentación con CSS (`white-space: pre-wrap`, truncado), no con HTML.
+4. La plantilla de términos se muestra como texto preformateado (`<pre>` o párrafos por línea), sin renderer de Markdown; el FE no renderiza enlaces de la plantilla.
+5. Comprobable: `grep -rn "dangerouslySetInnerHTML\|innerHTML" app/src` sin resultados, y test de unidad de `explorerUrl` con entradas inválidas (hash de 63 o 65 caracteres, mayúsculas, `C...` con checksum roto, `javascript:`).
+
+## 13. i18n mínimo
+
+- `app/src/i18n/es.ts`: `export const es = { 'config.invalid': '...', 'route.notFound': '...', ... } as const` (claves planas con punto como namespace). `app/src/i18n/index.ts`: `export type TextKey = keyof typeof es` y `export function t(key: TextKey, params?: Record<string, string | number | bigint>): string`, que devuelve `es[key]` reemplazando `{nombre}` por `String(params[nombre])`. Sin librerías ni detección de idioma: la UI arranca y queda en español. Una clave inexistente es error de compilación.
+- Mover aquí: mensajes de error 1..17 (§4.1), de wallet (§7), de configuración (§10), de rutas (§11) y los avisos de SEC-03 (autoría declarada) y SEC-05. `t()` devuelve `string`, nunca HTML; los parámetros se interpolan como texto.
+- Códigos, nombres de enum, identificadores y hashes no se traducen. Otro idioma después = `en.ts` con el mismo tipo; fuera de P0.
+
+## 14. Plantilla de términos, registro y reconstrucción
+
+### 14.1 Archivos y registro de plantillas
+
+Fuente normativa de la plantilla: `docs/architecture/terms/hm-license-template-1.md` (dueño SA). FE la copia **byte a byte** a `app/public/terms/hm-license-template-1.md` y copia la plantilla demo (`scripts/stellar/demo/hm-license-template-demo.md`) a `app/public/terms/hm-license-template-demo.md`. Ambas son inmutables: cambiar un byte cambia el hash; si cambia el texto es `template-2`, un archivo nuevo.
+
+Registro (`app/src/terms/registry.ts`, mapa `template_sha256 -> archivo`):
+
+| `template_sha256` | Archivo (en `/terms/`) | Uso |
+|---|---|---|
+| `cf30a3ff9c2405f8234e7cc36571dd2ed4eec5eb98c6b4268f8a467289e3cc92` | `hm-license-template-demo.md` | Obras 1 y 2 del demo (la demo usa la 2; la 1 está alterada, §9) |
+| `1779cca243007472c25bc9c5d785aae74f52d408de329e0fab6660b0de53d078` | `hm-license-template-1.md` | Nuevas publicaciones desde la UI |
+
+Reglas:
+1. **Publicar**: la UI usa siempre `hm-license-template-1.md`, calcula su SHA-256 en el navegador y exige que coincida con la clave del registro; si no, bloquea la publicación.
+2. **Verificar** (CONTRACT-INTERFACE §10.1): el contrato solo guarda `terms_hash`, así que el FE no sabe de antemano qué plantilla se usó. Para cada entrada del registro reconstruye el JSON con esa `template_sha256` y los datos on-chain, hashea y compara con `terms.terms_hash`; la que coincide es la de la versión. Si ninguna coincide: verificación fallida y pago deshabilitado.
+3. Al cargar cada archivo, el FE calcula `SHA-256` sobre `await (await fetch(url)).arrayBuffer()` (bytes, no texto) y descarta la entrada si difiere de su clave. Solo URLs relativas del propio origen; nunca desde query ni desde datos on-chain.
+4. **Fin de línea [E]**: la máquina de desarrollo tiene `core.autocrlf=true`; un checkout podría convertir LF en CRLF y cambiar el hash. Los archivos actuales están en LF (verificado). Petición al orquestador (dueño de `.gitattributes`): `app/public/terms/** -text`, `docs/architecture/terms/** -text`, `scripts/stellar/demo/*.md -text`. QA añade un test que compruebe los dos hashes del registro sobre `app/public/terms/`.
+
+### 14.2 Algoritmo exacto de reconstrucción (idéntico a `scripts/stellar/demo/make-terms.mjs`)
+
+Entradas (del contrato o de la config validada, nunca del URL): `template_sha256` (hex minúsculas, 64), `contract_id = VITE_CONTRACT_ID`, `work_id` (`bigint`), `content_hash` (`Work.content_hash` en hex minúsculas), `owner` (`Work.owner`, `G...`), `version` (`TermsVersion.version`, `number`), `price_stroops` (`TermsVersion.price`, `bigint`), `payment_asset = payment_token()` (igual a `VITE_SAC_ID`), `ai_training_allowed` (`boolean`).
+
+1. Objeto con exactamente 10 claves: `ai_training_allowed`, `content_hash`, `contract_id`, `owner`, `payment_asset`, `price_stroops`, `schema`, `template_sha256`, `version`, `work_id`. Sin extras ni ausentes.
+2. Tipos: `schema = "humanmade.terms/1"`; `work_id` y `price_stroops` como **string decimal** (`String(bigint)`); `version` como **número** JSON entero; `ai_training_allowed` como booleano JSON; el resto, string.
+3. Claves en orden lexicográfico ascendente (el de `Array.prototype.sort()`), sin espacios ni saltos de línea (`JSON.stringify(obj)` sin indentación). Todos los valores son ASCII, así que no hay escapes que distingan de RFC 8785.
+4. `terms_hash = SHA-256(UTF-8(json))` en hex minúsculas (navegador: `crypto.subtle.digest('SHA-256', new TextEncoder().encode(json))`). Comparar con `TermsVersion.terms_hash` (`BytesN<32>` a hex minúsculas).
+5. Boceto:
+```ts
+const o = { schema: 'humanmade.terms/1', template_sha256, contract_id, work_id: String(work_id), content_hash,
+  owner, version, price_stroops: String(price), payment_asset, ai_training_allowed }
+const json = JSON.stringify(Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k as keyof typeof o]])))
+```
+
+### 14.3 Verificación ejecutada [E]
+
+Script de solo lectura en Node (scratchpad del SA, `verify-terms.mjs`): construye el JSON de la obra 2 v1 con los datos de `docs/deployment/CONTRACTS.md` y la plantilla demo. Resultado: JSON idéntico byte a byte a `docs/deployment/demo-terms-work-2-v1.json`; `SHA-256 = 1cc70ae542e19ff8c77e71717e86a8f7fad3e4bddf4a13de6675a28766820791`, igual al hash on-chain (`COINCIDE: true`). El fixture de pruebas de FE usa estos valores (test de unidad `buildCanonicalTerms` con la obra 2). La obra 1 no sirve de fixture positivo (estado alterado, §9).
+
+### 14.4 Instrucciones resumidas para FE
+
+1. Copiar `docs/architecture/terms/hm-license-template-1.md` a `app/public/terms/hm-license-template-1.md` y `scripts/stellar/demo/hm-license-template-demo.md` a `app/public/terms/hm-license-template-demo.md`, sin alterar bytes (comprobar los dos SHA-256 de §14.1).
+2. Crear `app/.env.example` (§10.1), `app/src/config/deployed.ts` (§10.2), `validateConfig` y `ConfigGate` (§10.3), `parseU64Id` (§11), `explorerUrl` (§12), `app/src/i18n/{es,index}.ts` (§13) y `app/src/terms/{registry,canonical}.ts` (§14).
+3. Endurecer `network.ts` según §10.3 (quitar `localhost`/`127.0.0.1`/`http` y actualizar sus tests).
+4. No editar `app/src/contract/**`: pedir al orquestador la tarea a BC de §10.4 (o usar el wrapper alternativo).

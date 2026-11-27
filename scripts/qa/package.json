@@ -1,0 +1,13 @@
+{
+  "name": "humanmade-qa-scripts",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Scripts de verificacion de solo lectura contra testnet. Sin claves ni firmas.",
+  "scripts": {
+    "check": "node --check reconcile-purchase.mjs && node --check read-license.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0"
+  }
+}

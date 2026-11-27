@@ -41,7 +41,15 @@ const BLOCK = [
   // Secrets
   [/\bkeys\s+(show|secret)\b/, "printing a Stellar secret key"],
   [/(^|[\s\/\\])\.env(\.(?!example\b)[a-z0-9_-]+)?(\s|$|[|;&>)])/, "accessing a .env file (only .env.example is allowed)"],
-  [/\.(pem|key|p12|pfx)(\s|$|[|;&>)])/, "accessing private key material"],
+  // Key files. Narrowed in Inc 3 (I2-SEC-03): a JS member access such as `x.key;` or `obj.key)` is not a file.
+  // (a) path-like token (contains / \ or ~) ending in a key extension, any terminator;
+  [/[\/\\~][^\s|;&<>()]*\.(pem|key|p12|pfx)(\s|$|[|;&<>)])/, "accessing private key material (path)"],
+  // (b) bare filename followed by whitespace, end of command, pipe, & or redirect;
+  [/(^|[\s=<>])[a-z0-9_.-]+\.(pem|key|p12|pfx)(\s|$|[|&<>])/, "accessing private key material"],
+  // (c) a read/copy/encode verb applied to a bare key filename, even when followed by ; or ).
+  //     Verb list widened after INC3-SEC-02 (I3-SEC-01). Interpreters (node, python) are NOT listed here on purpose,
+  //     so JS such as `const a = x.key;` stays allowed; quoted key filenames are caught by QUOTED_KEY_FILE below.
+  [/\b(cat|type|get-content|gc|less|more|head|tail|cp|copy|copy-item|mv|move|base64|xxd|od|hexdump|openssl|scp|curl|wget|sed|awk|gawk|grep|egrep|fgrep|rg|findstr|select-string|sls|strings|dd|nl|sort|uniq|cut|tac|rev|bat|vi|vim|nano|notepad|code|gpg|ssh-keygen|ssh-add|certutil|iconv|tar|zip|7z|tee|install|rsync)\b[^|;&]*\s[a-z0-9_.-]+\.(pem|key|p12|pfx)\b/, "reading or copying private key material"],
   [/[\\\/]\.config[\\\/]stellar\b|\bidentity[\\\/][a-z0-9_-]+\.toml\b/, "accessing the Stellar identity store"],
   [/[\\\/]\.claude[\\\/](settings(\.local)?\.json|\.credentials)|\botel_exporter_otlp_headers\b/, "accessing global Claude Code config or OTEL credentials"],
   [/\b(printenv|env)\s*$|\bget-childitem\s+env:|\bgci\s+env:|\bls\s+env:|\bdir\s+env:|\bset\s*$/, "dumping environment variables"],
@@ -78,6 +86,16 @@ function broadDelete(c) {
 const unquoted = raw.toLowerCase().replace(/"[^"]*"|'[^']*'/g, " ").replace(/\s+/g, " ");
 if (/\bgit\b[^|;&]*\bcommit\b[^|;&]*\s-(?!-)[a-z]*n[a-z]*(\s|$)/.test(unquoted)) {
   process.stderr.write("HumanMade guard: blocked (git commit -n skips hooks).\n");
+  process.exit(2);
+}
+
+// Key filename inside a quoted string literal (e.g. readFileSync('id.key'), open("a/b.pem")), evaluated on the raw
+// command because `cmd` drops quotes. A JS member access such as x.key is never quoted, so it is not affected.
+const QUOTED_KEY_FILE = /["'`][^"'`\s]*\.(pem|key|p12|pfx)["'`]/;
+if (QUOTED_KEY_FILE.test(raw.toLowerCase())) {
+  process.stderr.write(
+    "HumanMade guard: blocked (quoted private key filename). Policy: testnet only, no destructive git, no secrets, no global config. See docs/orchestration/HARDENING-REPORT.md.\n"
+  );
   process.exit(2);
 }
 

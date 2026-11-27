@@ -1,0 +1,6 @@
+# Dueño: orchestrator.
+# Plantillas de términos: su SHA-256 (sobre los bytes exactos) forma parte de los términos
+# publicados on-chain. No permitir conversión de fin de línea (core.autocrlf) que altere el hash.
+app/public/terms/** -text
+docs/architecture/terms/** -text
+scripts/stellar/demo/*.md -text

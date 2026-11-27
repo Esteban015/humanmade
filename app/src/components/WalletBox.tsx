@@ -1,0 +1,86 @@
+import { t } from '../i18n'
+import { FREIGHTER_URL } from '../lib/explorerUrl'
+import { formatXlm } from '../lib/xlm'
+import { useBalance } from '../hooks/useBalance'
+import { useWallet } from '../wallet/walletContext'
+import { AddressChip } from './AddressChip'
+import { Button } from './Button'
+
+/** Bloque de wallet del header: conectar/desconectar, cuenta, red y saldo. Nunca pide seeds ni claves. */
+export function WalletBox() {
+  const w = useWallet()
+  const connected = w.status === 'connected' && w.address !== null
+  const balance = useBalance(w.address, connected && !w.wrongNetwork, w.epoch)
+  return (
+    <div className="wallet" role="group" aria-label={t('wallet.region')}>
+      {connected ? (
+        <>
+          <span data-testid="wallet-status" className="netbadge">
+            <span className="netbadge__dot" aria-hidden="true" />
+            {t('wallet.connectedAs')} · {w.wrongNetwork ? t('wallet.wrongShort') : t('chrome.network')}
+          </span>
+          <span data-testid="wallet-address">
+            <AddressChip address={w.address!} />
+          </span>
+          {balance.kind === 'ok' && !w.wrongNetwork ? (
+            <span className="wallet__bal">{t('wallet.balance', { amount: formatXlm(balance.value) })}</span>
+          ) : null}
+          {balance.kind === 'noAccount' && !w.wrongNetwork ? (
+            <span className="wallet__bal" role="status" data-testid="wallet-no-account">
+              {t('wallet.noAccount')}
+            </span>
+          ) : null}
+          <Button variant="secondary" onClick={w.disconnect}>
+            {t('wallet.disconnect')}
+          </Button>
+        </>
+      ) : (
+        <>
+          <span className="netbadge" title={t('chrome.networkHint')}>
+            <span className="netbadge__dot" aria-hidden="true" />
+            {t('chrome.network')}
+          </span>
+          <Button data-testid="wallet-connect" variant="secondary" onClick={() => void w.connect()} disabled={w.status === 'connecting'}>
+            {w.status === 'connecting' ? t('wallet.connecting') : t('chrome.connect')}
+          </Button>
+        </>
+      )}
+    </div>
+  )
+}
+
+/** Avisos de wallet bajo el header: no instalada, permiso denegado, error y red incorrecta. */
+export function WalletNotices() {
+  const w = useWallet()
+  return (
+    <>
+      {w.status === 'not_installed' ? (
+        <div className="banner banner--info" data-testid="wallet-install-hint" role="status">
+          <div className="container">
+            <span>{t('wallet.notInstalled')}</span>
+            <a className="link" href={FREIGHTER_URL} target="_blank" rel="noopener noreferrer">
+              {t('wallet.install')}
+              <span className="sr-only"> ({t('common.external')})</span>
+            </a>
+            <span className="small">{t('wallet.installHelp')}</span>
+          </div>
+        </div>
+      ) : null}
+      {w.status === 'denied' ? (
+        <div className="banner banner--info" role="status">
+          <div className="container">{t('wallet.denied')}</div>
+        </div>
+      ) : null}
+      {w.status === 'error' ? (
+        <div className="banner banner--info" role="status">
+          <div className="container">{t('wallet.error')}</div>
+        </div>
+      ) : null}
+      {w.status === 'connected' && w.wrongNetwork ? (
+        <div className="banner" data-testid="wallet-network-warning" role="alert">
+          <div className="container">{t('wallet.wrongNetwork')}</div>
+        </div>
+      ) : null}
+    </>
+  )
+}
