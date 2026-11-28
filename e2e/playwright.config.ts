@@ -58,9 +58,9 @@ export default defineConfig({
     storageState: undefined,
   },
   projects: [
-    { name: 'desktop-1280', testIgnore: balanceSpec, use: { ...devices['Desktop Chrome'], channel, viewport: { width: 1280, height: 800 } } },
-    { name: 'tablet-768', testIgnore: balanceSpec, use: { ...devices['Desktop Chrome'], channel, viewport: { width: 768, height: 1024 } } },
-    { name: 'mobile-360', testIgnore: balanceSpec, use: { ...devices['Desktop Chrome'], channel, viewport: { width: 360, height: 740 }, hasTouch: true } },
+    { name: 'desktop-1280', testIgnore: [balanceSpec, /public-smoke/], use: { ...devices['Desktop Chrome'], channel, viewport: { width: 1280, height: 800 } } },
+    { name: 'tablet-768', testIgnore: [balanceSpec, /public-smoke/], use: { ...devices['Desktop Chrome'], channel, viewport: { width: 768, height: 1024 } } },
+    { name: 'mobile-360', testIgnore: [balanceSpec, /public-smoke/], use: { ...devices['Desktop Chrome'], channel, viewport: { width: 360, height: 740 }, hasTouch: true } },
     { name: 'desktop-1920', testMatch: layoutSpecs, use: { ...devices['Desktop Chrome'], channel, viewport: { width: 1920, height: 1080 } } },
     { name: 'desktop-1440', testMatch: [layoutSpecs, balanceSpec], use: { ...devices['Desktop Chrome'], channel, viewport: { width: 1440, height: 900 } } },
     { name: 'laptop-1024', testMatch: layoutSpecs, use: { ...devices['Desktop Chrome'], channel, viewport: { width: 1024, height: 768 } } },

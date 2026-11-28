@@ -59,3 +59,33 @@ Generador: `e2e/capture/capture-4b.spec.ts` (no forma parte de la suite).
 
 ## 6. Limitaciones heredadas (siguen como no-PASS)
 TC-86 parcial; W-11/12/13 y PN-05 no ejecutados; sin tester externo; BUG-UI-01/02 solo simulados; captura Varial solo de cancelación; sin smoke público (QA-02).
+
+---
+
+## 7. Smoke público real (INC4B-QA-02)
+- **URL:** https://humanmade-bay.vercel.app (alias). **Deployment:** `dpl_Dbyjr9xRCPzmTPfDBUsZj46JC5Db` (https://humanmade-j7denf1g0-dev-tst-ai.vercel.app), proyecto Vercel `humanmade`, árbol de `d9f96f9` (rama `main`). Ejecutado el 2026-11-28. Puede haber un redeploy menor posterior (`og:*` absolutos): no cubierto aquí.
+- **Método:** Playwright 1.65.1 + Chrome del sistema contra la URL pública, **sin mocks, sin wallet, sin transacciones** (solo lecturas: la app lee el contrato `CC75RHI4…VPTBV` en testnet). Spec `e2e/tests/public-smoke.spec.ts`, config `e2e/playwright.public.config.ts`, excluido de la suite normal (`playwright.config.ts` lo ignora; sin `E2E_PUBLIC_URL` el spec se salta con skip explícito: 12 skipped).
+- **Comando:** `cd e2e && E2E_PUBLIC_URL=https://humanmade-bay.vercel.app npx playwright test -c playwright.public.config.ts`
+- **Resultado:** 12/12 PASS (dos corridas completas consecutivas, 47 s y 59 s). `tsc --noEmit` de `e2e` sin errores.
+
+| ID | Verificación | Resultado |
+|---|---|---|
+| PUB-01 | HTTP 200 sin redirección (`maxRedirects: 0`); URL final sin vercel.com/login ni SSO; h1 de landing; 5 imágenes cargadas y decodificadas (logo horizontal, isotipo, logo dark, hero `creative-landscape.webp`, `colores-de-la-quebrada.webp`); favicons `favicon.svg` y `favicon.ico` con 200 | PASS |
+| PUB-02 | Marketplace: orden `/obra/3`, `/obra/2`; 15 XLM y 10 XLM leídos del contrato real; `technical-records` presente y `<details>` cerrado | PASS |
+| PUB-03 | `/obra/3` (15) y `/obra/2` (10): acceso directo y `page.reload()` sin "no encontrada" | PASS |
+| PUB-04 | `/licencia/3` real: ledger 5958001 visible, recarga OK; enlaces a Stellar Expert testnet (cuentas y contrato `CC75…VPTBV`) presentes | PASS |
+| PUB-05 | `/publicar`, `/panel/creador`, `/panel/comprador` sin wallet: «Conecta tu wallet» / formulario, sin crash, recarga OK. `/mis-obras` y `/mis-licencias` **no son rutas** (son etiquetas de menú de `/panel/creador` y `/panel/comprador`): dan «No encontrado» sin crash | PASS |
+| PUB-06 | 390 y 1440 px: sin overflow horizontal en `/`, `/marketplace`, `/obra/3`, `/licencia/3`, `/publicar`, `/panel/comprador` | PASS |
+| Rewrite de `vercel.json` (pendiente de §3) | Acceso directo y recarga en `/marketplace`, `/obra/N`, `/licencia/3`, `/panel/*` devuelven la app, y estáticos `/assets`, `/brand`, `/images`, favicons responden 200 | PASS |
+| Enlaces on-chain | Verificador `/licencia/3` enlaza a Expert (cuentas y contrato). Hash de tx de la licencia 3: no se verificó el enlace de tx en este smoke | PASS (parcial, ver nota) |
+| OG (`og:image`/`og:url`) | Fuera de alcance (lo verifica el orquestador con curl) | NOT RUN |
+| Compra, firma, wallet | Fuera de alcance (guía manual con Varial) | NOT RUN |
+
+- **Recursos con status ≥400 (todas las páginas y recargas):** ninguno (`[]`).
+- **Consola (error/warning/pageerror):** ninguna (`[]`).
+- **Hallazgo de captura (descartado como defecto):** una captura inicial de `/panel/comprador` salió sin logo; era carrera de pintado (captura inmediata). Con espera, header y footer muestran ambos logos (`logo-horizontal.svg` 190 px, `logo-horizontal-dark.svg` 180 px, `ok`), sonda `e2e/support/probe-logo.mjs`. El helper de captura ahora espera a decodificar imágenes.
+- **Nota:** las rutas de la tarea `/mis-obras` y `/mis-licencias` no existen en la app; las rutas reales son `/panel/creador` y `/panel/comprador`.
+- **Capturas:** `docs/qa/evidence/inc4b/public/` (`landing-1440`, `marketplace-1440`, `marketplace-390`, `obra-2-1440`, `obra-3-1440`, `obra-3-390`, `licencia-3-1440`, `ruta-_publicar`, `ruta-_panel_creador`, `ruta-_panel_comprador`, `ruta-_mis-obras`, `ruta-_mis-licencias`, más sondas `probe_*`).
+- **Foto previa para la compra manual (solo lectura):** `docs/qa/inc4b-manual/before-public-purchase.json` (script `e2e/support/read-work-state.mjs`).
+- **Guías:** `docs/qa/INC4B-MANUAL-PUBLIC-GUIDE.md` (compra obra 3 con Varial; cubriría PN-05 y revalidaría BUG-UI-01/02), `docs/qa/INC4B-EXTERNAL-TESTER-GUIDE.md` (tester externo; sin tester ni feedback aún).
+- **Veredicto del smoke público: PASS** (sin defectos abiertos). Siguen NO-PASS: PN-05, BUG-UI-01/02 en real, tester externo, OG, W-11/12/13, TC-86 parcial.

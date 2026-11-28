@@ -8,7 +8,7 @@
 > _Tu creatividad. Tus condiciones. Tu recompensa._
 
 **Autor:** [Esteban015](https://github.com/Esteban015) · **Repositorio:** https://github.com/Esteban015/humanmade
-**Demo pública:** _pendiente de publicación_
+**Demo pública:** https://humanmade-bay.vercel.app (Stellar Testnet)
 **Red:** Stellar Testnet (sin fondos reales) · **Versión:** v0.1.0-hackathon
 
 ## Descripción
