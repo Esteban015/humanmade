@@ -59,7 +59,7 @@ function MarketBody({ state, onRetry, onLoadMore }: { state: MarketState; onRetr
         <section aria-labelledby="sec-demo" className="listing-section">
           <h2 id="sec-demo">{t('market.demo.title')}</h2>
           <p className="muted">{t('market.demo.lead')}</p>
-          <div className="grid">
+          <div className="grid grid--cards">
             {groups.demo.map((l) => (
               <ListingCard key={l.work.id.toString()} listing={l} variant="demo" />
             ))}
@@ -69,7 +69,7 @@ function MarketBody({ state, onRetry, onLoadMore }: { state: MarketState; onRetr
       {groups.others.length > 0 ? (
         <section aria-labelledby="sec-others" className="listing-section">
           <h2 id="sec-others">{t('market.others.title')}</h2>
-          <div className="grid">
+          <div className="grid grid--cards">
             {groups.others.map((l) => (
               <ListingCard key={l.work.id.toString()} listing={l} variant="normal" />
             ))}
@@ -80,7 +80,7 @@ function MarketBody({ state, onRetry, onLoadMore }: { state: MarketState; onRetr
         <section aria-labelledby="sec-qa" className="listing-section listing-section--qa">
           <h2 id="sec-qa">{t('market.qa.title')}</h2>
           <p className="muted">{t('market.qa.lead')}</p>
-          <div className="grid">
+          <div className="grid grid--cards">
             {groups.qa.map((l) => (
               <ListingCard key={l.work.id.toString()} listing={l} variant="qa" />
             ))}

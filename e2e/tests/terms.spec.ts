@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { xdr } from '@stellar/stellar-sdk'
 import { test, expect, TAGS } from '../support/fixtures'
-import { decodeInvoke } from '../support/rpc-mock'
+import { decodeInvoke, listingScVal, readSimResult, sampleTerms, sampleWork } from '../support/rpc-mock'
 import { DEMO, TEMPLATE_HASHES, ACCOUNTS, RPC_URL } from '../support/env'
 import { ROUTES } from '../support/routes'
 import { installWalletMock } from '../support/wallet-mock'
@@ -31,7 +31,9 @@ test.describe('Detalle y terminos', () => {
     await installWalletMock(page, { address: ACCOUNTS.outsider }) // solo direccion; no se firma
     await page.goto(ROUTES.work(DEMO.alteredWorkId))
     await expect(page.getByTestId('terms-verification')).toHaveAttribute('data-state', 'failed', { timeout: 30_000 })
-    await expect(page.getByTestId('buy-button')).toBeDisabled()
+    // 4A (UX-SPEC 4.4): la obra 1 no tiene PurchasePanel; «deshabilitado» pasa a «inexistente» (oráculo equivalente, más estricto).
+    await expect(page.getByTestId('buy-button')).toHaveCount(0)
+    await expect(page.getByTestId('terms-accept')).toHaveCount(0)
   })
 
   test('S3-T-06 las plantillas servidas por la app conservan su SHA-256 normativo (guia §14.1)', TAGS.real, async ({ request }) => {
@@ -91,7 +93,20 @@ test.describe('Detalle y terminos', () => {
   test('S3-T-08 la obra alterada muestra el mismatch de terminos y deshabilita la aceptacion (guia 10.5)', TAGS.real, async ({ page }) => {
     await page.goto(ROUTES.work(DEMO.alteredWorkId))
     await expect(page.getByTestId('terms-verification')).toHaveAttribute('data-state', 'failed', { timeout: 30_000 })
+    // 4A: el aviso de mismatch vive en el panel de verificación (role=alert) y la aceptación/compra no existen para la obra 1.
+    await expect(page.getByTestId('terms-verification').getByRole('alert')).toContainText('no coinciden')
+    await expect(page.getByTestId('terms-accept')).toHaveCount(0)
+    await expect(page.getByTestId('buy-button')).toHaveCount(0)
+  })
+
+  test('S4A-T-09 [MOCK] obra NO-QA con términos que no coinciden: buy-blocked «no coinciden», aceptación y compra deshabilitadas (conserva el oráculo previo de T-08)', TAGS.mock, async ({ page, rpc }) => {
+    await installWalletMock(page, { address: ACCOUNTS.buyer })
+    // El id 40 no es la obra de QA: la UI sí monta PurchasePanel y debe bloquear por hash distinto (el hash demo no corresponde a este id).
+    rpc.stubFns({ get_listing: () => readSimResult(listingScVal(sampleWork({ id: 40n }), sampleTerms({ workId: 40n }))) })
+    await page.goto(ROUTES.work(40n))
+    await expect(page.getByTestId('terms-verification')).toHaveAttribute('data-state', 'failed', { timeout: 30_000 })
     await expect(page.getByTestId('buy-blocked')).toContainText('no coinciden')
     await expect(page.getByTestId('terms-accept')).toBeDisabled()
+    await expect(page.getByTestId('buy-button')).toBeDisabled()
   })
 })

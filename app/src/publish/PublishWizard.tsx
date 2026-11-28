@@ -17,10 +17,12 @@ import { E2E } from '../wallet/testSeam'
 import { useWallet } from '../wallet/walletContext'
 import { checkStep, deriveStep, isBusy, runStep, type StepDeps, type StepState, type WizardStep } from './flow'
 import { hashFile } from './hashFile'
+import { createLatestToken } from './latestToken'
 import { getPublishPort, type PublishPort, type PublishStepKind, type StepArgs } from './port'
 import { clearProgress, defaultStore, loadProgress, saveProgress } from './progress'
 import { buildPublishTerms, type PublishTerms } from './terms'
 import { stepUiState } from './uiState'
+import { formatSize, overBytes, previewKind } from './preview'
 import { MAX_FILE_BYTES, DESCRIPTION_MAX_BYTES, TITLE_MAX_BYTES, utf8Bytes, validateWorkFields } from './validate'
 
 export interface WizardProps {
@@ -67,6 +69,7 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
 
   const alive = useRef(true)
   const busyRef = useRef(false)
+  const hashToken = useRef(createLatestToken())
   const lastRun = useRef<{ args: StepArgs; onOk: (s: Extract<StepState, { s: 'confirmed' }>) => Promise<void> } | null>(null)
   const store = useMemo(() => defaultStore(), [])
   const port = useMemo(() => portProp ?? getPublishPort(), [portProp])
@@ -82,6 +85,7 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
   // Paso 1
   const [hashHex, setHashHex] = useState<string | null>(null)
   const [hashing, setHashing] = useState(false)
+  const [file, setFile] = useState<File | null>(null)
   const [fileErr, setFileErr] = useState<TextKey | null>(null)
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
@@ -104,6 +108,25 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
       alive.current = false
     }
   }, [])
+
+  // Vista previa local: el object URL (solo png/jpeg/webp/gif) se crea al elegir el archivo, en el manejador y no en un
+  // efecto; se libera al cambiar de archivo y al desmontar.
+  const previewUrlRef = useRef<string | null>(null)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const selectFile = useCallback((f: File | null) => {
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
+    const url = f && previewKind(f) === 'image' ? URL.createObjectURL(f) : null
+    previewUrlRef.current = url
+    setPreviewUrl(url)
+    setFile(f)
+  }, [])
+  useEffect(
+    () => () => {
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
+      previewUrlRef.current = null
+    },
+    [],
+  )
 
   // Reanudar: progreso local (solo work_id + paso) + estado REAL on-chain.
   useEffect(() => {
@@ -212,20 +235,23 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
     [deps, onFail, refreshBalance],
   )
 
-  const onFile = async (file: File | undefined) => {
+  const onFile = async (f: File | undefined) => {
+    const tok = hashToken.current.next() // invalida cualquier hash en curso de un archivo anterior
     setHashHex(null)
     setDup(null)
     setFileErr(null)
-    if (!file) return
-    if (file.size > MAX_FILE_BYTES) return setFileErr('pub.file.tooBig')
+    setHashing(false)
+    selectFile(f ?? null)
+    if (!f) return
+    if (f.size > MAX_FILE_BYTES) return setFileErr('pub.file.tooBig')
     setHashing(true)
     try {
-      const h = await hashFile(file)
-      if (alive.current) setHashHex(h)
+      const h = await hashFile(f)
+      if (alive.current && hashToken.current.isCurrent(tok)) setHashHex(h)
     } catch {
-      if (alive.current) setFileErr('pub.file.error')
+      if (alive.current && hashToken.current.isCurrent(tok)) setFileErr('pub.file.error')
     } finally {
-      if (alive.current) setHashing(false)
+      if (alive.current && hashToken.current.isCurrent(tok)) setHashing(false)
     }
   }
 
@@ -328,6 +354,7 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
     setWork(null)
     setHashes({})
     setHashHex(null)
+    selectFile(null)
     setTitle('')
     setDescription('')
     setRights(false)
@@ -363,11 +390,17 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
         </p>
       ) : null}
 
-      <nav aria-label={t('pub.steps')}>
-        <ol className="wizard__steps">
+      <nav aria-label={t('pub.steps')} data-testid="publish-steps">
+        <p className="wizard__of">{t('pub.step.of', { n: step })}</p>
+        <div className="wizard__bar" aria-hidden="true">
+          <span style={{ width: (step * 25) + '%' }} />
+        </div>
+        <ol className="wizard__steps" aria-label={t('pub.steps')}>
           {([1, 2, 3, 4] as WizardStep[]).map((n) => (
             <li key={n} aria-current={n === step ? 'step' : undefined} data-done={n < step ? 'true' : undefined}>
-              {n}. {t(STEP_NAMES[n])}
+              <span className="wizard__n" aria-hidden="true">{n < step ? '✓' : n}</span>
+              <span className="wizard__name">{t(STEP_NAMES[n])}</span>
+              {n < step ? <span className="sr-only"> {t('pub.step.done')}</span> : null}
             </li>
           ))}
         </ol>
@@ -398,6 +431,21 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
             <p id="reg-file-help" className="muted small">
               {t('pub.file.help')}
             </p>
+            {file ? (
+              previewUrl ? (
+                <figure className="upload-preview">
+                  <img src={previewUrl} alt={t('pub.preview.alt')} className="upload-preview__img" data-testid="register-preview" />
+                  <figcaption className="muted small" data-testid="register-preview-note">
+                    {t('pub.preview.note')}
+                  </figcaption>
+                </figure>
+              ) : (
+                <div className="upload-nopreview" data-testid="register-no-preview">
+                  <p className="small plain">{t('pub.preview.meta', { name: file.name, type: file.type || t('pub.preview.noType'), size: formatSize(file.size) })}</p>
+                  <p className="muted small">{previewKind(file) === 'too-big' ? t('pub.preview.tooBig') : t('pub.preview.none')}</p>
+                </div>
+              )
+            ) : null}
             {hashing ? (
               <p role="status" className="small">
                 {t('pub.file.hashing')}
@@ -417,8 +465,9 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
           <div className="field">
             <label htmlFor="reg-title">{t('pub.field.title')}</label>
             <input id="reg-title" type="text" data-testid="register-title" value={title} disabled={!idle} aria-invalid={fieldErrs.title && title ? true : undefined} aria-describedby="reg-title-meta" autoComplete="off" onChange={(e) => setTitle(e.target.value)} />
-            <p id="reg-title-meta" className="muted small">
+            <p id="reg-title-meta" className={overBytes(utf8Bytes(title), TITLE_MAX_BYTES) ? 'field__err' : 'muted small'} data-testid="register-title-count">
               {t('pub.field.bytes', { n: utf8Bytes(title), max: TITLE_MAX_BYTES })}
+              {overBytes(utf8Bytes(title), TITLE_MAX_BYTES) ? <span role="status"> · {t('pub.field.over', { k: overBytes(utf8Bytes(title), TITLE_MAX_BYTES) })}</span> : null}
             </p>
             {title && fieldErrs.title ? (
               <p className="field__err" role="alert" data-testid="register-title-error">
@@ -429,8 +478,9 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
           <div className="field">
             <label htmlFor="reg-desc">{t('pub.field.description')}</label>
             <textarea id="reg-desc" data-testid="register-description" value={description} disabled={!idle} aria-invalid={fieldErrs.description ? true : undefined} aria-describedby="reg-desc-meta" onChange={(e) => setDescription(e.target.value)} />
-            <p id="reg-desc-meta" className="muted small">
+            <p id="reg-desc-meta" className={overBytes(utf8Bytes(description), DESCRIPTION_MAX_BYTES) ? 'field__err' : 'muted small'} data-testid="register-description-count">
               {t('pub.field.bytes', { n: utf8Bytes(description), max: DESCRIPTION_MAX_BYTES })}
+              {overBytes(utf8Bytes(description), DESCRIPTION_MAX_BYTES) ? <span role="status"> · {t('pub.field.over', { k: overBytes(utf8Bytes(description), DESCRIPTION_MAX_BYTES) })}</span> : null}
             </p>
             {fieldErrs.description ? (
               <p className="field__err" role="alert" data-testid="register-description-error">
@@ -439,6 +489,7 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
             ) : null}
           </div>
           <p className="muted small">{t('pub.field.public')}</p>
+          <p className="notice small" role="note">{t('pub.ai.staticNote')}</p>
           <div>
             <Button type="submit" data-testid="register-submit" disabled={!hashHex || hashing || !!fieldErrs.title || !!fieldErrs.description || !idle} aria-describedby="publish-status">
               {isBusy(st) ? t('pub.state.working') : t('pub.register.btn')}
@@ -493,8 +544,9 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
             <label htmlFor="pub-price">{t('pub.price.label')}</label>
             <input id="pub-price" type="text" inputMode="decimal" data-testid="publish-price" value={priceInput} disabled={!idle} aria-invalid={priceErr ? true : undefined} aria-describedby="pub-price-help" autoComplete="off" onChange={(e) => { setPriceInput(e.target.value); setConfirmed(false) }} />
             <p id="pub-price-help" className="muted small">
-              {t('pub.price.help')}
+              {t('pub.price.help')} {t('pub.price.termsNote')}
             </p>
+            <p className="sr-only" role="status">{terms.status === 'ok' ? t('pub.price.termsReady') : ''}</p>
             {priceErr ? (
               <p className="field__err" role="alert" data-testid="publish-price-error">
                 {t(priceErr)}

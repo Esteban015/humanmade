@@ -5,7 +5,7 @@ import { navigate } from '../router/navigation'
 import { paths } from '../router/routes'
 
 /** "Verificar licencia": valida el id con parseU64Id y navega a /licencia/:id. No lee ni escribe la URL de otra forma. */
-export function VerifyForm() {
+export function VerifyForm({ onDone }: { onDone?: () => void } = {}) {
   const id = useId()
   const [value, setValue] = useState('')
   const [invalid, setInvalid] = useState(false)
@@ -19,6 +19,7 @@ export function VerifyForm() {
     setInvalid(false)
     setValue('')
     navigate(paths.license(parsed))
+    onDone?.()
   }
   return (
     <form className="verifyform" role="search" aria-label={t('verify.form.label')} onSubmit={submit} data-testid="verify-form">

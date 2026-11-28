@@ -17,7 +17,7 @@ import { useWallet } from '../wallet/walletContext'
 import { uiStateOf } from './uiState'
 import { resumePurchase, runPurchase, type PurchaseState } from './flow'
 import { defaultStore } from './pending'
-import { getPurchasePort, type PurchaseArgs } from './port'
+import { getPurchasePort, RESERVE_MARGIN, type PurchaseArgs } from './port'
 
 export type PanelVerify = { status: 'running' } | { status: 'error' } | TermsVerification
 
@@ -37,6 +37,8 @@ export interface PanelProps {
   workId: bigint
   listing: Listing
   verify: PanelVerify
+  /** Informa al detalle si la cuenta ya tiene licencia (id) o no (null), para el resumen de compra. */
+  onOwned?: (licenseId: bigint | null) => void
 }
 
 export function PurchasePanel(props: PanelProps) {
@@ -45,7 +47,7 @@ export function PurchasePanel(props: PanelProps) {
   return <PurchaseInner key={`${w.address ?? ''}:${w.epoch}`} {...props} />
 }
 
-function PurchaseInner({ workId, listing, verify }: PanelProps) {
+function PurchaseInner({ workId, listing, verify, onOwned }: PanelProps) {
   const w = useWallet()
   const { work, terms } = listing
   const connected = w.status === 'connected' && w.address !== null
@@ -98,6 +100,11 @@ function PurchaseInner({ workId, listing, verify }: PanelProps) {
       setState(s)
     })
   }, [args, deps, w.wrongNetwork])
+
+  const ownedId = state.s === 'confirmed' ? state.licenseId : null
+  useEffect(() => {
+    onOwned?.(ownedId)
+  }, [ownedId, onOwned])
 
   const verified = verify.status === 'verified'
   const isOwner = connected && w.address === work.owner
@@ -167,6 +174,9 @@ function PurchaseInner({ workId, listing, verify }: PanelProps) {
                   ? t('buy.state.unknown')
                   : null
 
+  const showSteps = state.s !== 'confirmed' // UX-03: con licencia no se renderizan casilla ni boton de compra
+  const whyAccept = connected && !w.wrongNetwork && blockReason === null && !busy && !accepted && showSteps
+
   return (
     <div className="purchase">
       {E2E ? (
@@ -175,52 +185,82 @@ function PurchaseInner({ workId, listing, verify }: PanelProps) {
         </p>
       ) : null}
 
-      <h3>{t('buy.step1')}</h3>
-      <p className="muted small">{t('buy.step1.body')}</p>
-      {blockReason ? (
-        <p className="notice notice--danger" role="alert" data-testid="buy-blocked">
-          {t(blockReason)}
-        </p>
-      ) : null}
+      {showSteps ? (
+        <>
+          <section className="pstep" aria-labelledby="buy-s1">
+            <h3 id="buy-s1">{t('buy.step1')}</h3>
+            {verified ? <p className="muted small">{t('buy.step1.body')}</p> : null}
+            {blockReason ? (
+              <p className="notice notice--danger" role="alert" data-testid="buy-blocked">
+                {t(blockReason)}
+              </p>
+            ) : null}
+          </section>
 
-      <h3>{t('buy.step2')}</h3>
-      <label className="check">
-        <input
-          type="checkbox"
-          data-testid="terms-accept"
-          checked={accepted}
-          disabled={blockReason !== null || busy || state.s === 'confirmed'}
-          onChange={(e) => setAccepted(e.target.checked)}
-        />
-        <span>
-          {t('buy.accept', {
-            version: terms.version,
-            hash: bytesToHex(terms.terms_hash).slice(0, 16) + '…',
-            price: formatXlm(terms.price),
-          })}
-        </span>
-      </label>
-      <p className="muted small mono wrap">{bytesToHex(terms.terms_hash)}</p>
+          <section className="pstep" aria-labelledby="buy-s2">
+            <h3 id="buy-s2">{t('buy.step2')}</h3>
+            <label className="check">
+              <input
+                type="checkbox"
+                data-testid="terms-accept"
+                checked={accepted}
+                disabled={blockReason !== null || busy}
+                onChange={(e) => setAccepted(e.target.checked)}
+              />
+              <span>
+                {t('buy.accept', {
+                  version: terms.version,
+                  hash: bytesToHex(terms.terms_hash).slice(0, 16) + '…',
+                  price: formatXlm(terms.price),
+                })}
+              </span>
+            </label>
+            <p className="muted small mono wrap">{bytesToHex(terms.terms_hash)}</p>
+          </section>
 
-      <h3>{t('buy.step3')}</h3>
-      {!connected ? <p>{t('buy.connectFirst')}</p> : null}
-      {connected && w.wrongNetwork ? (
-        <p className="notice notice--danger" role="alert">
-          {t('wallet.wrongNetwork')}
-        </p>
-      ) : null}
-
-      {state.s !== 'confirmed' ? (
-        <div>
-          <Button
-            data-testid="buy-button"
-            onClick={buy}
-            disabled={!canBuy}
-            aria-describedby="buy-status"
-          >
-            {busy ? t('buy.button.working') : t('buy.button')}
-          </Button>
-        </div>
+          <section className="pstep" aria-labelledby="buy-s3">
+            <h3 id="buy-s3">{t('buy.step3')}</h3>
+            {/* Tres conceptos distintos y nunca mezclados: precio, comision estimada de red y margen preventivo. */}
+            <dl className="facts facts--stack paysum" aria-label={t('pay.title')}>
+              <div>
+                <dt>{t('pay.price')}</dt>
+                <dd>
+                  <strong data-testid="pay-price">{t('price.xlm', { amount: formatXlm(terms.price) })}</strong>
+                  <span className="muted small block">{t('pay.priceNote')}</span>
+                </dd>
+              </div>
+              <div>
+                <dt>{t('pay.fee')}</dt>
+                <dd>
+                  <span data-testid="pay-fee-estimated">{t('pay.feeUnknown')}</span>
+                  <span className="muted small block">{t('pay.feeNote')}</span>
+                </dd>
+              </div>
+              <div>
+                <dt>{t('pay.margin')}</dt>
+                <dd>
+                  <strong data-testid="pay-margin">{t('price.xlm', { amount: formatXlm(RESERVE_MARGIN) })}</strong>
+                  <span className="muted small block">{t('pay.marginNote')}</span>
+                </dd>
+              </div>
+            </dl>
+            <p className="small" data-testid="pay-required">
+              {t('pay.required', { required: formatXlm(terms.price + RESERVE_MARGIN) })}
+            </p>
+            {!connected ? <p>{t('buy.connectFirst')}</p> : null}
+            {connected && w.wrongNetwork ? (
+              <p className="notice notice--danger" role="alert">
+                {t('wallet.wrongNetwork')}
+              </p>
+            ) : null}
+            <div>
+              <Button data-testid="buy-button" onClick={buy} disabled={!canBuy} aria-describedby="buy-status">
+                {busy ? t('buy.button.working') : t('buy.button')}
+              </Button>
+              {whyAccept ? <span className="muted small buy-why">{t('buy.why.accept')}</span> : null}
+            </div>
+          </section>
+        </>
       ) : null}
 
       <div id="buy-status" data-testid="buy-status" data-state={uiStateOf(state)} aria-live="polite" role="status">

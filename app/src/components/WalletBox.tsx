@@ -6,7 +6,10 @@ import { useWallet } from '../wallet/walletContext'
 import { AddressChip } from './AddressChip'
 import { Button } from './Button'
 
-/** Bloque de wallet del header: conectar/desconectar, cuenta, red y saldo. Nunca pide seeds ni claves. */
+/**
+ * Bloque de wallet del header (UNA sola instancia DOM): saldo, conectar/desconectar y cuenta.
+ * La insignia Testnet la pinta el header. Nunca pide seeds ni claves.
+ */
 export function WalletBox() {
   const w = useWallet()
   const connected = w.status === 'connected' && w.address !== null
@@ -15,35 +18,35 @@ export function WalletBox() {
     <div className="wallet" role="group" aria-label={t('wallet.region')}>
       {connected ? (
         <>
-          <span data-testid="wallet-status" className="netbadge">
-            <span className="netbadge__dot" aria-hidden="true" />
-            {t('wallet.connectedAs')} · {w.wrongNetwork ? t('wallet.wrongShort') : t('chrome.network')}
-          </span>
-          <span data-testid="wallet-address">
-            <AddressChip address={w.address!} />
-          </span>
           {balance.kind === 'ok' && !w.wrongNetwork ? (
-            <span className="wallet__bal">{t('wallet.balance', { amount: formatXlm(balance.value) })}</span>
+            <span className="wallet__bal" data-testid="wallet-balance" title={t('wallet.balance', { amount: formatXlm(balance.value) })}>
+              {t('wallet.balance', { amount: formatXlm(balance.value) })}
+            </span>
           ) : null}
           {balance.kind === 'noAccount' && !w.wrongNetwork ? (
             <span className="wallet__bal" role="status" data-testid="wallet-no-account">
               {t('wallet.noAccount')}
             </span>
           ) : null}
-          <Button variant="secondary" onClick={w.disconnect}>
-            {t('wallet.disconnect')}
-          </Button>
+          <span className="wallet__ctl">
+            {/* Estado: texto para lectores de pantalla; visible solo con red incorrecta (la insignia Testnet vive en el header). */}
+            <span data-testid="wallet-status" className={w.wrongNetwork ? 'badge badge--qa' : 'sr-only'}>
+              {t('wallet.connectedAs')} · {w.wrongNetwork ? t('wallet.wrongShort') : t('chrome.network')}
+            </span>
+            <span data-testid="wallet-address">
+              <AddressChip address={w.address!} />
+            </span>
+            <Button variant="secondary" size="sm" onClick={w.disconnect}>
+              {t('wallet.disconnect')}
+            </Button>
+          </span>
         </>
       ) : (
-        <>
-          <span className="netbadge" title={t('chrome.networkHint')}>
-            <span className="netbadge__dot" aria-hidden="true" />
-            {t('chrome.network')}
-          </span>
-          <Button data-testid="wallet-connect" variant="secondary" onClick={() => void w.connect()} disabled={w.status === 'connecting'}>
+        <span className="wallet__ctl">
+          <Button data-testid="wallet-connect" variant="secondary" size="sm" onClick={() => void w.connect()} disabled={w.status === 'connecting'}>
             {w.status === 'connecting' ? t('wallet.connecting') : t('chrome.connect')}
           </Button>
-        </>
+        </span>
       )}
     </div>
   )

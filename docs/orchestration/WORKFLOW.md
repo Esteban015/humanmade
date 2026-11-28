@@ -89,6 +89,9 @@ flowchart TD
 | 5 | RC + deploy público del frontend (autorizado) + README reproducible | ORC (contenido de SA/BC/FE) | G5 | — | G6 |
 | 6 | Pitch, video, entrega (autorizada) | ORC + PR | G6 | — | — |
 
+## Inc 4A: Branding & Commercial Experience (autorizado 2026-11-27)
+Secuencia: UX spec (brand-ux-designer; en esta sesión, solution-architect por desvío) ∥ plan QA → FE implementa → QA ∥ SEC → G5 → checkpoint local. Máx. 2 concurrentes. 4B (Security & Release) requiere autorización aparte.
+
 ## Calendario orientativo (estimación, no compromiso)
 El deadline (sáb 2026-11-28 23:59) deja ~1,5 días desde el cierre del 0B. Orden de recorte si falta tiempo: P1 completo → paneles avanzados (Inc 4 se reduce a una vista de consulta) → estilo visual. **Nunca** se recortan: tests de autorización, validación financiera, revisión SEC del contrato, evidencias reales de testnet.
 

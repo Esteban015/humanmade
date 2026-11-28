@@ -17,6 +17,12 @@
   --danger-ink: #8a2b1a;
   --danger-tint: #f9ddd6;
 
+  /* Inc 4A: superficies sobre bosque y borde de control (ratios en INC4A-UX-SPEC 1.2 y contrast.test.ts) */
+  --forest-2: #24403a; /* superficie elevada sobre bosque */
+  --ivory-dim: #d8d6cc; /* texto secundario sobre bosque */
+  --line-strong: #8a8576; /* borde de controles sobre claros (>= 3:1) */
+  --terracotta-hover: #e48a6c;
+
   /* Tipografia (fuentes del sistema; sin CDN) */
   --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -31,7 +37,25 @@
   --space-5: 1.5rem;
   --space-6: 2.5rem;
   --space-7: 4rem;
+  --space-8: 5rem;
   --maxw: 68rem;
+  --maxw-wide: 76rem;
+  --radius-sm: 6px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Escala tipografica */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.6rem, 3.2vw, 2rem);
+  --fs-hero: clamp(2.1rem, 5.2vw, 3.5rem);
+
+  /* Sombras: solo tarjetas interactivas e imagen del hero; nunca en el logo */
+  --shadow-1: 0 1px 2px rgba(24, 43, 39, 0.08), 0 4px 12px rgba(24, 43, 39, 0.08);
+  --shadow-2: 0 8px 24px rgba(24, 43, 39, 0.14);
 
   --focus: #182b27;
   --focus-on-dark: #f7f4ed;

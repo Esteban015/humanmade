@@ -4,6 +4,7 @@ import { ROUTES } from '../support/routes'
 import { installWalletMock, signCount } from '../support/wallet-mock'
 import { Keypair } from '@stellar/stellar-sdk'
 import { installRpcSeam } from '../support/rpc-mock'
+import { openVerify } from '../support/flow'
 
 // Recibo y paneles (US-10, US-11, US-12). Son [REAL-AUTO]: lecturas reales de testnet. Donde se necesita una cuenta,
 // la wallet mock solo aporta la DIRECCION; nunca se firma (signTransaction = 0). Los casos con el seam `licenseHash`
@@ -65,8 +66,9 @@ test.describe('Recibo y paneles', () => {
 
   test('S3-RC-05 verify-form: ID valido navega a /licencia/:id; invalidos se rechazan sin navegar', TAGS.real, async ({ page }) => {
     await page.goto(ROUTES.license(999999))
-    const form = page.getByTestId('verify-form')
-    await expect(form).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByTestId('license-not-found')).toBeVisible({ timeout: 30_000 })
+    await openVerify(page) // 4A: acceso compacto (verify-toggle >= 960 px; menu-toggle < 960 px); mismas aserciones
+    await expect(page.getByTestId('verify-form')).toBeVisible()
     for (const bad of ['abc', '0', '-1', '1.5', '']) {
       await page.getByTestId('verify-input').fill(bad)
       await page.getByTestId('verify-submit').click()

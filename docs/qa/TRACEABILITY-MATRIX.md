@@ -399,3 +399,41 @@ Detalle: `INC3-TEST-REPORT.md` §15. Playwright 158 pasan, 2 omitidos (S3-S-01/0
 | Textos Varial | PASS | `i18n/varial.test.ts`; `S3-W-01` (enlace `https://varialwallet.com/`), `S3-W-08` |
 | S3-B-01b, S3-B-09b, S3-B-09c, S3-R-02b | Nuevos, PASS | `purchase.spec.ts`, `creator.spec.ts` (automatizada con MOCK/seam) |
 | Veredicto QA G4 | GO con limitaciones | W-11 manual, W-12, W-13 y PN-05 NOT RUN; TC-86 PARCIAL; sin tester externo. Falta el GO de SEC |
+
+## O. Actualización INC4A-QA-02 (2026-11-27): rediseño 4A, veredicto G5 NO-GO
+
+Detalle: `INC4A-TEST-REPORT.md`. Playwright 700 PASS, 9 FAIL, 13 SKIP condicionales, 0 flaky (7 viewports); Vitest 408/9; preview S3-S-01/02 2/2 PASS.
+
+| ID | Estado | Evidencia / nota |
+|---|---|---|
+| UX-01, UX-02, UX-06 | Diferidos por la spec | Sin prueba (contenido on-chain inmutable / personalización) |
+| UX-03 | PASS (MOCK) | `detail.spec.ts` S4A-D-02/02b |
+| UX-04, UX-10 | PASS | S4A-D-01 (details cerrados, JSON en detalles) |
+| UX-05 | PASS | S4A-M-02 (IA no permitida en texto) |
+| UX-07 | PASS | S4A-U-01/02/03/08 |
+| UX-08 | PASS | S4A-T-06 (nota presente, sin campo on-chain) |
+| UX-09 | PASS | S4A-X-04/05 y Vitest del renderer |
+| UX-11 | PASS | S4A-U-05 |
+| UX-12 | PASS parcial | S4A-H-06, H-09; favicon a 16/32 px no evaluado visualmente |
+| UX-13 | PASS | Vitest contrast.test.ts + S4A-LD-04 (4,5:1 medido) |
+| UX-14 | PASS | S4A-LD-04/05/06; capturas de landing revisadas |
+| UX-15 | PASS | S4A-H-02/07/08 PASS (D-4A-02 cerrado en la ronda 1) |
+| UX-16 | PASS | S4A-P-* |
+| UX-17, UX-18 | PASS | S4A-M-02, S4A-T-04 |
+| UX-19 | PASS (MOCK) | S3-B-*, S4A-T-04 |
+| UX-20 | PASS | Ronda 4 (QA-06): D-4A-08 CERRADO (S4A-LOGO 16/16; Playwright completo 811 PASS incl. 6 xfail / 0 FAIL / 13 SKIP / 0 flaky; capturas 1180 a 1264 revisadas). Quedan Bajas D-4A-07/09/10. Historial, ronda 3 (QA-05): D-4A-06 CERRADO (oráculo `header-balance.spec.ts`: 38 FAIL antes / 72 PASS después; saldo completo y 0 solapes de 360 a 1920 px); abierto D-4A-08 (Media, regresión de FE-04: logo ilegible de 1180 a 1263 px, S4A-LOGO 4 FAIL). Ronda 2: D-4A-05 cerrado, abierto D-4A-06 (saldo «S…» de 1180 a 1920 px). Antes: D-4A-01 y D-4A-02 cerrados (S4A-V-02/V-05 y H-08 PASS); abierto D-4A-05: header solapado con wallet conectada de 1024 a 1920 px (S4A-H-11 FAIL x4) |
+| UX-21 | PASS | S4A-H-02/03 |
+| S4A (P, X, U, T, D, H, M) | Ver informe | P-01..08, X-02/04/05, U-01..05/07/08, T-02..06, D-01/02, H-01..10, M-02 ejecutados; X-01/X-03/U-06 cubiertos parcialmente por X-02/X-05 y T-06; S4A-A-01 oscuro N/A (sin modo oscuro) |
+| Veredicto QA G5 | NO-GO | Ronda 1 (INC4A-QA-03): D-4A-01/02/04 cerrados; SEC GO; 45/45 capturas revisadas; Playwright 716 PASS/0 FAIL/13 SKIP; abierto D-4A-05 (Medio, header desde 1024 px) |
+
+### Actualización INC4A-QA-03 (2026-11-27)
+
+S4A-V-05 (wizard sin overflow en todos los pasos) PASS 7/7. S4A-H-11 (header sin solapamiento con wallet conectada) PASS en 768/390/360 y FAIL en 1920/1440/1280/1024 (D-4A-05). Vitest 410/9. Detalle: `INC4A-TEST-REPORT.md` sección 9.
+
+### Actualización INC4A-QA-04 (2026-11-28, ronda 2 final)
+
+Playwright completo 723 PASS / 0 FAIL / 13 SKIP / 0 flaky (7 proyectos; S4A-H-11 y S4A-V-05 PASS x7); Vitest 412/9; tsc, lint, build, static-checks 10/10, check-terms-hashes 3/3 y S3-S-01/02 (preview) OK. D-4A-05 CERRADO; I4A-SEC-05 CERRADO; 39/39 capturas revisadas. **Veredicto QA G5: NO-GO** por D-4A-06 (Medio): el saldo del header queda en «S…» con wallet conectada de 1180 a 1920 px (UX-SPEC 2.1 exige saldo visible). UX-20 sigue FAIL (parcial). Detalle: `INC4A-TEST-REPORT.md` seccion 10.
+
+Ronda 3 (INC4A-QA-05, 2026-11-28): oráculo `e2e/tests/header-balance.spec.ts` (88 tests: S4A-BAL 39, EDGE 8, EXT 16, NOWALLET 9, LOGO 16) contra UX-20. Playwright completo 807 PASS (incl. 6 xfail D-4A-07) / 4 FAIL (S4A-LOGO, D-4A-08) / 13 SKIP / 0 flaky; Vitest 412/9; tsc, lint (0 errores), build, static-checks 10/10, check-terms-hashes 3/3, S3-S-01/02 OK; hashes del kit OK; contracts/ y bindings sin cambios. D-4A-06 CERRADO; D-4A-05 no reaparece. **Veredicto QA G5: NO-GO** por D-4A-08 (Media); D-4A-07/09/10 Bajas. Detalle: `INC4A-TEST-REPORT.md` sección 11.
+
+Ronda 4 (INC4A-QA-06, 2026-11-28): D-4A-08 corregido por FE (`Layout.tsx:32`, fuente del logo a 79em). `header-balance.spec.ts` 88/88; Playwright completo 811 PASS (incl. 6 xfail) / 0 FAIL / 13 SKIP / 0 flaky; Vitest 412/9; tsc, lint, build, static-checks 10/10, check-terms-hashes 3/3, S3-S-01/02 OK. UX-20 PASS. **Veredicto QA G5: GO.** Detalle: `INC4A-TEST-REPORT.md` sección 12.

@@ -29,7 +29,9 @@ test.describe('Wallet', () => {
     await page.getByTestId('wallet-connect').click()
     await expect(page.getByTestId('wallet-address')).toContainText(ACCOUNTS.buyer.slice(0, 4))
     await expect(page.getByTestId('wallet-address')).not.toContainText(ACCOUNTS.buyer) // abreviada
-    await expect(page.getByTestId('wallet-status')).toContainText(/Testnet/i)
+    await expect(page.getByTestId('wallet-status')).toContainText(/Testnet/i) // 4A: ahora sr-only (texto para lectores de pantalla)
+    await expect(page.getByTestId('network-badge')).toBeVisible() // 4A: la insignia visible de red es network-badge
+    await expect(page.getByTestId('network-badge')).toContainText('Testnet')
   })
 
   test('S3-W-03 red incorrecta: bloquea escrituras e indica cambiar a Testnet (TC-66)', TAGS.mock, async ({ page }) => {

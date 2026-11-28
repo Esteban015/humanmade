@@ -17,14 +17,14 @@ test.describe('Marketplace', () => {
     const card = listingCard(page, DEMO.title)
     await expect(card).toBeVisible({ timeout: 30_000 })
     await expect(card).toContainText(`${DEMO.priceXlm} XLM`)
-    await expect(card).toContainText(/Versión de términos\s*v1/)
+    await expect(card).toContainText(/Versión\s*1(?!\d)/) // 4A: la tarjeta dice «Versión 1» (antes «Versión de términos v1»); mismo oráculo: v1
     await expect(page.getByRole('alert')).toHaveCount(0)
   })
 
   test('S3-M-02 la tarjeta navega a /obra/2 y el detalle coincide', TAGS.real, async ({ page }) => {
     await page.goto(ROUTES.marketplace)
     const card = listingCard(page, DEMO.title)
-    await card.getByRole('link', { name: /Ver detalle/ }).click()
+    await card.getByTestId('listing-cta').click() // 4A: CTA «Ver y licenciar» (antes «Ver detalle»); mismo oráculo: navega a /obra/2
     await expect(page).toHaveURL(new RegExp(`${ROUTES.work(DEMO.workId)}$`))
     await expect(page.getByTestId('work-detail')).toContainText(DEMO.title, { timeout: 30_000 })
   })

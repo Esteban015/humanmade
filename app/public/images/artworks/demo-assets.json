@@ -1,0 +1,10 @@
+{
+  "network": "testnet",
+  "contractId": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+  "workId": 3,
+  "originalSha256": "e7010ed606297318d5121322463fbb4ce31a0c9703891d6eae32f786142b41fa",
+  "preview": "/images/artworks/colores-de-la-quebrada.webp",
+  "provenance": "Imagen generada con IA para demostración; no acredita autoría humana.",
+  "previewSha256": "cc9c97981e2f54644d848631811aa6fef7f182faa4f899e5adbe2b4fa89926e0",
+  "originalKitFilename": "colores-de-la-quebrada-original.png"
+}

@@ -26,6 +26,7 @@
 | frontend-engineer | App React, wallets, transacciones | `app/` (o lo que defina la arquitectura) |
 | security-reviewer | Revisión independiente, GO/NO-GO | `docs/security/` |
 | qa-sdet | Estrategia de pruebas, E2E, gates, GO/NO-GO | `docs/qa/`, `e2e/`, `scripts/qa/`, `.github/workflows/` |
+| brand-ux-designer | Especificación visual y UX, kit de marca, accesibilidad (Inc 4A+) | `docs/design/` (`BRAND-GUIDELINES.md` es del usuario, solo lectura). No edita `app/`. Requiere reiniciar la sesión para ser reconocido |
 
 ### Archivos compartidos y de raíz (dueño único; el orquestador coordina los cambios)
 | Archivo / ruta | Dueño | Notas |

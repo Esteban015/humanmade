@@ -2,9 +2,11 @@ import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react'
 import { Link } from '../router/Router'
 
 type Variant = 'primary' | 'secondary' | 'ghost'
+type Size = 'md' | 'sm' | 'block'
 
 type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'> & {
   variant?: Variant
+  size?: Size
   /**
    * Placeholder "no disponible": sigue siendo enfocable (aria-disabled) para que teclado y lectores de pantalla
    * lleguen a su explicacion, pero no ejecuta ninguna accion.
@@ -13,7 +15,9 @@ type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'> & 
   children: ReactNode
 }
 
-export function Button({ variant = 'primary', unavailable = false, onClick, children, type = 'button', ...rest }: ButtonProps) {
+const cls = (variant: Variant, size: Size) => `btn btn--${variant}${size === 'md' ? '' : ` btn--${size}`}`
+
+export function Button({ variant = 'primary', size = 'md', unavailable = false, onClick, children, type = 'button', ...rest }: ButtonProps) {
   const handle = (e: MouseEvent<HTMLButtonElement>) => {
     if (unavailable) {
       e.preventDefault()
@@ -24,7 +28,7 @@ export function Button({ variant = 'primary', unavailable = false, onClick, chil
   return (
     <button
       type={type}
-      className={`btn btn--${variant}`}
+      className={cls(variant, size)}
       aria-disabled={unavailable || rest.disabled ? true : undefined}
       onClick={handle}
       {...rest}
@@ -34,9 +38,23 @@ export function Button({ variant = 'primary', unavailable = false, onClick, chil
   )
 }
 
-export function ButtonLink({ to, variant = 'primary', children }: { to: string; variant?: Variant; children: ReactNode }) {
+export function ButtonLink({
+  to,
+  variant = 'primary',
+  size = 'md',
+  children,
+  testId,
+  ariaLabel,
+}: {
+  to: string
+  variant?: Variant
+  size?: Size
+  children: ReactNode
+  testId?: string
+  ariaLabel?: string
+}) {
   return (
-    <Link to={to} className={`btn btn--${variant}`}>
+    <Link to={to} className={cls(variant, size)} data-testid={testId} aria-label={ariaLabel}>
       {children}
     </Link>
   )

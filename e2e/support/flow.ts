@@ -67,3 +67,21 @@ export async function consentToStep3(page: Page): Promise<void> {
   await page.getByTestId('consent-submit').click()
   await expect(page.getByTestId('publish-form')).toBeVisible({ timeout: 30_000 })
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// INC4A: header (UX-SPEC 2). La verificacion publica ya no es un campo siempre visible.
+// ---------------------------------------------------------------------------------------------------------------
+/** Banda C (< 960 px): el acceso de verificacion vive dentro del menu colapsable. */
+export const isCompactHeader = (page: Page): boolean => (page.viewportSize()?.width ?? 1280) < 960
+
+/** Abre el acceso de verificacion segun la banda: menu-toggle (< 960 px) o verify-toggle (>= 960 px). */
+export async function openVerify(page: Page): Promise<void> {
+  if (isCompactHeader(page)) {
+    const menu = page.getByTestId('menu-toggle')
+    if ((await menu.getAttribute('aria-expanded')) !== 'true') await menu.click()
+  } else {
+    const toggle = page.getByTestId('verify-toggle')
+    if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click()
+  }
+  await expect(page.getByTestId('verify-input')).toBeVisible()
+}

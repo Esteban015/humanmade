@@ -1,4 +1,5 @@
 import { AddressChip } from '../components/AddressChip'
+import { WorkMedia } from '../components/WorkMedia'
 import { ButtonLink } from '../components/Button'
 import { EmptyState } from '../components/EmptyState'
 import { ErrorState } from '../components/ErrorState'
@@ -29,6 +30,12 @@ function WorkRow({ w }: { w: CreatorWork }) {
         <h3 id={headId} className="plain">
           <Link to={paths.work(work.id)}>{work.title}</Link> <span className="muted small">(#{work.id.toString()})</span>
         </h3>
+        <WorkMedia work={work} kind="card" />
+        <p className="panel-card__line">
+          <span className={work.active ? 'badge badge--ok' : 'badge badge--warn'}>{work.active ? t('badge.active') : t('badge.inactive')}</span>{' '}
+          <span className="muted">{t('creator.soldCount', { n: w.licenseCount })}</span>{' '}
+          <Link to={paths.work(work.id)}>{t('creator.viewWork')}</Link>
+        </p>
         <dl className="facts facts--stack">
           <div>
             <dt>{t('creator.work.version')}</dt>

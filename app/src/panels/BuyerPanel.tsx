@@ -1,4 +1,5 @@
 import { AddressChip } from '../components/AddressChip'
+import { WorkMedia } from '../components/WorkMedia'
 import { ButtonLink } from '../components/Button'
 import { EmptyState } from '../components/EmptyState'
 import { ErrorState } from '../components/ErrorState'
@@ -31,6 +32,7 @@ export function LicenseRow({ entry, hashDeps }: { entry: BuyerEntry; hashDeps?: 
         <h3 id={headId} className="plain">
           {t('lic.row.title', { id: license.id.toString() })}
         </h3>
+        {work ? <WorkMedia work={work} kind="card" /> : null}
         <dl className="facts facts--stack">
           <div>
             <dt>{t('lic.work')}</dt>
