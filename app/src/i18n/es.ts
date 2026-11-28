@@ -83,10 +83,11 @@ export const es = {
   'market.title': 'Marketplace de licencias',
   'market.lead':
     'Obras publicadas en el registro de licencias de Stellar Testnet. Lectura directa de la cadena, sin wallet.',
+  'market.available.title': 'Obras disponibles para licenciar',
   'market.demo.title': 'Obra de demostración',
   'market.demo.lead': 'Publicación recomendada para recorrer el flujo.',
   'market.others.title': 'Otras publicaciones',
-  'market.qa.title': 'Registro de prueba (QA)',
+  'market.qa.title': 'Evidencia técnica (registros de prueba QA)',
   'market.qa.lead': 'Evidencia de pruebas de calidad. No son publicaciones reales ni están recomendadas.',
   'market.loading': 'Cargando publicaciones desde la cadena…',
   'market.loadMore': 'Cargar más',

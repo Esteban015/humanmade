@@ -5,7 +5,8 @@ import { EmptyState } from '../components/EmptyState'
 import { ErrorState } from '../components/ErrorState'
 import { ListingCard } from '../components/ListingCard'
 import { Skeleton } from '../components/Skeleton'
-import { groupListings } from '../data/demoFixtures'
+import { sortCatalog } from '../data/featured'
+import { groupListings, isDemoWork } from '../data/demoFixtures'
 import { loadListingsPage, type ReadClient } from '../data/registry'
 import { getReadClient } from '../data/useRegistry'
 import { t } from '../i18n'
@@ -25,7 +26,7 @@ export function MarketplaceView({
   onLoadMore: () => void
 }) {
   return (
-    <div className="container section" data-testid="marketplace">
+    <div className="container container--wide section" data-testid="marketplace">
       <header className="pagehead">
         <h1>{t('market.title')}</h1>
         <p className="lead">{t('market.lead')}</p>
@@ -51,40 +52,32 @@ function MarketBody({ state, onRetry, onLoadMore }: { state: MarketState; onRetr
     )
   }
   const groups = groupListings(state.items)
+  const available = sortCatalog([...groups.demo, ...groups.others])
   const empty = state.items.length === 0
   return (
     <>
       {empty ? <EmptyState title={t('market.empty.title')}>{t('market.empty.body')}</EmptyState> : null}
-      {groups.demo.length > 0 ? (
-        <section aria-labelledby="sec-demo" className="listing-section">
-          <h2 id="sec-demo">{t('market.demo.title')}</h2>
-          <p className="muted">{t('market.demo.lead')}</p>
+      {available.length > 0 ? (
+        <section aria-labelledby="sec-available" className="listing-section" data-testid="available-listings">
+          <h2 id="sec-available">{t('market.available.title')}</h2>
           <div className="grid grid--cards">
-            {groups.demo.map((l) => (
-              <ListingCard key={l.work.id.toString()} listing={l} variant="demo" />
-            ))}
-          </div>
-        </section>
-      ) : null}
-      {groups.others.length > 0 ? (
-        <section aria-labelledby="sec-others" className="listing-section">
-          <h2 id="sec-others">{t('market.others.title')}</h2>
-          <div className="grid grid--cards">
-            {groups.others.map((l) => (
-              <ListingCard key={l.work.id.toString()} listing={l} variant="normal" />
+            {available.map((l) => (
+              <ListingCard key={l.work.id.toString()} listing={l} variant={isDemoWork(l.work.id) ? 'demo' : 'normal'} />
             ))}
           </div>
         </section>
       ) : null}
       {groups.qa.length > 0 ? (
-        <section aria-labelledby="sec-qa" className="listing-section listing-section--qa">
-          <h2 id="sec-qa">{t('market.qa.title')}</h2>
-          <p className="muted">{t('market.qa.lead')}</p>
-          <div className="grid grid--cards">
-            {groups.qa.map((l) => (
-              <ListingCard key={l.work.id.toString()} listing={l} variant="qa" />
-            ))}
-          </div>
+        <section aria-labelledby="sec-qa" className="listing-section listing-section--qa" data-testid="technical-records">
+          <details className="tech-records">
+            <summary id="sec-qa">{t('market.qa.title')} ({groups.qa.length})</summary>
+            <p className="muted">{t('market.qa.lead')}</p>
+            <div className="grid grid--cards">
+              {groups.qa.map((l) => (
+                <ListingCard key={l.work.id.toString()} listing={l} variant="qa" />
+              ))}
+            </div>
+          </details>
         </section>
       ) : null}
       <div className="more" aria-live="polite">

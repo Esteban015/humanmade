@@ -56,10 +56,15 @@ test.describe('Vista previa de la obra 3 (INC4A)', () => {
     await expect(page.getByTestId('work-image')).toBeVisible({ timeout: 30_000 })
     await expect(page.getByTestId('work-image')).toHaveAttribute('src', String(ASSETS.preview))
     await expect(page.getByTestId('work-image-caption')).toContainText('Imagen generada con IA para demostración; no acredita autoría humana.')
-    await expect(page.getByTestId('work-summary').getByText('Imagen generada con IA', { exact: true })).toBeVisible()
+    // Inc 4B: el badge «Imagen generada con IA» se quito; el aviso IA queda solo en el pie de la imagen (una vez).
+    await expect(page.getByTestId('work-summary').getByText('Imagen generada con IA', { exact: true })).toHaveCount(0)
+    await expect(page.getByTestId('work-detail').getByText(/Imagen generada con IA para demostración/)).toHaveCount(1)
     await page.goto(ROUTES.marketplace)
     await expect(page.locator('[data-testid="listing-card"][data-work-id="3"] [data-testid="listing-image"]')).toBeVisible({ timeout: 30_000 })
-    await expect(page.locator('[data-testid="listing-card"][data-work-id="3"] [data-testid="listing-badge-kind"]')).toContainText('Imagen generada con IA')
+    const c3 = page.locator('[data-testid="listing-card"][data-work-id="3"]')
+    await expect(c3.getByTestId('listing-image-caption')).toHaveText('Imagen generada con IA para demostración; no acredita autoría humana.')
+    await expect(c3.getByTestId('listing-badge-kind')).toHaveCount(0) // Inc 4B: sin badge IA en la tarjeta
+    await expect(c3.getByText(/Imagen generada con IA para demostración/)).toHaveCount(1)
     expect(await page.locator('[data-testid="work-image"]').count()).toBe(0)
   })
 

@@ -428,3 +428,14 @@ details.tech > summary { min-height: 44px; display: flex; align-items: center; p
 /* Anti-overflow */
 .grid > *, .purchase-head > *, .value-grid > *, .hero__inner > *, .footer__inner > * { min-width: 0; }
 .panel-card .media { max-width: 12rem; }
+
+/* Inc 4B: catalogo compacto */
+.listing-section { margin-top: var(--space-4); }
+.listing-section > h2 { margin-top: 0; }
+.grid.grid--cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); align-items: stretch; }
+.card__body { gap: var(--space-1); }
+.card__badges { margin-bottom: var(--space-1); }
+.card__desc { margin-bottom: var(--space-2); }
+.tech-records > summary { cursor: pointer; font-weight: 600; color: var(--forest); padding: var(--space-2) 0; min-height: 44px; display: flex; align-items: center; }
+.tech-records > summary:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
+.tech-records[open] > summary { margin-bottom: var(--space-2); }

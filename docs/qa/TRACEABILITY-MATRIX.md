@@ -437,3 +437,7 @@ Playwright completo 723 PASS / 0 FAIL / 13 SKIP / 0 flaky (7 proyectos; S4A-H-11
 Ronda 3 (INC4A-QA-05, 2026-11-28): oráculo `e2e/tests/header-balance.spec.ts` (88 tests: S4A-BAL 39, EDGE 8, EXT 16, NOWALLET 9, LOGO 16) contra UX-20. Playwright completo 807 PASS (incl. 6 xfail D-4A-07) / 4 FAIL (S4A-LOGO, D-4A-08) / 13 SKIP / 0 flaky; Vitest 412/9; tsc, lint (0 errores), build, static-checks 10/10, check-terms-hashes 3/3, S3-S-01/02 OK; hashes del kit OK; contracts/ y bindings sin cambios. D-4A-06 CERRADO; D-4A-05 no reaparece. **Veredicto QA G5: NO-GO** por D-4A-08 (Media); D-4A-07/09/10 Bajas. Detalle: `INC4A-TEST-REPORT.md` sección 11.
 
 Ronda 4 (INC4A-QA-06, 2026-11-28): D-4A-08 corregido por FE (`Layout.tsx:32`, fuente del logo a 79em). `header-balance.spec.ts` 88/88; Playwright completo 811 PASS (incl. 6 xfail) / 0 FAIL / 13 SKIP / 0 flaky; Vitest 412/9; tsc, lint, build, static-checks 10/10, check-terms-hashes 3/3, S3-S-01/02 OK. UX-20 PASS. **Veredicto QA G5: GO.** Detalle: `INC4A-TEST-REPORT.md` sección 12.
+
+### Actualización INC4B-QA-01 (2026-11-28)
+
+Catálogo comercial (obra 3 primero, evidencia técnica plegada, aviso IA único): S4B-C-01..09 y S4B-L-01 (`e2e/tests/catalog*.spec.ts`) PASS. Playwright completo 845 PASS (incl. 6 xfail) / 0 FAIL / 13 SKIP / 0 flaky; Vitest 414/9; tsc, lint, build, static-checks 10/10, check-terms-hashes 3/3, S3-S-01/02 OK. Detalle en `INC4B-TEST-REPORT.md`. Limitaciones heredadas sin cambios (TC-86 parcial; W-11/12/13, PN-05 no ejecutados). Rewrite de `vercel.json`: pendiente de QA-02.

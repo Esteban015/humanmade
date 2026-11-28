@@ -4,7 +4,6 @@ import { Badge } from '../components/Badge'
 import { ButtonLink } from '../components/Button'
 import { AddressChip } from '../components/AddressChip'
 import { WorkMedia } from '../components/WorkMedia'
-import { hasPreview } from '../media/bundledAssets'
 import { ErrorState } from '../components/ErrorState'
 import { ExplorerLink } from '../components/ExplorerLink'
 import { PurchasePanel } from '../purchase/PurchasePanel'
@@ -102,7 +101,6 @@ function DetailBody({
   const { work, terms } = listing
   const meta = demoMetaFor(work.id)
   const qa = isQaWork(work.id)
-  const aiImage = hasPreview(work)
   const consentMismatch = work.consent_ai_training_allowed !== terms.ai_training_allowed
   const [ownedId, setOwnedId] = useState<bigint | null>(null)
   const cfg = getConfigResult()
@@ -120,7 +118,6 @@ function DetailBody({
             <Badge tone={terms.ai_training_allowed ? 'info' : 'neutral'}>
               {terms.ai_training_allowed ? t('badge.aiYes') : t('badge.aiNo')}
             </Badge>
-            {aiImage ? <Badge tone="warn">{t('badge.aiImage')}</Badge> : null}
             {isDemoWork(work.id) ? <Badge tone="demo">{t('badge.demo')}</Badge> : null}
             {qa ? <Badge tone="qa">{t('badge.qa')}</Badge> : null}
           </div>

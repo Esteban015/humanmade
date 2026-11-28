@@ -8,7 +8,6 @@ import { AddressChip } from './AddressChip'
 import { Badge } from './Badge'
 import { Card } from './Card'
 import { WorkMedia } from './WorkMedia'
-import { hasPreview } from '../media/bundledAssets'
 
 export type CardVariant = 'demo' | 'normal' | 'qa'
 
@@ -18,7 +17,6 @@ export function ListingCard({ listing, variant }: { listing: Listing; variant: C
   const meta = demoMetaFor(work.id)
   const headingId = `work-${work.id.toString()}-title`
   const qa = variant === 'qa'
-  const aiImage = hasPreview(work)
   // Obra 1: no comprable (sin CTA de compra). Obra inactiva: solo detalle.
   const cta = qa
     ? { label: t('card.openQa'), aria: t('card.openQaLabel', { title: work.title }), variant: 'secondary' as const }
@@ -36,11 +34,6 @@ export function ListingCard({ listing, variant }: { listing: Listing; variant: C
           <Badge tone={terms.ai_training_allowed ? 'info' : 'neutral'} testId="listing-badge-ai-consent">
             {terms.ai_training_allowed ? t('badge.aiYes') : t('badge.aiNo')}
           </Badge>
-          {aiImage ? (
-            <Badge tone="warn" testId="listing-badge-kind">
-              {t('badge.aiImage')}
-            </Badge>
-          ) : null}
           {variant === 'demo' ? (
             <Badge tone="demo" testId="listing-badge-kind">
               {t('badge.demo')}

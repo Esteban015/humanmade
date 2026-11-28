@@ -1,0 +1,49 @@
+# Suite Playwright completa (7 proyectos). Solo manual. Sin secretos; wallet y escrituras simuladas.
+name: E2E extended
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-extended-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e-full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CI: 'true'
+      E2E_CHANNEL: chrome
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            e2e/package-lock.json
+      - run: npm ci
+        working-directory: app
+      - run: npm ci
+        working-directory: e2e
+      - run: google-chrome --version
+      - name: Playwright, 7 proyectos
+        run: npx playwright test
+        working-directory: e2e
+      - name: Subir reporte Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-extended
+          path: |
+            e2e/playwright-report
+            e2e/test-results
+          retention-days: 7
+          if-no-files-found: ignore

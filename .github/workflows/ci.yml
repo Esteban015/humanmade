@@ -1,0 +1,143 @@
+# CI de HumanMade (INC4B-CI-01). Sin secretos, sin despliegues, sin wallet real, sin transacciones.
+# Pruebas reales de Testnet y verificaciones manuales con wallet NO corren aqui (ver docs/qa/CI.md).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '24' # LTS; vitest 5.1.2 exige ^22.12 || ^24 || >=26; vite 8 ^20.19 || >=22.12
+  CI: 'true'
+
+jobs:
+  frontend:
+    name: frontend (typecheck, lint, test, build, checks, audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            e2e/package-lock.json
+      - name: Instalar dependencias de app
+        run: npm ci
+        working-directory: app
+      - name: Lint (oxlint)
+        run: npm run lint
+        working-directory: app
+      - name: Typecheck y build de produccion (tsc -b && vite build)
+        run: npm run build
+        working-directory: app
+      - name: Vitest
+        run: npm test
+        working-directory: app
+      - name: Checks estaticos (incluye bundle de dist)
+        run: node scripts/qa/static-checks.mjs --require-dist
+      - name: Hashes SHA-256 de plantillas de terminos
+        run: node scripts/qa/check-terms-hashes.mjs
+      - name: npm audit app (high)
+        run: npm audit --audit-level=high
+        working-directory: app
+      - name: Instalar dependencias de e2e (para audit y typecheck)
+        run: npm ci
+        working-directory: e2e
+      - name: Typecheck e2e
+        run: npm run typecheck
+        working-directory: e2e
+      - name: npm audit e2e (high)
+        run: npm audit --audit-level=high
+        working-directory: e2e
+
+  contracts:
+    name: contracts (cargo test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Toolchain Rust estable (solo host; los tests no requieren wasm32)
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc --version
+          cargo --version
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-
+      - name: cargo test (workspace, lockfile congelado)
+        run: cargo test --workspace --locked
+
+  e2e:
+    name: e2e (Playwright subconjunto obligatorio)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            e2e/package-lock.json
+      - run: npm ci
+        working-directory: app
+      - run: npm ci
+        working-directory: e2e
+      - name: Verificar Google Chrome del runner (channel chrome)
+        run: google-chrome --version
+      - name: Playwright desktop-1280 y mobile-360 (suites completas) + desktop-1440 (header-balance y layout)
+        # Wallet simulada (seam __HM_TEST_WALLET__) y sendTransaction bloqueado: sin claves ni transacciones.
+        # Los 6 test.fail de D-4A-07 siguen como xfail (si se corrigen, Playwright reporta fallo por "pass inesperado").
+        run: npx playwright test --project=desktop-1280 --project=mobile-360 --project=desktop-1440
+        working-directory: e2e
+        env:
+          E2E_CHANNEL: chrome
+      - name: Subir reporte Playwright (solo si falla)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            e2e/playwright-report
+            e2e/test-results
+          retention-days: 7
+          if-no-files-found: ignore
+
+  secrets-scan:
+    name: secrets-scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: node scripts/qa/secret-scan.mjs --self-test
+      - run: node scripts/qa/secret-scan.mjs

@@ -25,6 +25,11 @@ test.describe('Detalle y tarjetas (INC4A)', () => {
     const c1 = page.locator('[data-testid="listing-card"][data-work-id="1"]')
     const c2 = page.locator('[data-testid="listing-card"][data-work-id="2"]')
     await expect(c2).toBeVisible({ timeout: 30_000 })
+    // Inc 4B: la obra 1 vive en «Evidencia técnica» (details cerrado); se abre para verla.
+    await expect(page.getByTestId('available-listings').locator('[data-work-id="1"]')).toHaveCount(0)
+    await expect(c1).toBeHidden()
+    await page.getByTestId('technical-records').locator('summary').click()
+    await expect(c1).toBeVisible()
     await expect(c1.getByTestId('listing-badge-kind')).toHaveText('Prueba técnica')
     await expect(c1.getByTestId('listing-cta')).toHaveText('Ver evidencia técnica')
     await expect(c2.getByTestId('listing-badge-kind')).toHaveText('Demostración')
