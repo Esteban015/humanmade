@@ -89,3 +89,42 @@ TC-86 parcial; W-11/12/13 y PN-05 no ejecutados; sin tester externo; BUG-UI-01/0
 - **Foto previa para la compra manual (solo lectura):** `docs/qa/inc4b-manual/before-public-purchase.json` (script `e2e/support/read-work-state.mjs`).
 - **Guías:** `docs/qa/INC4B-MANUAL-PUBLIC-GUIDE.md` (compra obra 3 con Varial; cubriría PN-05 y revalidaría BUG-UI-01/02), `docs/qa/INC4B-EXTERNAL-TESTER-GUIDE.md` (tester externo; sin tester ni feedback aún).
 - **Veredicto del smoke público: PASS** (sin defectos abiertos). Siguen NO-PASS: PN-05, BUG-UI-01/02 en real, tester externo, OG, W-11/12/13, TC-86 parcial.
+
+---
+
+## 8. D-4B-01 ronda 1: header cross-font (INC4B-QA-03)
+Contexto: el CI (run 46151976921, Linux) falló con 495 PASS / 21 FAIL / 7 SKIP por solapes del header con la wallet conectada (`system-ui` de Linux es más ancho que Segoe). FE-03 cambió solo `app/src/index.css` (`.header__inner` con `flex-wrap` en ≥60rem).
+
+### 8.1 Tests cambiados o nuevos
+| Test | Cambio | Justificación |
+|---|---|---|
+| `S4A-BAL-EXT` 960–970 (6) en `header-balance.spec.ts` | Se eliminó `test.fail()`: ahora estrictos (sin solape, saldo completo). **D-4A-07 CERRADO** (el wrap a 2 filas elimina el solape) | Los 6 xfail pasaron como «unexpected pass» con FE-03 |
+| `S4A-H-07` en `layout.spec.ts` (7 proyectos; skip en banda compacta) | Reformulado, no debilitado. Criterio objetivo medido: suma de anchos naturales (logo + nav + wallet + Testnet + 3 huecos) contra el ancho útil del header. Si entra: una fila, altura ≤ 90 px, centros alineados (umbrales originales). Si no entra: ≤ 2 filas, altura ≤ 140 px, logo y nav en la misma fila, lo que baje (wallet/Testnet) a la derecha y sin quedar huérfano a la izquierda, wallet no pisa al nav, saldo completo, sin overflow | La fila única es preferencia (decisión del usuario en 4A) y depende de la fuente del SO. El criterio no depende de la fuente y agrega orden y cotas que antes no existían |
+| `S4B-FONT` (nuevo, 22 casos) en `header-balance.spec.ts` | Inyecta `:root{--font-sans: Verdana, 'DejaVu Sans', sans-serif !important}` con `page.addStyleTag`; 960, 1000, 1024, 1100, 1180, 1264, 1280, 1366, 1440, 1536, 1920 px × saldos 9989,7248629 y 19989,3692427. Verifica fuente aplicada, 0 solapes, saldo completo, sin recorte ni overflow, altura ≤ 140 px y, si Testnet baja a la fila 2, que quede a la derecha | Hace que el gate detecte en Windows lo que antes solo fallaba en Linux. Verdana/DejaVu cumplen el papel de la fuente ancha de Ubuntu |
+| `capture/capture-header-crossfont.spec.ts` (nuevo, fuera de la suite) | Capturas con Segoe y Verdana a 1280 y 1440 | Evidencia visual |
+
+### 8.2 Conteos (local, Windows, Chrome del sistema)
+| Corrida | Resultado |
+|---|---|
+| Primera `header-balance` + `layout`, 7 proyectos (sin aún la regla de orden de Testnet) | 257 passed, 0 failed, 7 skipped |
+| Tras agregar la regla «Testnet en fila 2 va a la derecha», `header-balance` + `layout`, 7 proyectos | **243 passed, 14 failed, 7 skipped**. Los 14 son todos `S4B-FONT` (7 anchos × 2 saldos: 960, 1000, 1024, 1264, 1440, 1536, 1920) |
+| Suite completa, 3 proyectos del CI (`desktop-1280`, `mobile-360`, `desktop-1440`) | **515 passed, 23 failed, 7 skipped** (17,7 min). 14 `S4B-FONT` (los mismos) + 9 de entorno, ver 8.4 |
+| `S4A-H-07` repetido 3 veces en 1280 y 1440 | 6 de 6 PASS. Un fallo aislado de H-07 en 1440 en una corrida focalizada previa no se reprodujo (7/7 proyectos y suite completa PASS); causa no determinada |
+No se corrieron los 7 proyectos de la suite completa (tiempo); sí los 7 para `header-balance` + `layout`.
+
+### 8.3 Defecto nuevo: DEF-4B-01-A (Baja/Media, UX, responsable frontend-engineer)
+Con fuente ancha (Verdana/DejaVu), la fila 1 ocupa logo + nav + wallet y el chip **Testnet baja solo a la fila 2, alineado a la IZQUIERDA** (huérfano). Se reproduce en 960, 1000, 1024, 1264, 1440, 1536 y 1920 px (header 107–121 px). No hay solape ni overflow, pero no cumple «wallet y Testnet abajo a la derecha» ni se ve profesional. Es esperable en el CI Linux. Causa probable: `.header__wallet` tiene `margin-left:auto` pero `.header__net` no. Sugerencia (decide FE): agrupar wallet y Testnet en un contenedor con `margin-left:auto` que no se parta, o que Testnet use `margin-left:auto` cuando queda solo en su fila. No se debilitó el test.
+
+### 8.4 Fallos de entorno local no relacionados con el header (9)
+- `S3-X-05` (xss, 1280 y 360): falla el chequeo «ningún env real en `app/`» porque existe un archivo de entorno local no versionado en `app/` (`.env.local`, 1259 bytes, 2026-11-28 10:44; no lo leí). No está en el repo ni en el CI. El orquestador debe retirarlo o moverlo para correr.
+- `S3-CF-01` a `05` (config, mobile-360) y `S4A-P-04/06` (preview, 1280 y 360): bloqueos fail-closed con `ERR_CONNECTION_REFUSED` o elemento no encontrado en los servidores negativos. Una repetición focalizada de config y preview en 1280 y 360 dejó 4 fallos (`S3-CF-01` y `S3-CF-02` en ambos). Hipótesis sin verificar: ese archivo de entorno local interfiere con las variables de los servidores negativos. Estos tests pasaron en QA-01, antes de que existiera. Pendiente de confirmar al retirarlo.
+
+### 8.5 Capturas revisadas (`docs/qa/evidence/inc4b/header-crossfont/`, abiertas con Read)
+| Archivo | Observación |
+|---|---|
+| `header-1280-segoe.png`, `header-1440-segoe.png` | Una fila ordenada, saldo completo, sin solape (la franja «MODO E2E» es de la captura con mock) |
+| `header-1280-verdana.png` | Una fila, verificador solo icono, sin solape |
+| `header-1440-verdana.png` | **Dos filas: wallet en la fila 1; Testnet huérfano a la izquierda en la fila 2.** Sin solape, pero desordenado (DEF-4B-01-A) |
+
+### 8.6 Veredicto de la ronda 1: **NO-GO**
+Cerrado: D-4A-07 (6 casos estrictos, PASS) y el solape de CI no se reproduce con fuente ancha (0 solapes, saldo completo y sin overflow en las 22 combinaciones; solo falla el orden). Abierto: DEF-4B-01-A (14 `S4B-FONT`) y los 9 fallos de entorno. Siguiente paso: corrección de FE y ronda 2 con `header-balance` + `layout` y la suite de 3 proyectos.

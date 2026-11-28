@@ -194,8 +194,8 @@ test.describe('D-4A-06: bordes de banda con saldo realista', () => {
 })
 
 // Saldo extremo 999999999,9999999 XLM (tope teorico del campo; inalcanzable en testnet: Friendbot da 10.000 XLM).
-// Desde 972 px: estricto. De 960 a 970 px queda un solape residual del icono del verificador con el saldo (defecto D-4A-07,
-// severidad Baja): esos casos usan test.fail() para que el oraculo avise cuando se corrija (y no se oculte el hallazgo).
+// D-4A-07 (solape residual a 960-970 px) CERRADO en D-4B-01: el header ahora hace wrap a dos filas en vez de solapar, y los
+// seis casos 960-970 son estrictos como el resto (sin test.fail).
 test.describe('D-4A-07: saldo extremo 999999999,9999999 XLM', () => {
   const run = async (page: P, w: number) => {
     await page.setViewportSize({ width: w, height: 900 })
@@ -210,16 +210,50 @@ test.describe('D-4A-07: saldo extremo 999999999,9999999 XLM', () => {
     expect(g.docOverflow).toBeLessThanOrEqual(1)
     expect(g.overlaps, `${w}px: solapes`).toEqual([])
   }
-  for (const w of [972, 980, 1024, 1100, 1179, 1180, 1264, 1280, 1440, 1920] as const) {
+  for (const w of [960, 962, 964, 966, 968, 970, 972, 980, 1024, 1100, 1179, 1180, 1264, 1280, 1440, 1920] as const) {
     test(`S4A-BAL-EXT ${w}px: completo, sin solape`, TAGS.real, async ({ page }) => {
       await run(page, w)
     })
   }
-  for (const w of [960, 962, 964, 966, 968, 970] as const) {
-    test(`S4A-BAL-EXT ${w}px: solape residual conocido (D-4A-07, esperado FAIL)`, TAGS.real, async ({ page }) => {
-      test.fail(true, 'D-4A-07: a 960-970 px con 999999999 XLM el icono del verificador solapa al saldo (1,3 a 11,3 px)')
-      await run(page, w)
-    })
+})
+
+// D-4B-01: cobertura cross-font. El CI corre en Linux, donde system-ui es mas ancho que Segoe UI (Windows). Se fuerza una
+// fuente ancha (Verdana o DejaVu Sans, la ancha de Ubuntu) para que el gate detecte en Windows el defecto que antes solo
+// aparecia en CI. 0 solapes, saldo completo, sin overflow en 960-1920 con los dos saldos realistas.
+const WIDE_FONT = ":root{--font-sans: Verdana, 'DejaVu Sans', sans-serif !important}"
+test.describe('D-4B-01: fuente ancha (Verdana / DejaVu Sans) con wallet conectada', () => {
+  for (const w of [960, 1000, 1024, 1100, 1180, 1264, 1280, 1366, 1440, 1536, 1920] as const) {
+    for (const b of [BALANCES[2], BALANCES[3]]) {
+      test(`S4B-FONT ${w}px saldo ${b.text} XLM: sin solape, saldo completo, sin overflow`, TAGS.real, async ({ page }) => {
+        await page.setViewportSize({ width: w, height: 900 })
+        await connectedHeader(page, b.stroops)
+        await page.addStyleTag({ content: WIDE_FONT })
+        await page.evaluate(() => document.fonts.ready)
+        await page.waitForTimeout(300)
+        const ff = await page.getByTestId('wallet-balance').evaluate((e) => getComputedStyle(e).fontFamily)
+        expect(ff, 'la fuente ancha se aplico').toMatch(/Verdana|DejaVu/)
+        const m = await balanceMetrics(page)
+        const g = await headerGeometry(page)
+        const hh = (await page.getByTestId('site-header').boundingBox())!.height
+        const ctx = `${w}px ${b.text} (${ff}): header ${hh.toFixed(0)}px naturalW=${m.naturalW.toFixed(1)}`
+        expect(m.visibleText, ctx).toContain(`Saldo: ${b.text} XLM`)
+        expect(m.sw, ctx).toBeLessThanOrEqual(m.cw)
+        expect(m.boxW + 0.5, ctx).toBeGreaterThanOrEqual(m.naturalW)
+        expect(m.coveredBy, ctx).toBeNull()
+        expect(m.clippedBy, ctx).toEqual([])
+        expect(g.overlaps, `${ctx}: solapes`).toEqual([])
+        expect(g.outside, `${ctx}: fuera del viewport`).toEqual([])
+        expect(g.docOverflow, `${ctx}: overflow`).toBeLessThanOrEqual(1)
+        expect(hh, `${ctx}: altura acotada`).toBeLessThanOrEqual(140)
+        // orden: si Testnet baja a una segunda fila, queda alineado a la derecha (no huerfano a la izquierda)
+        const nr = await page.evaluate(() => {
+          const nav = (document.querySelector('.header__nav') as HTMLElement).getBoundingClientRect()
+          const net = (document.querySelector('[data-testid="network-badge"]') as HTMLElement).getBoundingClientRect()
+          return { below: net.top >= nav.bottom - 1, right: net.right, vw: document.documentElement.clientWidth }
+        })
+        if (nr.below) expect(nr.right, `${ctx}: Testnet en fila 2 debe ir a la derecha`).toBeGreaterThan(nr.vw * 0.8)
+      })
+    }
   }
 })
 
