@@ -2,7 +2,7 @@
 
 - **Producto:** HumanMade: consentimiento, licenciamiento y compensación para creadores humanos frente a la IA (Stellar/Soroban)
 - **Hackathon:** Sin Coordenadas 2026 (la página oficial se titula "Hackathon FLAT 2026 · BAF × Stellar"). Deadline sáb 2026-11-28 23:59 (hora de Argentina), entrega en Apex
-- **Incremento actual:** **4B, Release & Deployment (en curso, autorizado por el usuario 2026-11-28)**. 4A completado (G5 = GO con limitaciones, checkpoint `40ee622`). Inc 3 completado (G4 = GO, `3d5b1eb`)
+- **Incremento actual:** **4B, Release & Deployment: release público PUBLICADO (gate de release GO con limitaciones; G6 PENDIENTE)**. Repo https://github.com/Esteban015/humanmade (`main`), demo https://humanmade-bay.vercel.app. 4A completado (`40ee622`)
 
 ## Inc 4B: registro
 | Task | Agente | Estado | Resumen |
