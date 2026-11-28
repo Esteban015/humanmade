@@ -24,6 +24,8 @@ export interface WalletMockOptions {
   address?: string
   networkPassphrase?: string
   signBehavior?: SignBehavior
+  /** W-07: firmante que devuelve la wallet mock; por defecto la direccion vigente. */
+  signerAddress?: string
 }
 
 export const walletDefaults = {

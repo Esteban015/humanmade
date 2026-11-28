@@ -1,0 +1,12 @@
+{
+  "takenAtLedger": 5957934,
+  "buyer": "GDHXX235Z2MFNYQJ7ALZNFS4JQPCXZWIJBVXZWUBMAKUFPCAR7ENDG3V",
+  "creator": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+  "work": "2",
+  "version": 1,
+  "price": "100000000",
+  "buyerBalance": "100000000000",
+  "creatorBalance": "100294270524",
+  "workLicenseCount": 0,
+  "existingLicenseId": null
+}

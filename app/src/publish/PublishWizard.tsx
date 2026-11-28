@@ -62,6 +62,7 @@ const statusKey = (s: StepState): TextKey | null =>
 function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgProp }: WizardProps) {
   const w = useWallet()
   const owner = w.address
+  const { refreshBalance } = w
   const ready = w.status === 'connected' && owner !== null && !w.wrongNetwork
 
   const alive = useRef(true)
@@ -195,6 +196,7 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
         if (!alive.current) return
         setSt(s)
         if (s.s === 'confirmed') {
+          refreshBalance(args.owner) // BUG-UI-01: saldo del encabezado tras SUCCESS
           void onOk(s).finally(() => {
             busyRef.current = false
           })
@@ -207,7 +209,7 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
         busyRef.current = false
       })
     },
-    [deps, onFail],
+    [deps, onFail, refreshBalance],
   )
 
   const onFile = async (file: File | undefined) => {
@@ -310,6 +312,7 @@ function WizardInner({ port: portProp, fetchBytes = defaultFetchBytes, cfg: cfgP
       if (!alive.current) return
       setSt(s)
       if (s.s === 'confirmed') {
+        refreshBalance(run.args.owner)
         busyRef.current = true
         void run.onOk(s).finally(() => {
           busyRef.current = false

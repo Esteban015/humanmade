@@ -9,7 +9,7 @@ import { installWalletMock, touchCount, signCount } from '../support/wallet-mock
 test.describe('Seam de test ausente en produccion', () => {
   test.skip(TARGET !== 'preview', 'ejecutar con E2E_TARGET=preview (build de produccion)')
 
-  test('S3-S-01 build de produccion ignora window.__HM_TEST_WALLET__ (usa Freighter real o muestra instalacion)', TAGS.real, async ({ page }) => {
+  test('S3-S-01 build de produccion ignora window.__HM_TEST_WALLET__ (usa Varial real o muestra instalacion)', TAGS.real, async ({ page }) => {
     await installWalletMock(page, { installed: true })
     await page.goto(ROUTES.marketplace)
     await page.getByTestId('wallet-connect').click()

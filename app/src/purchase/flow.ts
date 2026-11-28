@@ -2,6 +2,7 @@
 // Invariantes: nunca se firma sin saldo suficiente; el hash se persiste ANTES de enviar; un resultado desconocido
 // NUNCA repite la compra automaticamente; "confirmed" solo con getTransaction SUCCESS + licencia leida del contrato.
 import type { License } from '../contract'
+import type { HashLookup } from '../data/txHash'
 import type { TextKey } from '../i18n'
 import { errorMessageKey } from './classifyError'
 import { clearPending, loadPending, saveConfirmedHash, savePending, type KeyValueStore } from './pending'
@@ -49,6 +50,11 @@ export interface FlowDeps {
   sleep?: (ms: number) => Promise<void>
   pollTimeoutMs?: number
   pollIntervalMs?: number
+  /**
+   * BUG-UI-02: recupera el hash VERIFICADO de una licencia ya existente (evento `license_purchased` en el ledger exacto)
+   * cuando la re-entrada no tiene un pendiente local. Es `resolveLicenseHash` inyectado; si falta, no se recupera.
+   */
+  resolveHash?: (license: License) => Promise<HashLookup>
 }
 
 const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
@@ -240,13 +246,21 @@ export async function resumePurchase(a: PurchaseArgs, d: FlowDeps, emit: (s: Pur
     // I3-SEC-03: el hash de localStorage solo se muestra como enlace si getTransaction lo confirma
     // (SUCCESS y mismo ledger que la licencia leida del contrato).
     const verified = pend ? await verifyLocalHash(d, pend.hash, license) : false
-    emit({
-      s: 'confirmed',
-      hash: pend && verified ? pend.hash : null,
-      licenseId: id,
-      license,
-      ...(pend && !verified ? { unverifiedHash: pend.hash } : {}),
-    })
+    let hash: string | null = pend && verified ? pend.hash : null
+    let unverifiedHash = pend && !verified ? pend.hash : undefined
+    if (hash === null && license && d.resolveHash) {
+      // Sin pendiente local (ya borrado) o sin verificar: se intenta el mecanismo existente (evento en ledger).
+      try {
+        const r = await d.resolveHash(license)
+        if (r.status === 'verified') {
+          hash = r.hash
+          unverifiedHash = undefined
+        }
+      } catch {
+        /* sin hash verificable: el recibo conserva el texto de "no disponible" */
+      }
+    }
+    emit({ s: 'confirmed', hash, licenseId: id, license, ...(unverifiedHash ? { unverifiedHash } : {}) })
     return
   }
   if (!pend) return emit({ s: 'ready' })

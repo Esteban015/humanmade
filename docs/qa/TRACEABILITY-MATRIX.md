@@ -316,3 +316,86 @@ TC-86, TC-87 y TC-124 (trazados):
 - **TC-124: NOT RUN** (archivado no alcanzable, TTL ~90 dias). Inc 3: sin escenario; solo se cubre el mensaje de ExpiredStateError si FE lo implementa (no planificado). Sigue pendiente.
 
 Verificado de forma real en esta tarea (solo lectura, testnet): lectura de la obra 2 (v1, 10 XLM, 0 compras), snapshot de balances (buyer GCCSOC 99 897 346 164, creator 100 294 270 524 stroops) y getTransaction de la compra v1 de INC2 (fee 2 653 836, coincide con INC2); hashes de plantillas PASS; fixtures de simulacion real grabadas (ok, #10 SAC, #10 HM, #11, #12, #9).
+
+## Actualización INC3-QA-03 (2026-11-27): ejecución automatizada de Inc 3
+
+Corrida completa Playwright (3 viewports): 150 pasan, 4 fallan, 2 omitidos (seam, que pasó aparte con `E2E_TARGET=preview`). Tras corregir S3-PN-03, el único fallo abierto es DEF-RESP-1. Detalle en `INC3-TEST-REPORT.md`. Ya no quedan `test.fixme`.
+
+| Requisito / TC | Escenarios | Tipo | Estado |
+|---|---|---|---|
+| US-02/03/04/17, TC-40/42/43/52/70/71/73/74a | S3-R-01..04, S3-C-01..03, S3-P-01..04 | MOCK | PASS |
+| TC-73b | S3-P-05 | MOCK | PASS (parcial: el puerto mock no escribe en la cadena real) |
+| S3-R-05 (registro/publicación real) | | MANUAL | PASS manual con Varial (obra 3, INC3-QA-06; 3 txs reales verificadas on-chain, sin capturas de Varial; informe §12) |
+| US-10/11/12, TC-51/55/68/69 | S3-RC-01/02/03/05, S3-PN-00..04, S3-PN-06 (axe), S3-N-05 | REAL-AUTO | PASS |
+| I3-SEC-03 | S3-RC-04, S3-N-06 | MOCK | PASS |
+| I3-SEC-04 | `signAssembled.test.ts` (unitario) | UNIT | PASS (sin E2E) |
+| SEC C6 | S3-W-07 (compra y publicación) | MOCK | PASS |
+| QA-08 | S3-T-07 | MOCK parcial | PASS |
+| TC-72 (QA-14) | S3-A-01..A-08 (incluye `/publicar` y paneles) | REAL-AUTO, MOCK | PASS (0 axe critical/serious) |
+| S3-RS-01..03 en mobile-360 | | REAL-AUTO | **FAIL** (DEF-RESP-1, Media) |
+| S3-S-01/02 | | REAL-AUTO | PASS (preview) |
+| S3-W-10..13, S3-B-16..20, S3-PN-05, S3-L-04 | | MANUAL-FREIGHTER | Pendiente (12) |
+
+TC-86: PARCIAL. TC-87: PARCIAL. TC-124: PENDIENTE (no ejecutado).
+
+
+## J. Actualización INC3-QA-05 (2026-11-27): compra real con Varial (testnet)
+
+Detalle: `INC3-TEST-REPORT.md` §11. Tx real `6039b79b...ce561937` (ledger 5958001), licencia 3 de la obra 2. Conciliación al stroop: PASS (13/13 puntos).
+
+| TC | Estado | Evidencia / nota |
+|---|---|---|
+| TC-86 | PARCIAL (sin cambio) | La compra real fue **exitosa**: no ejercita el fondo insuficiente. Solo aporta que, con saldo suficiente, el cobro es exacto (-(price + fee_charged 2751371)). El caso negativo en red (B-19) y los subcasos de saldo exacto siguen NOT RUN |
+| TC-87 | PARCIAL (sin cambio) | Sin evidencia nueva de TTL: la compra extiende el TTL de la licencia (diseño), pero `get_license` no expone `liveUntil` y no se leyó la entrada de storage. El aumento de `liveUntil` sigue no observado |
+| TC-124 | NOT RUN (sin cambio) | Archivado real no alcanzable (TTL ~90 días); la licencia 3 es de hoy. Procedimiento `restore` sigue solo documentado |
+| TC-82 (relacionado) | PASS (compra real vía UI) | Se suma a INC2: creador +10 XLM, comprador -(10 XLM + 2751371 stroops), `price_paid`, ledger y evento coinciden |
+| TC-83 (relacionado) | PASS (v1 de la obra 2) | `find_license(2, comprador, 1)` = 3; simulación de segunda compra -> `#13` AlreadyLicensed, sin tx. Además `#9` SelfPurchase simulado con el creador |
+
+Casos manuales de Inc 3 con esta evidencia: S3-B-16 (compra real) y S3-B-18 (re-entrada "Ya tienes esta licencia") cubiertos por informe del usuario más conciliación on-chain (sin captura de la ventana de Varial); S3-W-10 y S3-L-04 (consulta pública de la licencia) informados. Pendientes: S3-B-17 (cancelación) y S3-W-11 (red incorrecta), con estrategia en el informe §11.7, además de B-19/B-20, W-12, W-13, R-05 y PN-05. Hallazgos nuevos: BUG-UI-01 (Media), BUG-UI-02 (Baja) y UX-01..05.
+
+## K. Actualización INC3-QA-06 (2026-11-27): publicación real de la obra 3 con Varial (testnet)
+
+Detalle: `INC3-TEST-REPORT.md` §12. Txs reales: register `5f1e92b7...` (ledger 5959671), consent `7f942abd...` (5959683), publish `c3934c60...` (5959706). Verificación on-chain 12/12 PASS; conciliación al stroop (Σ fee 3556202).
+
+| TC / escenario | Estado | Evidencia / nota |
+|---|---|---|
+| S3-R-05 (publicación real extremo a extremo) | PASS | Informado por el usuario y verificado on-chain: owner, content_hash, consentimiento (IA permitida), precio 150000000, v1, terms_hash igual al JSON canónico reconstruido |
+| TC-81 (relacionado) | PASS (sin cambio de alcance) | `register_work`, `declare_consent` y `publish_terms` desde la UI de Inc 3, SUCCESS en testnet; no cambia el parcial de `bump_*` |
+| TC-08 / TC-33 (relacionados) | PASS (evidencia real adicional) | Eventos `work_registered`, `consent_declared`, `terms_published` con topics y data según CONTRACT-INTERFACE §4 |
+| S3-P-05 / TC-73b | PASS (completa el parcial) | La obra 3 aparece en `get_listing(3)`, activa, con `work_license_count` 0 |
+| S3-PN-05 | Pendiente | Requiere la compra de la obra 3 por otra cuenta (no ejecutada) |
+| S3-B-17, S3-W-11, S3-B-19 | Pendiente | Estrategia corregida en informe §12.6 (cuentas A y B independientes; la obra 1 no sirve) |
+
+Hallazgos: UX-06..UX-11 (Baja, sin corregir). BUG-UI-03 descartado por el usuario. BUG-UI-01 se corrige antes de G4; BUG-UI-02 antes del release.
+
+## L. Actualización INC3-QA-07 (2026-11-27): B-17, preparación de B-19 y W-11
+
+Detalle: `INC3-TEST-REPORT.md` §13.
+
+| TC / escenario | Estado | Evidencia / nota |
+|---|---|---|
+| S3-B-17 (cancelar firma, TC-47/65/65b) | PASS (manual, con on-chain) | Funcional informado por el usuario (sin captura). On-chain: `find_license(3, A, 1)` null, contador de la obra 3 en 0, sin `invoke_host_function` de A. Diferencia de saldo (−50000100) y de secuencia (+1) de A explicada por su `create_account` hacia B (tx `162b088c...`, 5 XLM + fee 100). Los 5 XLM salieron de A, no de la principal (discrepancia con el relato) |
+| S3-B-19 (fondos insuficientes) | Pendiente (foto previa lista) | `docs/qa/evidence/inc3-b19-before.json`. B: 50000000 total, 40000000 disponible. Predicción: el prefiltro local (precio + 2 XLM = 120000000 contra saldo total) corta antes de firmar; no ejercita el rechazo en red (TC-86 sigue PARCIAL) |
+| S3-W-11 (red incorrecta) | PASS automatizado (MOCK); manual PENDIENTE/BLOCKED | S3-W-03, S3-W-05 y `adapter.test.ts`. No cubre el comportamiento real de Varial; depende de que ofrezca Futurenet o una red personalizada (§13.6) |
+
+## M. Actualización INC3-QA-08 (2026-11-27): B-19 final, TC-86 y W-11
+
+Detalle: `INC3-TEST-REPORT.md` §14. Evidencia: `docs/qa/evidence/inc3-b19-after.json`.
+
+| TC / escenario | Estado | Evidencia / nota |
+|---|---|---|
+| S3-B-19 (fondos insuficientes) | PASS (manual, con on-chain) | Ejecutado con B (5 XLM) sobre la **obra 3** (15 XLM), no la obra 2 planificada; equivalente porque el prefiltro depende de price + `RESERVE_MARGIN` frente al saldo. Mensaje: necesita 17 XLM, tiene 5, sin firma. On-chain: B con saldo 50000000, secuencia 25597403788738560 y solo `create_account`; `find_license(3, B, 1)` null; contadores obra 3 = 0 y obra 2 = 1. Reemplaza el "Pendiente" de la sección L |
+| TC-86 | PARCIAL (sin cambio) | Cubierto: bloqueo preventivo del frontend (manual y on-chain). No cubierto: rechazo real del SAC (#10) en red vía UI; solo fixtures Vitest (S3-B-03/04, MOCK) y simulación del Inc 2. Subcasos de saldo exacto NOT RUN |
+| S3-W-11 (TC-66) | Automatizado PASS (MOCK); manual NO EJECUTADA | Sin evidencia con Futurenet; no se usó Mainnet; limitación documentada. No es PASS manual |
+
+## N. Actualización INC3-QA-09 (2026-11-27): regresión final y veredicto G4
+
+Detalle: `INC3-TEST-REPORT.md` §15. Playwright 158 pasan, 2 omitidos (S3-S-01/02 solo en preview, donde pasan 2/2), 0 fallidos, 0 flaky; Vitest 324 pasan y 9 omitidos.
+
+| Defecto / spec | Estado | Evidencia / nota |
+|---|---|---|
+| BUG-UI-01 (saldo tras tx confirmada) | Cerrado (automatizado) | Vitest `balanceRefresh.test.ts`; E2E `S3-B-01b` (compra) y `S3-R-02b` (`register_work`) con seam `balance` (MOCK). Sin verificación manual con Varial tras FE-06; `declare_consent` y `publish_terms` solo Vitest |
+| BUG-UI-02 (hash en re-entrada) | Cerrado (automatizado) | Vitest `resumeHash.test.ts`; E2E `S3-B-09b` (SPA tras comprar, seam `licenseHash`, MOCK) y `S3-B-09c`. El seam no lee la licencia tras recargar; `out_of_retention` solo Vitest |
+| Textos Varial | PASS | `i18n/varial.test.ts`; `S3-W-01` (enlace `https://varialwallet.com/`), `S3-W-08` |
+| S3-B-01b, S3-B-09b, S3-B-09c, S3-R-02b | Nuevos, PASS | `purchase.spec.ts`, `creator.spec.ts` (automatizada con MOCK/seam) |
+| Veredicto QA G4 | GO con limitaciones | W-11 manual, W-12, W-13 y PN-05 NOT RUN; TC-86 PARCIAL; sin tester externo. Falta el GO de SEC |

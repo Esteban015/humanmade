@@ -117,6 +117,46 @@ test.describe('Compra', () => {
     expect(await signCount(page)).toBe(0)
   })
 
+  test('S3-B-09b BUG-UI-02 re-entrada (SPA, tras comprar en la sesion) con licenseHash: el recibo muestra el hash (MOCK) con enlace, no "no disponible"', TAGS.mock, async ({ page }) => {
+    // El puerto MOCK solo conoce la licencia comprada en la sesion (getLicense falla tras recargar), por eso la re-entrada
+    // se provoca con navegacion SPA (desmontar y remontar el panel), no con page.reload().
+    const H = 'c'.repeat(64)
+    await openWork(page, { hash: HASH, licenseId: '3', getTransaction: ['SUCCESS'], licenseHash: { status: 'found', hash: H } })
+    await buy(page)
+    await expect(page.getByTestId('buy-status')).toHaveAttribute('data-state', 'success', { timeout: 30_000 })
+    const spa = (to: string) => page.evaluate((u) => { history.pushState(null, '', u); window.dispatchEvent(new PopStateEvent('popstate')) }, to)
+    await spa('/marketplace')
+    await expect(page.getByRole('heading', { level: 1, name: 'Marketplace' })).toBeVisible()
+    await spa('/obra/2')
+    await expect(page.getByTestId('receipt')).toContainText('Ya tienes esta licencia', { timeout: 30_000 })
+    await expect(page.getByTestId('receipt-tx-link').getByRole('link')).toHaveAttribute('href', `${EXPLORER}/tx/${H}`, { timeout: 30_000 })
+    await expect(page.getByTestId('receipt')).not.toContainText('no está disponible')
+    await expect(page.getByTestId('e2e-banner')).toBeVisible() // rotulo MOCK de la pagina; el recibo no lleva marca propia
+    expect(await signCount(page)).toBe(1) // solo la compra inicial; la re-entrada no firma
+  })
+
+  test('S3-B-09c BUG-UI-02 re-entrada tras recargar (el puerto MOCK no lee la licencia): sin enlace y "no esta disponible"; nunca se fabrica un hash (out-of-retention: solo Vitest)', TAGS.mock, async ({ page }) => {
+    await openWork(page, { existingLicenseId: '5', licenseHash: { status: 'out_of_retention' } })
+    await page.getByTestId('wallet-connect').click()
+    await expect(page.getByTestId('receipt')).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByTestId('receipt')).toContainText('no está disponible')
+    await expect(page.getByTestId('receipt-tx-link').getByRole('link')).toHaveCount(0)
+  })
+
+  test('S3-B-01b BUG-UI-01 el saldo del encabezado se refresca tras la compra confirmada (seam: balance cambia entre lecturas)', TAGS.mock, async ({ page }) => {
+    await openWork(page, { hash: HASH, licenseId: '3', getTransaction: ['SUCCESS'], balance: '10000000000' })
+    await connectAndAccept(page)
+    const bal = page.locator('.wallet__bal').first()
+    await expect(bal).toContainText(/1D?000/, { timeout: 30_000 })
+    const before = (await bal.textContent()) ?? ''
+    // La proxima lectura de saldo devuelve 989 XLM (se relee el seam en cada llamada). Es un MOCK.
+    await page.evaluate(() => { (window as any).__HM_TEST_RPC__.balance = '9890000000' })
+    await page.getByTestId('buy-button').click()
+    await expect(page.getByTestId('buy-status')).toHaveAttribute('data-state', 'success', { timeout: 30_000 })
+    await expect(bal).toContainText(/989/, { timeout: 15_000 })
+    expect(((await bal.textContent()) ?? '')).not.toBe(before)
+  })
+
   test('S3-B-10 SelfPurchase #9 (simulacion) => "No puedes comprar tu propia obra"', TAGS.mock, async ({ page }) => {
     await openWork(page, { simulation: simErr('purchase-self') })
     await buy(page)

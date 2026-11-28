@@ -16,5 +16,9 @@ export const explorerUrl = {
   },
 }
 
-/** Unico enlace externo no-explorador permitido: pagina oficial de Freighter (constante validada, sin entrada del usuario). */
-export const FREIGHTER_URL = 'https://www.freighter.app/'
+/**
+ * Unico enlace externo no-explorador permitido: pagina oficial de Varial (anteriormente Freighter), constante validada
+ * sin entrada del usuario. Verificada: https://www.freighter.app/ responde 301 a https://varialwallet.com/, que enlaza
+ * a las tiendas de extensiones y al repositorio stellar/freighter.
+ */
+export const VARIAL_URL = 'https://varialwallet.com/'

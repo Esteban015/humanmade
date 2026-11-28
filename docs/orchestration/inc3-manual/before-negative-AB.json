@@ -1,0 +1,124 @@
+{
+  "takenAtLedger": 5959795,
+  "takenAt": "2026-11-27T23:37:02.709Z",
+  "accounts": {
+    "A": {
+      "address": "GA5J4MMCLNZMWHQ44YOWO5UK34T3G4VTRWBXILIHTU6CFSL2HCLVUE5Z",
+      "exists": true,
+      "sequence": "25597068781289472",
+      "balanceStroops": "100000000000"
+    },
+    "B": {
+      "address": "GAEFL5HPICMNGLQ5JHDI3QW4JY7VNTM3G34KPJ2EADXQVXCWW7WXAO6D",
+      "exists": false,
+      "sequence": null,
+      "balanceStroops": null
+    },
+    "principal": {
+      "address": "GDHXX235Z2MFNYQJ7ALZNFS4JQPCXZWIJBVXZWUBMAKUFPCAR7ENDG3V",
+      "exists": true,
+      "sequence": "25580859574714372",
+      "balanceStroops": "199893692427"
+    },
+    "creador_obras_1_2": {
+      "address": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+      "exists": true,
+      "sequence": "25558250866868230",
+      "balanceStroops": "100394270524"
+    }
+  },
+  "works": {
+    "2": {
+      "owner": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+      "active": true,
+      "version": 1,
+      "price": "100000000",
+      "terms_hash": {
+        "0": 28,
+        "1": 199,
+        "2": 10,
+        "3": 229,
+        "4": 66,
+        "5": 225,
+        "6": 159,
+        "7": 248,
+        "8": 199,
+        "9": 126,
+        "10": 113,
+        "11": 113,
+        "12": 126,
+        "13": 134,
+        "14": 168,
+        "15": 247,
+        "16": 250,
+        "17": 211,
+        "18": 228,
+        "19": 189,
+        "20": 223,
+        "21": 74,
+        "22": 19,
+        "23": 222,
+        "24": 102,
+        "25": 117,
+        "26": 162,
+        "27": 135,
+        "28": 102,
+        "29": 130,
+        "30": 7,
+        "31": 145
+      },
+      "ai": false,
+      "licenseCount": 1,
+      "find_license": {
+        "A": null,
+        "B": null
+      }
+    },
+    "3": {
+      "owner": "GDHXX235Z2MFNYQJ7ALZNFS4JQPCXZWIJBVXZWUBMAKUFPCAR7ENDG3V",
+      "active": true,
+      "version": 1,
+      "price": "150000000",
+      "terms_hash": {
+        "0": 156,
+        "1": 245,
+        "2": 15,
+        "3": 61,
+        "4": 143,
+        "5": 55,
+        "6": 18,
+        "7": 162,
+        "8": 140,
+        "9": 9,
+        "10": 174,
+        "11": 21,
+        "12": 28,
+        "13": 109,
+        "14": 27,
+        "15": 40,
+        "16": 52,
+        "17": 111,
+        "18": 39,
+        "19": 187,
+        "20": 149,
+        "21": 54,
+        "22": 250,
+        "23": 104,
+        "24": 12,
+        "25": 24,
+        "26": 24,
+        "27": 192,
+        "28": 168,
+        "29": 149,
+        "30": 5,
+        "31": 214
+      },
+      "ai": true,
+      "licenseCount": 0,
+      "find_license": {
+        "A": null,
+        "B": null
+      }
+    }
+  }
+}

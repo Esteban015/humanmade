@@ -1,0 +1,80 @@
+{
+  "buyer": "GAEFL5HPICMNGLQ5JHDI3QW4JY7VNTM3G34KPJ2EADXQVXCWW7WXAO6D",
+  "contract": "CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV",
+  "takenAtLedger": 5959962,
+  "buyerBalance": "50000000",
+  "buyerSequence": "25597403788738560",
+  "buyerTxs": [
+    {
+      "hash": "162b088c0bf7b48df06db7cec5331d6cb4a68ef20e2c8f260b5f779a58b9523c",
+      "ledger": 5959860,
+      "ok": true,
+      "ops": 1
+    }
+  ],
+  "buyerOps": [
+    {
+      "type": "create_account",
+      "tx": "162b088c0bf7b48df06db7cec5331d6cb4a68ef20e2c8f260b5f779a58b9523c"
+    }
+  ],
+  "onlyCreateAccount": true,
+  "work3": {
+    "findLicenseB": null,
+    "workLicenseCount": 0,
+    "price": {
+      "terms": {
+        "ai_training_allowed": true,
+        "consent_declared_at": "1795822059",
+        "price": "150000000",
+        "published_at": "1795822174",
+        "terms_hash": "9cf50f3d8f3712a28c09ae151c6d1b28346f27bb9536fa680c1818c0a89505d6",
+        "terms_uri": "",
+        "version": 1,
+        "work_id": "3"
+      },
+      "work": {
+        "active": true,
+        "consent_ai_training_allowed": true,
+        "consent_declared_at": "1795822059",
+        "content_hash": "e7010ed606297318d5121322463fbb4ce31a0c9703891d6eae32f786142b41fa",
+        "created_at": "1795821999",
+        "current_version": 1,
+        "description": "Ilustración digital inspirada en los paisajes, colores y riqueza cultural de la Quebrada de Humahuaca, Jujuy, Argentina. Imagen generada con IA para demostrar el flujo de licenciamiento de HumanMade en Stellar Testnet.",
+        "id": "3",
+        "owner": "GDHXX235Z2MFNYQJ7ALZNFS4JQPCXZWIJBVXZWUBMAKUFPCAR7ENDG3V",
+        "owner_seq": 0,
+        "title": "Colores de la Quebrada"
+      }
+    }
+  },
+  "work2": {
+    "findLicenseB": null,
+    "workLicenseCount": 1,
+    "price": {
+      "terms": {
+        "ai_training_allowed": false,
+        "consent_declared_at": "1795783119",
+        "price": "100000000",
+        "published_at": "1795783124",
+        "terms_hash": "1cc70ae542e19ff8c77e71717e86a8f7fad3e4bddf4a13de6675a28766820791",
+        "terms_uri": "",
+        "version": 1,
+        "work_id": "2"
+      },
+      "work": {
+        "active": true,
+        "consent_ai_training_allowed": false,
+        "consent_declared_at": "1795783119",
+        "content_hash": "d9b819e991839d02e3899e6b3e0d9e8a2d90c91f2b259cc5d0e0b103f9a47e2c",
+        "created_at": "1795783114",
+        "current_version": 1,
+        "description": "Fictional demo content for Stellar testnet. No personal data.",
+        "id": "2",
+        "owner": "GBI56T6KFJ6C4O7ASH3RGJAWIFDVSBJ73FGVO6PD5B2OSFSHOUBLSXUM",
+        "owner_seq": 1,
+        "title": "HumanMade canonical demo work"
+      }
+    }
+  }
+}

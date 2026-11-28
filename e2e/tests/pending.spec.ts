@@ -75,7 +75,31 @@ test.describe('Transaccion pendiente', () => {
     expect(await signCount(page)).toBe(1)
   })
 
-  test.fixme('S3-N-05 localStorage vaciado: la vista de licencias sigue correcta desde on-chain (TC-68, QA-01)', TAGS.mock, async () => {
-    // Depende del panel del comprador (/panel/comprador es placeholder; FE-03).
+  test('S3-N-05 localStorage vaciado: el panel de licencias sigue correcto desde on-chain (TC-68, QA-01)', TAGS.mock, async ({ page }) => {
+    await installWalletMock(page, { address: ACCOUNTS.buyer })
+    await page.goto('/panel/comprador')
+    await page.getByTestId('wallet-connect').click()
+    await expect(page.getByTestId('license-row').first()).toBeVisible({ timeout: 30_000 })
+    const ids = () => page.getByTestId('license-row').evaluateAll((els) => els.map((e) => e.getAttribute('data-license-id')))
+    const before = await ids()
+    await page.evaluate(() => localStorage.clear())
+    await page.reload()
+    await page.getByTestId('wallet-connect').click()
+    await expect(page.getByTestId('license-row').first()).toBeVisible({ timeout: 30_000 })
+    expect(await ids()).toEqual(before)
+  })
+
+  test('S3-N-06 hash de localStorage no verificable: el recibo lo rotula "sin verificar" y NO lo enlaza (I3-SEC-03)', TAGS.mock, async ({ page }) => {
+    await openWork(page, { hash: HASH, send: 'THROW', getTransaction: ['NOT_FOUND'], latestLedgerCloseTime: Math.floor(Date.now() / 1000) })
+    await buy(page)
+    await expect(page.getByTestId('pending-banner')).toBeVisible()
+    // Recarga: el contrato ya tiene la licencia (find_license devuelve id) pero getTransaction no confirma el hash.
+    await page.addInitScript(() => { (window as any).__HM_TEST_RPC__ = { ...(window as any).__HM_TEST_RPC__, existingLicenseId: '9' } })
+    await page.reload()
+    await page.getByTestId('wallet-connect').click()
+    await expect(page.getByTestId('receipt')).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByTestId('receipt-hash-unverified')).toBeVisible()
+    await expect(page.getByTestId('receipt-hash-unverified')).toContainText(/sin verificar/i)
+    await expect(page.getByTestId('receipt-tx-link').getByRole('link')).toHaveCount(0)
   })
 })

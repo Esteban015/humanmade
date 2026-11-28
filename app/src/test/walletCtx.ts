@@ -10,6 +10,8 @@ export function mockWallet(over: Partial<WalletCtx> = {}): WalletCtx {
     wrongNetwork: false,
     epoch: 1,
     accountChanged: false,
+    balanceTick: 0,
+    refreshBalance: () => {},
     connect: async () => {},
     disconnect: () => {},
     sign: async () => ({ ok: false, kind: 'wallet_error', message: 'mock' }),

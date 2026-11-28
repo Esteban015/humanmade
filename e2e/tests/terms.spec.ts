@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto'
+import { xdr } from '@stellar/stellar-sdk'
 import { test, expect, TAGS } from '../support/fixtures'
-import { DEMO, TEMPLATE_HASHES, ACCOUNTS } from '../support/env'
+import { decodeInvoke } from '../support/rpc-mock'
+import { DEMO, TEMPLATE_HASHES, ACCOUNTS, RPC_URL } from '../support/env'
 import { ROUTES } from '../support/routes'
 import { installWalletMock } from '../support/wallet-mock'
 
@@ -65,8 +67,25 @@ test.describe('Detalle y terminos', () => {
     await expect(page.getByText(DEMO.termsHash, { exact: true }).first()).toBeVisible() // hash completo visible
   })
 
-  test.fixme('S3-T-07 aviso si work.consent_ai_training_allowed != terms.ai_training_allowed (guia 10.5)', TAGS.mock, async () => {
-    // Requiere get_listing sintetico con consentimiento != terminos y verificacion que pase; se cubre con stubFns en una iteracion posterior.
+  test('S3-T-07 aviso si work.consent_ai_training_allowed != terms.ai_training_allowed (guia 10.5)', TAGS.mock, async ({ page, rpc }) => {
+    // MOCK parcial: get_listing(2) se pide a la RPC REAL y se invierte SOLO el flag de consentimiento de `work` en la respuesta.
+    const sym = (e: any) => e.key.sym?.toString()
+    rpc.stub('simulateTransaction', async (params) => {
+      const d = decodeInvoke(params?.transaction)
+      if (d?.fn !== 'get_listing') return 'passthrough'
+      const res = await fetch(RPC_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'simulateTransaction', params }) })
+      const j = (await res.json()) as { result: { results: { xdr: string }[] } }
+      const v: any = xdr.ScVal.fromXDR(j.result.results[0].xdr, 'base64')
+      const work = v.map.find((e: any) => sym(e) === 'work')
+      const flag = work.val.map.find((e: any) => sym(e) === 'consent_ai_training_allowed')
+      flag.val = xdr.ScVal.scvBool(!flag.val.b)
+      j.result.results[0].xdr = v.toXDR('base64')
+      return j.result
+    })
+    await page.goto(ROUTES.work(DEMO.workId))
+    await expect(page.getByTestId('work-detail')).toContainText(DEMO.title, { timeout: 30_000 })
+    await expect(page.getByTestId('work-detail')).toContainText(/no coincide|difiere|distint/i)
+    await expect(page.getByTestId('terms-ai-scope')).toContainText(/no/i) // el alcance mostrado es el de los terminos
   })
 
   test('S3-T-08 la obra alterada muestra el mismatch de terminos y deshabilita la aceptacion (guia 10.5)', TAGS.real, async ({ page }) => {

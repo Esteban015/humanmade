@@ -4,7 +4,7 @@ import { ROUTES } from '../support/routes'
 import { installWalletMock } from '../support/wallet-mock'
 import { buy, openWork } from '../support/flow'
 
-// Enlaces verificables (US-12; guia 12). Politica: solo https://stellar.expert/explorer/testnet/... (y la pagina de Freighter).
+// Enlaces verificables (US-12; guia 12). Politica: solo https://stellar.expert/explorer/testnet/... (y la pagina de Varial, https://varialwallet.com/).
 
 test.describe('Enlaces externos', () => {
   test('S3-L-01 todo <a> externo apunta a Stellar Expert testnet con target=_blank + rel noopener noreferrer', TAGS.real, async ({ page }) => {

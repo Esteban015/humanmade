@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import { FREIGHTER_URL } from '../lib/explorerUrl'
+import { VARIAL_URL } from '../lib/explorerUrl'
 import { formatXlm } from '../lib/xlm'
 import { useBalance } from '../hooks/useBalance'
 import { useWallet } from '../wallet/walletContext'
@@ -10,7 +10,7 @@ import { Button } from './Button'
 export function WalletBox() {
   const w = useWallet()
   const connected = w.status === 'connected' && w.address !== null
-  const balance = useBalance(w.address, connected && !w.wrongNetwork, w.epoch)
+  const balance = useBalance(w.address, connected && !w.wrongNetwork, w.epoch, w.balanceTick)
   return (
     <div className="wallet" role="group" aria-label={t('wallet.region')}>
       {connected ? (
@@ -58,7 +58,7 @@ export function WalletNotices() {
         <div className="banner banner--info" data-testid="wallet-install-hint" role="status">
           <div className="container">
             <span>{t('wallet.notInstalled')}</span>
-            <a className="link" href={FREIGHTER_URL} target="_blank" rel="noopener noreferrer">
+            <a className="link" href={VARIAL_URL} target="_blank" rel="noopener noreferrer">
               {t('wallet.install')}
               <span className="sr-only"> ({t('common.external')})</span>
             </a>

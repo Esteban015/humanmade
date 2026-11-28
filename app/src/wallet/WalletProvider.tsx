@@ -1,6 +1,7 @@
 // Estado de wallet de la app. No toca la wallet al cargar (SEC 5.3): solo tras el gesto "Conectar".
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { TESTNET_PASSPHRASE } from '../config/network'
+import { isSameAccount } from '../hooks/balanceRefresh'
 import * as adapter from './adapter'
 import type { SignResult } from './adapter'
 import { WalletContext, type WalletCtx, type WalletStatus } from './walletContext'
@@ -10,6 +11,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [address, setAddress] = useState<string | null>(null)
   const [wrongNetwork, setWrongNetwork] = useState(false)
   const [epoch, setEpoch] = useState(0)
+  const [balanceTick, setBalanceTick] = useState(0)
   const [accountChanged, setAccountChanged] = useState(false)
   const addrRef = useRef<string | null>(null)
   const netRef = useRef(false)
@@ -69,6 +71,10 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     setEpoch((n) => n + 1)
   }, [])
 
+  const refreshBalance = useCallback((forAddress?: string) => {
+    if (isSameAccount(forAddress, addrRef.current)) setBalanceTick((n) => n + 1)
+  }, [])
+
   const sign = useCallback(async (xdr: string): Promise<SignResult> => {
     const a = addrRef.current
     if (!a) return { ok: false, kind: 'wallet_error', message: 'not connected' }
@@ -77,8 +83,8 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo<WalletCtx>(
-    () => ({ status, address, wrongNetwork, epoch, accountChanged, connect, disconnect, sign }),
-    [status, address, wrongNetwork, epoch, accountChanged, connect, disconnect, sign],
+    () => ({ status, address, wrongNetwork, epoch, accountChanged, balanceTick, refreshBalance, connect, disconnect, sign }),
+    [status, address, wrongNetwork, epoch, accountChanged, balanceTick, refreshBalance, connect, disconnect, sign],
   )
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>
 }

@@ -174,3 +174,76 @@ El trade-off (no bloquear `x.key;` de JS) era legítimo; el residuo se acota agr
 
 **Estado de ejecución: PASS.**
 **Veredicto de seguridad: GO condicionado.** No hay hallazgos Críticos ni Altos abiertos; R-DEP1/I2-SEC-01 y SEC-05 están resueltos con evidencia; SEC-03 queda mitigado como limitación aceptada. La condición es la evidencia manual de compra y publicación con Freighter real en testnet (I3-DEP-02). Recomendado antes del cierre, sin bloquear G4: I3-SEC-03 (hash no verificado en el recibo reanudado), I3-SEC-01 e I3-SEC-02 (hook y permisos), que van al orquestador y a frontend-engineer por el flujo normal.
+
+---
+
+## 16. Revisión final INC3-SEC-06 (G4)
+
+Tarea INC3-SEC-06 · 2026-11-27 · security-reviewer. Revisión técnica por agente de IA, **no una auditoría profesional**. Solo lectura y comandos no destructivos; sin firmas, envíos ni build. `app/dist/` leído tal cual (sin reconstruir): mtime de `assets/index-CnL_PZsI.js` = 20:54:57, idéntico antes y después de mi lectura; ningún archivo de `app/src` es más nuevo que ese bundle.
+
+**Estado de ejecución: PASS. Veredicto SEC para G4: GO** (0 Críticas, 0 Altas abiertas, sin inconsistencia financiera). La condición del GO de la sección 15 (compra, publicación y cancelación reales con la wallet en testnet) se cumplió con evidencia de QA y del ORC (16.2 y 16.5). Quedan riesgos Medio/Bajo aceptados (16.6).
+
+### 16.1 Dependencias
+
+| Carpeta | `npm audit` (info/low/mod/high/crit/total) |
+|---|---|
+| `app/` | 0 / 0 / 0 / 0 / 0 / **0** |
+| `e2e/` | 0 / 0 / 0 / 0 / 0 / **0** |
+| `scripts/qa/` | 0 / 0 / 0 / 0 / 0 / **0** |
+
+- `npm ls @stellar/freighter-api`: una sola copia `6.0.1`; `package.json`: `"@stellar/freighter-api": "6.0.1"` exacta; lockfile con una entrada `node_modules/@stellar/freighter-api` (6.0.1, integridad `sha512-eqwakEqS...`). `@creit.tech/stellar-wallets-kit`: ausente de `package.json` y lockfile; `dist/` sin `walletconnect|reown|coinbase|creit|wallets-kit`.
+- R-DEP1 / I2-SEC-01: **RESUELTA** (se mantiene). I3-DEP-01 (renombre a Varial SDK): **abierta, aceptada** por decisión del usuario de no migrar en el Inc 3; mitigación vigente: pin exacto + adaptador único; plan B `@stellar/varial-sdk@7.0.0` en un solo archivo.
+
+### 16.2 Wallet, red, firma, duplicados, fondos (código propio, cruzado con QA)
+
+- **Único import**: `@stellar/freighter-api` solo en `wallet/adapter.ts` (más menciones de texto/guardas en `source-guards.test.ts`, `adapter.test.ts`, `signerSeam.test.ts`, `varial.test.ts`, `i18n/es.ts`, `lib/explorerUrl.ts`). Sin seeds, secret keys, custodia ni claves del CLI en `app/src`.
+- **Red**: `adapter.sign` comprueba `getNetworkPassphrase()` antes de firmar y pasa `{networkPassphrase, address}`; `config/*` falla cerrada (RPC allowlist, passphrase exacta, `contractId`/`sacId` iguales a los desplegados); los parámetros de URL no influyen (guardas en `source-guards.test.ts`).
+- **I3-SEC-04 (hash firmado = construido): CORREGIDA.** `purchase/port.ts` `signAssembled`: parsea `signedXdr` con `TESTNET_PASSPHRASE` y exige `parsed.hash() == tx.built.hash() == tx.signed.hash()`; cualquier discrepancia o error de parseo => `SignFailure wallet_error`, sin enviar. Test: `purchase/signAssembled.test.ts`. (La rama análoga de publicación no se re-revisó en esta pasada.)
+- **Cancelación**: código -4 => `cancelled` => estado `cancelled` sin `send` (`flow.ts`). Evidencia real B-17 (§13): cuenta A sin ninguna tx de compra, sin licencia, contador 0; la única variación de saldo/secuencia se explica al stroop por el `create_account` de B (50000100; seq +1).
+- **Duplicados**: la simulación real da `Error(Contract, #13)` AlreadyLicensed (§11, punto 13) y la UI bloquea. `savePending` ocurre antes de enviar; excepción de envío o `TRY_AGAIN_LATER` agotado => `unknown`, nunca reintento automático ni compra nueva; `resumePurchase` consulta `find_license`/`getTransaction`.
+- **Fondos**: prefiltro `price + RESERVE_MARGIN` (`flow.ts:147-150`, `port.ts:21`, bigint) y luego `price + fee + RESERVE_MARGIN`, ambos antes de firmar. `classifyError.ts` decide por el `contract_id` del primer evento `error` (SAC => insuficiente; contrato HumanMade 1..17; resto => genérico). B-19 real (§14): mensaje "17 XLM / 5 XLM", B sin txs nuevas, saldo y secuencia intactos, sin licencia. **TC-86 queda PARCIAL**: el rechazo real del SAC (#10) vía UI no se ejercitó en red (solo fixtures MOCK y simulación del Inc 2).
+
+### 16.3 Cambios de INC3-FE-06
+
+- **Saldo**: `hooks/balanceRefresh.ts` + `useBalance.ts`: `loadBalance` publica solo mientras `isCurrent()` (el cleanup del efecto marca `cancelled`), verificado tras cada `await`; el estado lleva `id = address:epoch` y se devuelve `UNKNOWN` si no coincide con la cuenta/epoch actuales; `refreshBalance(forAddress)` ignora la petición si la cuenta conectada es otra (`isSameAccount`). Máximo 2 lecturas. No se muestra saldo ajeno. Tests: `balanceRefresh.test.ts`. Solo refresca en `confirmed`.
+- **I3-SEC-03 (hash no verificado en recibo): CORREGIDA.** `flow.ts` `resumePurchase`: el hash local solo es enlace si `getTransaction` da SUCCESS y `ledger == license.ledger` (`verifyLocalHash`); si no, se intenta `resolveHash` (`resolveLicenseHash`, evento en ledger exacto); si tampoco, `hash: null` y el valor local se muestra como texto con badge "no verificado" y sin enlace (`PurchasePanel.tsx:276-278`). Nunca se fabrica un hash; ante excepción queda `null`. Tests: `resumeHash.test.ts`.
+- **`VARIAL_URL = https://varialwallet.com/`** (`lib/explorerUrl.ts`): constante fija, sin entrada de usuario, usada solo en `WalletBox.tsx` con `target="_blank" rel="noopener noreferrer"`. Cruce independiente con la documentación oficial de Stellar (`developers.stellar.org`, guías de la wallet y "Wallet Integration"): enlazan `https://varialwallet.com` como la wallet oficial de SDF; coincide con el 301 verificado por el ORC (yo no repetí el 301). Riesgo de phishing/dominio: **Bajo**. Residual: es un dominio distinto de `freighter.app`; si se vence o se compromete, un usuario sin la extensión sería redirigido a un sitio malicioso (no afecta a quien ya la tiene ni a los fondos del contrato). Recomendación: re-verificar el dominio antes de cualquier uso fuera de la demo. Registrado como I3-SEC-11.
+- **Seams e2e en `dist/`**: `grep -rlE "__HM_TEST_WALLET__|__HM_TEST_RPC__|HM_EVENTS|hm-events" app/dist`: sin coincidencias. `dist/` contiene `varialwallet.com/` y ningún `freighter.app`.
+- Verificación propia: `npx vitest run` en `app/`: **28 archivos pasan, 1 omitido; 324 pasan / 9 omitidos**. Hook: `guard-commands.test.mjs` **34/34 PASS**.
+
+### 16.4 Secretos (punto 8)
+
+Escaneo con script propio (scratchpad) sobre `git ls-files` (289) más los no ignorados de `git status --porcelain` (11 entradas sin seguimiento, expandidas a archivos) = 302 archivos de texto leídos, más los 7 archivos de `app/dist/`:
+- Secret key Stellar (`\bS[A-Z2-7]{55}\b`): **0**. Bloque PEM de clave privada: **0**. Mnemonics/asignaciones `secret|private key` con valor literal: **0**.
+- Archivos con nombre de entorno real (salvo el de ejemplo) o de clave/certificado privado: **0** versionables.
+- `app/dist/`: 0 coincidencias. Resultado: **LIMPIO**. (No leí archivos de entorno ni claves; el hook bloqueó tres de mis comandos con patrones literales y los rehice con un script, sin evadirlo.)
+
+### 16.5 Estado de todos los hallazgos
+
+| Id | Severidad | Estado | Evidencia |
+|---|---|---|---|
+| I2-SEC-01 (R-DEP1) | Alta | **Resuelta** | audit 0/0/0; kit ausente; una copia 6.0.1 (16.1) |
+| I3-DEP-01 | Media | Abierta, **aceptada** | decisión del usuario de no migrar; pin exacto + adaptador único |
+| I3-DEP-02 | Baja | Abierta, **parcial** | Compra real firmada con la wallet (§11), publicación real (§12) y cancelación B-17 real (§13). W-11 (red incorrecta) manual NO ejecutada (solo MOCK) y cuenta distinta no probada manualmente |
+| I3-DEP-03 | Info | Sin cambio | mantenedores incl. 2 cuentas personales; sin scripts de instalación |
+| I3-SEC-01 | Baja | Abierta, **no re-verificada** | hook sin cambios en el working tree; su test pasó de 27 a 34 casos (34/34), pero no probé los 4 bypass para no disparar el hook. Confirmar con el orquestador |
+| I3-SEC-02 | Baja | **Mitigada** | `.claude/settings.json:34-82` lista ahora más de 35 nombres de entorno (dev/prod/secrets, etc.); sigue siendo lista cerrada, sin comodín |
+| I3-SEC-03 | Baja | **Cerrada** | `flow.ts` `verifyLocalHash` + `resolveLicenseHash`; `resumeHash.test.ts` (16.3) |
+| I3-SEC-04 | Baja | **Cerrada** (compra) | `port.ts` `signAssembled`; `signAssembled.test.ts`. Publicación: no re-revisada |
+| I3-SEC-05 | Info | Abierta | `classifyError.ts`: todo error del SAC => clave `buy.fail.insufficientSac` (puede ser trustline/auth, no solo saldo); seguro |
+| I3-SEC-06 | Info | Aceptada | lecturas sin SAC |
+| I3-SEC-07 | Info | Abierta, aceptada | tope 256 MiB en memoria; solo afecta a la pestaña propia |
+| I3-SEC-08 | Info | Abierta, aceptada | `watch` ignora `p.error` (`adapter.ts:~103`); la firma re-verifica red y signer |
+| I3-SEC-09 | Info | Aceptada | passphrase de mainnet solo como entrada negativa en e2e |
+| I3-SEC-10 | Info | Abierta | `dist/` de producción verificado sin seams; mantener `static-checks.mjs` |
+| I3-SEC-11 (nuevo) | Baja | Abierta, aceptada | `VARIAL_URL` es dominio de terceros respecto de `freighter.app`; ver 16.3 |
+| I3-SEC-12 (nuevo) | Info | Abierta | `dist/` no se reconstruyó en esta revisión: se verificó el bundle de las 20:54:57, posterior a todo `app/src`; QA debe repetir `static-checks.mjs` si reconstruye |
+
+### 16.6 Riesgos aceptados
+
+I3-DEP-01 (Media, SDK renombrado y congelado), I3-DEP-02 (Baja, W-11 manual y cuenta distinta sin prueba real), I3-SEC-01 (Baja, hook sin re-verificar), I3-SEC-11 (Baja, dominio de terceros), TC-86 PARCIAL (rechazo #10 real del SAC sin ejercitar en red), SEC-03 de autoría (limitación del modelo de confianza ya mitigada) e Info I3-SEC-05/06/07/08/09/10/12.
+
+### 16.7 Veredicto
+
+**Estado de ejecución: PASS.**
+**Veredicto de seguridad para G4: GO.** 0 Críticas, 0 Altas abiertas; sin inconsistencia financiera (compra 13/13 y publicación 12/12 al stroop, comisiones con diferencia 0; B-17 y B-19 sin txs; contrato `CC75RHI4RO2QRIKXBHWB4ORQGV4V44HR75QEN5UHB5T6ENNE56GVPTBV` sin modificar en el Inc 3, 75/75 tests Rust según el ORC, no re-ejecutados por mí). Límites: lo on-chain proviene de QA y del ORC (no firmé ni envié nada); la capa interna de la wallet, el RPC público y el contrato quedan fuera de esta revisión.

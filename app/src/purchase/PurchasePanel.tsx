@@ -1,8 +1,9 @@
 // Panel de compra de /obra/:workId. Pasos: 1 revision (terminos verificados) -> 2 aceptacion explicita ->
 // 3 fondos -> 4 simulacion/firma/envio/polling -> 5 recibo real. Antidoble envio y re-entrada seguros.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Listing } from '../contract'
+import type { License, Listing } from '../contract'
 import { Badge } from '../components/Badge'
+import { hashDepsForApp, resolveLicenseHash } from '../data/txHash'
 import { Button, ButtonLink } from '../components/Button'
 import { ExplorerLink } from '../components/ExplorerLink'
 import { t, type TextKey } from '../i18n'
@@ -10,6 +11,7 @@ import { bytesToHex, formatUnixSeconds } from '../lib/hex'
 import { formatXlm } from '../lib/xlm'
 import { paths } from '../router/routes'
 import type { TermsVerification } from '../terms/registry'
+import { refreshOnConfirmed } from '../hooks/balanceRefresh'
 import { E2E } from '../wallet/testSeam'
 import { useWallet } from '../wallet/walletContext'
 import { uiStateOf } from './uiState'
@@ -70,7 +72,13 @@ function PurchaseInner({ workId, listing, verify }: PanelProps) {
     [buyer, workId, terms],
   )
   const deps = useMemo(
-    () => ({ port: getPurchasePort(), sign: w.sign, store, isCurrent: () => alive.current }),
+    () => ({
+      port: getPurchasePort(),
+      sign: w.sign,
+      store,
+      isCurrent: () => alive.current,
+      resolveHash: (license: License) => resolveLicenseHash(license, hashDepsForApp(store)),
+    }),
     [w.sign, store],
   )
 
@@ -112,10 +120,15 @@ function PurchaseInner({ workId, listing, verify }: PanelProps) {
     if (!canBuy || !args || started.current) return
     started.current = true // deshabilita desde el primer clic (antes de cualquier await)
     setState({ s: 'simulating' })
+    const emit = refreshOnConfirmed<PurchaseState>(
+      (s) => {
+        setState(s)
+        if (s.s !== 'simulating' && s.s !== 'awaiting_signature' && s.s !== 'submitting' && s.s !== 'pending') started.current = false
+      },
+      () => w.refreshBalance(args.buyer), // BUG-UI-01: saldo del encabezado tras SUCCESS (solo si la cuenta sigue siendo la misma)
+    )
     void runPurchase(args, deps, (s) => {
-      if (!alive.current) return
-      setState(s)
-      if (s.s !== 'simulating' && s.s !== 'awaiting_signature' && s.s !== 'submitting' && s.s !== 'pending') started.current = false
+      if (alive.current) emit(s)
     }).catch(() => {
       if (alive.current) setState({ s: 'failed', kind: 'sim_rpc', msg: 'buy.fail.generic' })
       started.current = false
@@ -125,10 +138,15 @@ function PurchaseInner({ workId, listing, verify }: PanelProps) {
   const checkStatus = () => {
     if (!args) return
     setState({ s: 'checking' })
+    const emit = refreshOnConfirmed<PurchaseState>(
+      (s) => {
+        if (s.s === 'confirmed') setFromResume(true)
+        setState(s)
+      },
+      () => w.refreshBalance(args.buyer),
+    )
     void resumePurchase(args, deps, (s) => {
-      if (!alive.current) return
-      if (s.s === 'confirmed') setFromResume(true)
-      setState(s)
+      if (alive.current) emit(s)
     })
   }
 

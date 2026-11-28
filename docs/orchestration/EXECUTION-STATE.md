@@ -2,7 +2,7 @@
 
 - **Producto:** HumanMade: consentimiento, licenciamiento y compensación para creadores humanos frente a la IA (Stellar/Soroban)
 - **Hackathon:** Sin Coordenadas 2026 (la página oficial se titula "Hackathon FLAT 2026 · BAF × Stellar"). Deadline sáb 2026-11-28 23:59 (hora de Argentina), entrega en Apex
-- **Incremento actual:** **3, Marketplace & Purchase (en curso, autorizado por el usuario 2026-11-27)**. Inc 2 completado (G3 = GO, checkpoint `cce7c0f`)
+- **Incremento actual:** **3, Marketplace & Purchase: COMPLETADO (G4 = GO, 2026-11-27)**. El Inc 4 (Branding + UX/UI + Security + Release) NO está iniciado y requiere autorización explícita del usuario
 
 ## Inc 3: registro
 | Task | Agente | Estado | Resumen |
@@ -20,8 +20,99 @@
 | INC3-QA-02 | qa-sdet | PASS (ejecución 1; sin veredicto) | Playwright (Chrome del sistema): 149 tests, 74 pasan, 49 fallan, 26 fixme; los fallos incluyen defectos de test ya corregidos (reejecución parcial desktop: 31/37). Pasan sobre MOCK: compra 21/21 (incluye #10 SAC vs HM por emisor, #11/#12, ya licenciada, doble clic `signCount===1`), pendiente 5, wallet 8, landing 9. **REAL-AUTO:** (a) `balance` del buyer = 99 897 346 164 OK; para una cuenta inexistente **falla** con #6 (hipótesis refutada → DEF-BAL-1); (b) simulación real de `purchase` de la obra 2 OK, fee 2 764 973, licencia predicha 3; (c) `getTransaction` FAILED devuelve `xdr.DiagnosticEvent[]` legible por el mapper. static-checks 10/10 (R-DEP1), hashes de términos 3/3. **Defectos de app:** DEF-A11Y-1 (Alta, axe `label-content-name-mismatch` en todas las rutas), DEF-ERR-1 (Media, #1 en `/obra/<u64 inexistente>`; posiblemente cubierto por FE-03b), DEF-BAL-1 (Media), DEF-LINK-1 (Baja, hash en mayúsculas enlazado), DEF-RT-1 (`/panel/creador` sin h1, a confirmar), A-08 (foco de `terms-accept`, a confirmar) |
 | INC3-SEC-02 | security-reviewer | PASS · **GO condicionado** | `INC3-SECURITY-REVIEW.md`: 0 Críticas, 0 Altas. **R-DEP1/I2-SEC-01 RESUELTA** (C1..C4 y C8 con evidencia propia: kit ausente, freighter 6.0.1 exacta, `npm audit` 0 en app/e2e/scripts-qa, `dist/` limpio; C5..C7 en código y tests). **SEC-05 RESUELTO** (enlaces solo a stellar.expert testnet validados, `noopener noreferrer`, `terms_uri` no clicable, sin `innerHTML`/`eval`). **SEC-03 MITIGADO** (avisos de autoría declarada en 5 vistas). Media: I3-DEP-01 (renombre a varial-sdk, aceptada). Bajas: I3-DEP-02 (prueba manual de Freighter), I3-SEC-01 (el hook dejó pasar sed/awk/grep/readFileSync sobre claves), I3-SEC-02 (denegaciones de `.env` demasiado específicas), I3-SEC-03 (hash local mostrado sin verificar al reanudar), I3-SEC-04 (sin comparar el XDR firmado con el simulado). Condición: compra y publicación reales con Freighter |
 | Hardening (I3-SEC-01/02) | orchestrator | PASS | Hook: lista de verbos ampliada (sed, awk, grep, rg, findstr, select-string, strings, dd, gpg, certutil, tar, etc.) y nueva regla sobre la línea cruda para nombres de clave entre comillas (`readFileSync('id.key')`), sin reintroducir el falso positivo de `x.key` (los intérpretes no están en la lista de verbos). Settings: +27 denegaciones de `Read` (`.env.dev/prod/secret(s)/private/keys/vault/backup/bak/old/...`, `*.p12`, `*.pfx`). Batería del hook **34/34 PASS** (+6 bypass de SEC bloqueados, +1 sin regresión) |
-| INC3-FE-04 | frontend-engineer | en curso | **Ronda 1 de corrección**: DEF-A11Y-1, DEF-ERR-1, DEF-BAL-1, DEF-LINK-1, DEF-RT-1, A-08, I3-SEC-03, I3-SEC-04, campo `signerAddress` del seam (W-07) |
+| INC3-FE-04 | frontend-engineer | PASS (verificado por ORC) | **Ronda 1**: DEF-A11Y-1 (nodo `.brand` con `aria-label` "HumanMade: Inicio" ≠ texto visible "H HumanMade"; se quitó; axe 0 violaciones en 7 rutas), DEF-ERR-1 (ya resuelto por FE-03b; real: `code 1 WorkNotFound`), DEF-BAL-1 (`AccountMissingError` confirmado con `getAccount` → guía de Friendbot), DEF-LINK-1 (sin normalizar a minúsculas), DEF-RT-1 (un h1 por vista), A-08 (`:focus-visible` en checkbox y radio; sin verificar en navegador), I3-SEC-03 (hash local enlazado solo si `getTransaction` SUCCESS y ledger = el de la licencia; si no, "sin verificar"), I3-SEC-04 (hash del XDR firmado = hash de la tx simulada, fail-closed), W-07 (`signerAddress` en el seam). ORC: tsc OK, Vitest 302 pasan / 9 omitidos, build OK, `dist/` sin seams, lint 0 warnings propios |
+| Checkpoint intermedio | orchestrator | PASS | `a888f1e` chore: checkpoint HumanMade marketplace before manual testnet validation (172 archivos; escaneo de secretos: patrones 0, S-strkey 0; sin push). G4 todavía no evaluado |
+| INC3-QA-03 | qa-sdet | PASS · **GO condicionado** | Playwright completo (3 viewports): **156 tests: 150 pasan, 4 fallan, 2 omitidos** (seam; aparte 2/2 con `E2E_TARGET=preview`); 0 `fixme`. Fallos: 3 por DEF-RESP-1 (Media, nav a 360 px con `right=419.6`) y 1 de test (PN-03 usaba una cuenta que ya tiene la licencia 2; corregido y pasa). Ronda 1 revalidada: todos cerrados (I3-SEC-04 solo por test unitario). tsc OK, Vitest 302/9, lint 0 propios, build OK, real 9/9, static-checks 10/10, hashes 3/3. TC-86/87 PARCIAL, TC-124 PENDIENTE. Tester externo: NO realizado. Condiciones: compra real con Freighter, conciliación PASS y publicación real. Llegó al límite de 40 turnos y entregó tras reanudarse |
+| INC3-FE-05 | frontend-engineer | PASS (verificado por ORC) | **Ronda 2**: DEF-RESP-1 cerrado. Causa: `.nav` con `overflow-x:auto` y `ul` en `nowrap`; corrección en `app/src/index.css:45-46` (wrap). Agente: responsive, a11y y landing 45/45 en los 3 viewports; Vitest 302/9. ORC: responsive mobile-360 4/4 |
+| Validación manual con Freighter | usuario | **pendiente** | Compra real de la obra 2 y publicación real desde la UI; el ORC concilia con `scripts/qa/reconcile-purchase.mjs`. El usuario usa Varial Wallet (antes Freighter) en testnet. Comprador: `GDHXX235Z2MFNYQJ7ALZNFS4JQPCXZWIJBVXZWUBMAKUFPCAR7ENDG3V` |
+| Snapshot previo a la compra | orchestrator | PASS | Ledger 5957934. Cuenta del comprador verificada en testnet. Comprador 100000000000 stroops (10000 XLM); creador 100294270524 stroops; obra 2 v1 a 100000000 stroops (10 XLM); `work_license_count` 0; `find_license(2, comprador, 1)` = null. Archivo: `docs/orchestration/inc3-manual/before-purchase.json`. Usuario autorizado para iniciar las pruebas manuales |
+| Preparación ORC (2026-11-27 20:43 UTC, ledger 5957713) | orchestrator | PASS parcial | Obra 2: activa, `current_version` 1, precio 100000000 stroops (10 XLM), terms_hash `1cc70ae5…0791`, ai=false, `work_license_count` 0. Creador `GBI56T…SXUM`: 100294270524 stroops (10029.4270524 XLM). Pendiente con la dirección del usuario: verificar la cuenta, su saldo y `find_license`, y el `snapshot` formal |
+| Compra manual real (usuario, Varial) | usuario | PASS | Obra 2 v1, licencia 3, tx `6039b79b18567a749dbe7568782d8078ea0f9b260244a03bc14f0889ce561937`, ledger 5958001 (2026-11-27 21:07 UTC). https://stellar.expert/explorer/testnet/tx/6039b79b18567a749dbe7568782d8078ea0f9b260244a03bc14f0889ce561937. NOT RUN: firma rechazada (B-17) y red incorrecta (W-11) |
+| INC3-QA-05 | qa-sdet | PASS (re-ejecutado por ORC: `reconcile` PASS) | Conciliación al stroop, 13/13 PASS: fee_charged 2751371; comprador −102751371; creador +100000000; eventos `license_purchased` y SAC `transfer`; duplicado simulado → #13 AlreadyLicensed; dueño → #9 SelfPurchase; sin txs intermedias. Hallazgos: BUG-UI-01 (Media, saldo del encabezado no se refresca tras la compra: `useBalance.ts` solo depende de `epoch`), BUG-UI-02 (Baja, el recibo de re-entrada no usa `resolveLicenseHash`), UX-01..05 (Baja o decisión de producto). Ninguno modifica la obra 2. Estrategia para B-17 y W-11: obra 1 con la cuenta del comprador (informe §11.7). TC-86 y TC-87 PARCIAL, TC-124 NOT RUN. Detalle en `docs/qa/INC3-TEST-REPORT.md` §11 |
+| Publicación manual | usuario | PASS (informado por el usuario; verificación on-chain en INC3-QA-06) | Obra 3 "Colores de la Quebrada", 150000000 stroops, v1, IA permitida. Txs: registro `5f1e92b7…1630`, consentimiento `7f942abd…832e`, términos `c3934c60…5a4b`. terms_hash `9cf50f3d…05d6`. Hallazgos UX-06..UX-11; BUG-UI-03 descartado por el usuario |
+| INC3-QA-06 | qa-sdet | PASS | Obra 3: 12/12 PASS. Txs SUCCESS en los ledgers 5959671, 5959683 y 5959706; titular el usuario; content_hash `e7010ed6…2b41fa`; IA permitida; 150000000; v1; terms_hash reconstruido desde la plantilla `1779cca2…` igual al on-chain; eventos `work_registered`, `consent_declared` y `terms_published`. Fees 2657287 + 21753 + 877162 = 3556202, diferencia 0 (saldo 99893692427, igual al snapshot del ORC del ledger 5959722). Informe §12 y matriz §K. Pendientes: B-17, W-11, B-19 y S3-PN-05 |
+| Snapshot de las cuentas A/B (ledger 5959795, 23:37 UTC) | orchestrator | parcial | A `GA5J4M…UE5Z`: existe, 100000000000. **B `GAEFL5…AO6D`: NO existe en testnet** (RPC sin cuenta; Horizon 404). La principal subió a 199893692427 por un pago de Friendbot de 10000 XLM (tx `275a2e7e…50a4`, 23:33:19Z); no hubo salida de 5 XLM. Obra 2: v1, 100000000, count 1. Obra 3: v1, 150000000, count 0. `find_license` de A y B null en ambas. Archivo: `docs/orchestration/inc3-manual/before-negative-AB.json`. B-17 y W-11 habilitados; B-19 espera que la cuenta B exista |
+| INC3-QA-07 | qa-sdet | PASS (tx de creación de B verificada por el ORC) | **B-17 PASS** (funcional informado por el usuario y verificado on-chain): `find_license(3,A,1)` null, count de la obra 3 en 0 y ninguna `invoke_host_function` de A. La cuenta B se creó **desde A, no desde la principal**: `create_account` `162b088c…523c`, 5 XLM, fee 100, ledger 5959860. A = 99949999900 (−50000100, cierra al stroop); la principal no cambió. B: 50000000 stroops, mínimo 10000000, disponible 40000000. Foto de B-19: `docs/qa/evidence/inc3-b19-before.json` (ledger 5959880). Predicción de B-19: el prefiltro local (`price + RESERVE_MARGIN` = 120000000 contra el saldo total) corta sin firma; no ejercita el SAC #10 en red (TC-86 sigue PARCIAL). **W-11**: PASS automatizado (MOCK); el manual queda PENDIENTE/BLOCKED según si Varial ofrece Futurenet o una red personalizada. Informe §13 y matriz §L |
+| INC3-QA-08 | qa-sdet | PASS | **B-19 PASS** (manual + on-chain), hecho sobre la obra 3 en lugar de la 2 (equivalente: el prefiltro es `price + RESERVE_MARGIN` contra el saldo total; 150000000 + 20000000 = 17 XLM). B conserva 50000000 y la misma secuencia; sin licencias; contadores de las obras 2 y 3 sin cambios. **TC-86 PARCIAL** (bloqueo preventivo cubierto; rechazo real del SAC #10 vía UI no cubierto). **W-11**: automatizado PASS (MOCK), manual NO EJECUTADO. Informe §14 y matriz §M |
+| Casos manuales no ejecutados (por decisión del usuario: no ampliar la batería) | orchestrator | NOT RUN, documentado | W-11 manual, W-12 (cambio de cuenta con la app abierta), W-13 (wallet bloqueada) y PN-05 (compra de una obra recién publicada por otra cuenta). Cobertura automatizada (MOCK) en E2E y Vitest. No son validaciones obligatorias de G4 según `QUALITY-GATES.md` |
+| INC3-FE-06 | frontend-engineer | PASS (verificar en QA-09) | **BUG-UI-01**: `refreshBalance(forAddress)` y `balanceTick` en el contexto del wallet; `hooks/balanceRefresh.ts` (refresco solo en `confirmed`, protegido por cuenta, 1 reintento a 2500 ms, descarta respuestas obsoletas); cableado en compra y en los 3 pasos de publicación. **BUG-UI-02**: `resumePurchase` con `resolveHash` (`resolveLicenseHash`); muestra el hash solo si está verificado. **Varial**: textos de `i18n/es.ts` y `VARIAL_URL = https://varialwallet.com/` (ORC: `freighter.app` responde 301 hacia esa URL); SDK 6.0.1 sin cambios. +21 tests; agente: Vitest 324/9, tsc OK, lint 0 errores, build OK |
+| Regresión Rust | orchestrator | PASS | `cargo clean` + `cargo test --workspace`: 75/75 |
+| INC3-SEC-06 | security-reviewer | PASS, **SEC GO** | 0 Críticas/Altas; npm audit 0 en `app`, `e2e` y `scripts/qa`; freighter-api 6.0.1 única copia; kit ausente; R-DEP1 resuelta; I3-SEC-03 e I3-SEC-04 cerradas (ORC: la publicación también usa `signAssembled`, `publish/port.ts:112`); escaneo de secretos limpio (302 archivos + `dist/`). Riesgos aceptados: I3-DEP-01 (Media), I3-DEP-02, I3-SEC-01, I3-SEC-11 (Bajas), TC-86 PARCIAL. `docs/security/INC3-SECURITY-REVIEW.md` §16 |
+| INC3-QA-09 | qa-sdet | PASS, **QA GO** (con limitaciones aceptadas) | Vitest 324/9; tsc OK; lint 0 errores; build OK; static-checks 10/10; hashes de términos 3/3; Playwright 160: 158 pasan, 2 omitidos (solo preview), 0 fallidos, 0 flaky; S3-S-01/02 contra el build de producción 2/2 PASS. BUG-UI-01 (Vitest + E2E S3-B-01b y S3-R-02b, MOCK) y BUG-UI-02 (Vitest + E2E S3-B-09b, MOCK) cerrados; sin reverificación manual en Varial. Specs actualizados a Varial. Informe §15 y matriz §N |
+| **Gate G4** | orchestrator | **GO** | Ver "Gate G4: Marketplace & Purchase" |
+| Decisión del usuario sobre bugs | usuario | registrada | BUG-UI-01 se corrige antes de G4; BUG-UI-02, antes del release. Ambos **después** de terminar las pruebas manuales |
+| Snapshot de la obra 1 (ledger 5959722) | orchestrator | registrado | Principal 99893692427, creador 100394270524, obra 1 v2 a 200000000, count 2, find_license null. **La obra 1 no sirve para B-17**: su terms_hash v2 es `abab…` (sintético) → `buy.blocked.mismatch` antes de la firma. Estrategia corregida: B-17 y W-11 con la cuenta independiente A (Friendbot) sobre la obra 3; B-19 con la cuenta B (5 XLM fondeados desde la principal) sobre la obra 2. Archivo: `docs/orchestration/inc3-manual/before-negative-work1.json` |
+| INC3-QA-04 | qa-sdet | PASS | Regresión completa de Playwright posterior a FE-05 (`npx playwright test --retries=1`): 156 tests, 154 aprobados, 0 fallidos, 2 omitidos por diseño (seam S3-S-01/02, requieren `E2E_TARGET=preview`), 0 flaky. DEF-RESP-1 y PN-03 verificados. Detalle en `docs/qa/INC3-TEST-REPORT.md` §10. Sin cambios en `app/` ni en `e2e/` |
+| UX-VARIAL-01 (mejora pendiente, Inc 4+) | frontend-engineer | **pendiente** (no iniciada) | Actualizar las referencias visibles de "Freighter" a "Varial (anteriormente Freighter)": textos de la UI, `i18n/es.ts` y docs de usuario. **No migrar el SDK** `@stellar/freighter-api@6.0.1` mientras funcione (I3-DEP-01). No tocar el frontend durante la validación manual |
 | INC3-QA-01 | qa-sdet | PASS (preparación; sin veredicto) | `INC3-TEST-PLAN.md`: 110 escenarios (70 [MOCK], 28 [REAL-AUTO], 12 [MANUAL-FREIGHTER]) con guion manual para el usuario (la red incorrecta se prueba con Futurenet, nunca mainnet). `e2e/`: Playwright 1.65.1 con Chrome del sistema (sin descargar navegadores), 15 specs y 136 tests listados (33 implementados, 65 `fixme` a la espera de FE), fixtures de simulación reales. `scripts/qa/`: conciliación de compra (snapshot/reconcile, validada contra la compra del Inc 2: fee 2 653 836), lectura de licencias, hashes de términos y checks estáticos de R-DEP1 (hoy FAIL, esperado). Audit `e2e/` y `scripts/qa/`: 0 vulnerabilidades. Llegó al límite de 40 turnos y entregó tras reanudarse. TC-86/87 PARCIAL, TC-124 NOT RUN |
+
+## Gate G4: Marketplace & Purchase
+**Veredicto: GO** (ORC, 2026-11-27), con QA GO y SEC GO. Revisión por agentes de IA, no una auditoría profesional.
+
+| Criterio (QUALITY-GATES) | Evidencia | Tipo |
+|---|---|---|
+| UI con wallet en testnet | Varial: conexión, red, saldo y firma (usuario) | manual |
+| Lectura real del contrato | Lecturas reales 9/9; get_listing y get_license en la UI | automatizada real + manual |
+| Mock rotulado | Seams solo en modo e2e, ausentes de `dist/`; S3-S-01/02 en producción PASS | automatizada |
+| Accesibilidad básica | axe E2E en los 3 viewports | automatizada |
+| Compra E2E en testnet | Licencia 3, tx `6039b79b…1937`, conciliación 13/13 | manual + on-chain |
+| Montos al stroop | Comprador −102751371 (precio + fee 2751371); creador +100000000; publicación: fees 3556202, diferencia 0 | on-chain |
+| Fondos insuficientes | B-19: prefiltro antes de firmar, sin tx; SAC #10 en Rust y Vitest | manual + on-chain + automatizada (TC-86 PARCIAL) |
+| Firma rechazada | B-17: Cancel en Varial, sin tx | manual + on-chain |
+| Versión o precio cambiados | E2E + Rust + negativos de G3 | automatizada + on-chain (G3) |
+| Compra duplicada | Simulación on-chain #13 AlreadyLicensed; Rust; "Ya tienes esta licencia" | on-chain + manual |
+| Publicación real | Obra 3, 12/12 | manual + on-chain |
+| Regresión | Rust 75/75 (limpio), Vitest 324/9, Playwright 158/160 (2 omitidos por diseño) | automatizada |
+
+**Limitaciones aceptadas (no se convierten en PASS):**
+- TC-86 PARCIAL: no hay un rechazo real del SAC en red vía UI.
+- W-11 manual NO EJECUTADA: Futurenet no disponible; solo MOCK.
+- W-12, W-13 y PN-05 NOT RUN, por decisión del usuario de no ampliar la batería.
+- Sin tester externo.
+- BUG-UI-01 y BUG-UI-02 sin reverificación manual en Varial.
+- Sin captura de la ventana de Varial.
+- TC-87 PARCIAL y TC-124 NOT RUN.
+
+**Riesgos abiertos:**
+- I3-DEP-01 (Media): renombre del SDK a Varial; no se migra.
+- I3-DEP-02, I3-SEC-01 e I3-SEC-11 (Bajas).
+
+## Backlog del Inc 4: Branding + UX/UI + Security + Release (NO iniciado)
+**Restricción:** no modificar los términos históricos ni sus hashes (obras 1, 2 y 3). UX-01 y UX-02 se resuelven con obras nuevas.
+
+**Prioridad 1: demo**
+- Imágenes estáticas vinculadas a publicaciones reales, en el marketplace y en el detalle de obra.
+- Tarjetas comerciales.
+- Mejor presentación de precios y condiciones.
+- Obra de demostración en español (UX-01, UX-02).
+- Decisión sobre la obra demo con IA (UX-05).
+
+**Branding**
+- Logotipo definitivo.
+- Identidad visual profesional.
+- Rediseño de la landing.
+- Header de una sola fila en escritorio.
+
+**UX/UI**
+- UX-03: el checkbox sigue visible después de adquirir la licencia.
+- UX-04: exceso de información técnica.
+- UX-06: personalización de condiciones.
+- UX-07: vista previa del archivo seleccionado.
+- UX-08: declaración de contenido generado o asistido por IA.
+- UX-09: términos legibles en lugar de Markdown crudo.
+- UX-10: JSON canónico y detalles técnicos desplegables.
+- UX-11: avisar que los términos aparecen tras un precio válido.
+- Mejora del flujo de adquisición.
+- Accesibilidad y responsive.
+
+**Security y Release**
+- I3-DEP-01: evaluar la migración al SDK de Varial.
+- TC-86: rechazo real del SAC.
+- W-11, W-12, W-13 y PN-05 manuales.
+- Tester externo.
+- G5 y G6, con despliegue público solo con autorización.
+
+**Nota:** el usuario mencionó UX-01 a UX-21, pero solo están registrados UX-01..UX-11. Los ítems de branding y diseño de arriba se numerarán como UX-12+ al iniciar el Inc 4.
 
 ## Inc 2: registro
 | Task | Agente | Estado | Resumen |
@@ -64,10 +155,6 @@
 - Arrastrados: SEC-03, SEC-05, I1-QA-05/09/10, `cargo audit` no instalado, falso positivo de `.env.example`.
 - **Último gate:** **G3 = GO** (QA GO, SEC GO en alcance G3, verificación ORC). G2 = GO
 
-## Próximas tareas: Inc 3 Marketplace & Purchase (NO iniciado, requiere autorización)
-1. **Antes de integrar la wallet:** decisión R-DEP1 (Wallets Kit vs `@stellar/freighter-api`), del usuario con SEC.
-2. FE: consumir `app/src/contract/` siguiendo `docs/architecture/INC3-INTEGRATION-GUIDE.md`; demo sobre la **obra 2**.
-3. QA: escenarios E2E/financieros + TC-86/87/124; QA ∥ SEC para la validación financiera de G4.
 
 ## Inc 1: registro
 | Task | Agente | Estado | Resumen |
