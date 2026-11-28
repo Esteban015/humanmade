@@ -441,3 +441,11 @@ Ronda 4 (INC4A-QA-06, 2026-11-28): D-4A-08 corregido por FE (`Layout.tsx:32`, fu
 ### Actualización INC4B-QA-01 (2026-11-28)
 
 Catálogo comercial (obra 3 primero, evidencia técnica plegada, aviso IA único): S4B-C-01..09 y S4B-L-01 (`e2e/tests/catalog*.spec.ts`) PASS. Playwright completo 845 PASS (incl. 6 xfail) / 0 FAIL / 13 SKIP / 0 flaky; Vitest 414/9; tsc, lint, build, static-checks 10/10, check-terms-hashes 3/3, S3-S-01/02 OK. Detalle en `INC4B-TEST-REPORT.md`. Limitaciones heredadas sin cambios (TC-86 parcial; W-11/12/13, PN-05 no ejecutados). Rewrite de `vercel.json`: pendiente de QA-02.
+
+
+## P. Inc 4B/6: compra pública (INC6-QA-01, 2026-11-28)
+| ID | Estado | Evidencia |
+|---|---|---|
+| PN-05 | PASS | tx `337a3234…a1cd` SUCCESS, ledger 5971374; transferencia de 150000000 stroops al titular; licencia 4; conciliación exacta (comisión 3229123) |
+| BUG-UI-01 | PASS (validación manual) | El saldo del header (9979.6770777 XLM) coincide con el saldo real de la cuenta A |
+| BUG-UI-02 | PENDIENTE | Falta verificar la recuperación del hash tras recargar `/obra/3` |
