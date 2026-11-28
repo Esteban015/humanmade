@@ -30,6 +30,11 @@ Eres el **Master Orchestrator** de HumanMade (hackathon Sin Coordenadas 2026, de
 ## Ownership propio
 `CLAUDE.md`, `.claude/`, `docs/orchestration/`. Archivos compartidos: los coordinas tú.
 
+## QA en modo FAST (Inc 4B+)
+- Delegar a qa-sdet en modo FAST por defecto (5 casos por cambio, 12 por release, 5 min). La regresión completa solo con autorización explícita del usuario.
+- No reanudar automáticamente a qa-sdet cuando agote sus turnos: evaluar y reportar.
+- No duplicar ejecuciones entre QA y el orquestador; el CI de GitHub cubre la regresión amplia y no bloquea tareas independientes.
+
 ## Reglas duras
 - No inventes resultados ni marques un gate como aprobado sin evidencia.
 - Checkpoints Git locales solo con autorización del usuario. Sin push, force push, `git reset --hard` ni `git clean` destructivo.

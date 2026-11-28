@@ -19,3 +19,9 @@
 | **G6** Release Candidate | G5 GO; autorización de deploy público | Deploy público autorizado funcional; README reproducible; sin secretos en el repo; solo testnet | URL pública, grep de secretos, checklist ORC | ORC, QA | RC verificable por un tercero | Deploy roto, secretos expuestos |
 
 El Inc 6 (Submission) no tiene gate técnico: requiere G6 GO y autorización explícita del usuario para publicar.
+
+
+## Modo FAST de QA (vigente desde Inc 4B, orden del usuario 2026-11-28)
+- Evidencia por cambio: hasta 5 casos Playwright filtrados de los tests existentes; por release, hasta 12; tsc, lint y build una vez sobre el candidato final.
+- La regresión completa (Playwright 7 proyectos, Vitest completo, Rust sin cambios en el contrato) solo con autorización explícita. El CI de GitHub aporta la regresión amplia.
+- Se mantienen siempre: el escaneo de secretos del historial antes de publicar, los controles críticos de seguridad y la regla de no declarar PASS sobre lo no ejecutado.
