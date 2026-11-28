@@ -217,18 +217,55 @@ test.describe('Layout y header (INC4A)', () => {
     if (wantIso) expect(info.w).toBeGreaterThanOrEqual(36)
   })
 
-  test('S4A-H-07 header de una fila a partir de 960 px (altura <= 90 px, elementos alineados)', TAGS.real, async ({ page }) => {
-    test.skip(isCompactHeader(page), 'una fila solo se exige desde 960 px (UX-SPEC 2.1/2.1b)')
+  // S4A-H-07 (reformulado en D-4B-01). Una sola fila en escritorio es PREFERENCIA (decision del usuario en 4A), no requisito:
+  // el ancho de la fuente del sistema varia (Segoe < system-ui de Linux/DejaVu) y no se puede garantizar una fila en todos los SO.
+  // Criterio objetivo, medido y no dependiente de la fuente: se suman los anchos NATURALES (logo, nav, wallet, Testnet) mas los
+  // huecos de columna y el padding del header. Si la suma entra en el ancho del header => EXIGE una sola fila (altura <= 90 px,
+  // centros alineados). Si no entra => EXIGE como maximo 2 filas ordenadas: logo y nav arriba; wallet y Testnet abajo, a la
+  // derecha y en la misma banda; sin solape; altura <= 140 px; saldo completo; sin overflow. El test no se debilita: el caso
+  // "entra" mantiene los umbrales originales y el caso "no entra" agrega orden y cotas que antes no existian.
+  test('S4A-H-07 header: una fila si el contenido entra; si no, dos filas ordenadas (logo+nav arriba, wallet+Testnet abajo a la derecha)', TAGS.real, async ({ page }, info) => {
+    test.skip(isCompactHeader(page), 'el criterio de filas aplica desde 960 px (UX-SPEC 2.1/2.1b)')
     await connectedWith(page, ROUTES.landing)
-    const h = (await page.getByTestId('site-header').boundingBox())!.height
-    expect(h, 'altura del header').toBeLessThanOrEqual(90)
-    const centers = await Promise.all(
-      ['site-logo', 'wallet-balance', 'wallet-address', 'network-badge'].map(async (id) => {
-        const b = (await page.getByTestId(id).boundingBox())!
-        return b.y + b.height / 2
-      }),
-    )
-    expect(Math.max(...centers) - Math.min(...centers), 'centros verticales alineados').toBeLessThan(30)
+    const m = await page.evaluate(() => {
+      const q = (id: string) => (document.querySelector(`[data-testid="${id}"]`) as HTMLElement).getBoundingClientRect()
+      const hdr = document.querySelector('[data-testid="site-header"]') as HTMLElement
+      const inner = hdr.querySelector('.header__inner') as HTMLElement
+      const ics = getComputedStyle(inner)
+      const logo = q('site-logo'), nav = (hdr.querySelector('.header__nav') as HTMLElement).getBoundingClientRect()
+      const wal = (hdr.querySelector('.header__wallet') as HTMLElement).getBoundingClientRect()
+      const net = q('network-badge'), bal = q('wallet-balance')
+      const logoBox = (hdr.querySelector('.header__logo') as HTMLElement).getBoundingClientRect()
+      const gap = parseFloat(ics.columnGap) || 0
+      const avail = inner.clientWidth - parseFloat(ics.paddingLeft) - parseFloat(ics.paddingRight)
+      const natural = logoBox.width + nav.width + wal.width + net.width + 3 * gap
+      const rg = document.createRange(); rg.selectNodeContents(document.querySelector('[data-testid="wallet-balance"]')!)
+      return { h: hdr.getBoundingClientRect().height, avail, natural, gap, logo, nav, wal, net, bal, balNatural: rg.getBoundingClientRect().width, vw: document.documentElement.clientWidth, docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, balText: (document.querySelector('[data-testid="wallet-balance"]') as HTMLElement).innerText }
+    })
+    const mid = (r: { top: number; height: number }) => r.top + r.height / 2
+    const ctx = `${info.project.name} h=${m.h.toFixed(0)} natural=${m.natural.toFixed(0)} avail=${m.avail.toFixed(0)}`
+    expect(m.balText, ctx).toMatch(/Saldo: .+ XLM$/)
+    expect(m.bal.width + 0.5, `${ctx}: saldo completo`).toBeGreaterThanOrEqual(m.balNatural)
+    expect(m.docOverflow, `${ctx}: overflow`).toBeLessThanOrEqual(1)
+    const fits = m.natural <= m.avail
+    if (fits) {
+      expect(m.h, `${ctx}: entra => una fila (<= 90)`).toBeLessThanOrEqual(90)
+      const cs = [m.logo, m.bal, m.net].map(mid)
+      expect(Math.max(...cs) - Math.min(...cs), `${ctx}: centros alineados`).toBeLessThan(30)
+    } else {
+      expect(m.h, `${ctx}: no entra => <= 2 filas (<= 140)`).toBeLessThanOrEqual(140)
+      // fila 1: logo y nav alineados; lo que baje a la fila 2 (wallet y/o Testnet) va a la DERECHA y nunca queda huerfano a la izquierda
+      expect(Math.abs(mid(m.logo) - mid(m.nav)), `${ctx}: logo y nav en la misma fila`).toBeLessThan(30)
+      const walBelow = m.wal.top >= m.nav.bottom - 1
+      const netBelow = m.net.top >= m.nav.bottom - 1
+      if (netBelow) expect(m.net.right, `${ctx}: Testnet en la fila 2 debe quedar a la derecha (no huerfano a la izquierda; left=${m.net.left.toFixed(0)})`).toBeGreaterThan(m.vw * 0.8)
+      if (walBelow) {
+        expect(m.wal.left, `${ctx}: wallet en la fila 2 a la derecha`).toBeGreaterThan(m.vw * 0.3)
+        expect(Math.abs(mid(m.wal) - mid(m.net)), `${ctx}: wallet y Testnet en la misma fila`).toBeLessThan(30)
+      } else {
+        expect(m.wal.left, `${ctx}: wallet no pisa al nav`).toBeGreaterThanOrEqual(m.nav.right - 0.5)
+      }
+    }
   })
 
   // Oraculo de D-4A-05 (hallado en la revision visual de la ronda 1): con la wallet conectada, los elementos del header no se

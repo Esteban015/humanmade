@@ -46,6 +46,7 @@ a { color: var(--forest); }
 .header__logo { grid-area: logo; display: inline-flex; align-items: center; padding: 6px; border-radius: var(--radius-sm); }
 .header__logo picture { display: block; line-height: 0; }
 .header__logo-img { display: block; width: clamp(150px, 38vw, 190px); height: auto; aspect-ratio: 1060 / 320; }
+.header__end { display: contents; } /* <60rem: wallet y Testnet se ubican por areas de la grilla */
 .header__net { grid-area: net; justify-self: end; }
 .header__wallet { grid-area: wallet; }
 .header__nav { grid-area: nav; padding-bottom: var(--space-2); }
@@ -88,14 +89,19 @@ a { color: var(--forest); }
   .header__net { justify-self: start; }
 }
 @media (min-width: 60rem) {
-  .header__inner { min-height: 72px; padding-inline: var(--space-4); column-gap: var(--space-2); grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: 'logo nav wallet net'; }
-  .header__wallet { justify-self: end; min-width: 0; max-width: 100%; }
+  /* Robusto ante la fuente (Segoe/SF/DejaVu): flex con wrap. Si no entra en una fila, wallet y Testnet bajan a una segunda fila alineados a la derecha; nunca se pisan. */
+  .header__inner { display: flex; flex-wrap: wrap; align-items: center; min-height: 72px; padding-inline: var(--space-4); column-gap: var(--space-2); row-gap: var(--space-1); }
+  .header__logo { order: 1; flex: none; }
+  .header__nav { order: 2; }
+  /* wallet + Testnet forman un grupo que nunca se separa: si no entra en la fila 1, baja completo y alineado a la derecha. */
+  .header__end { order: 3; display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: var(--space-2); margin-left: auto; max-width: 100%; min-width: 0; }
+  .header__wallet { flex: 0 1 auto; justify-self: auto; min-width: 0; }
+  .header__net { flex: none; justify-self: auto; }
   .header__wallet .wallet { flex-wrap: nowrap; justify-content: flex-end; }
   .header__wallet .wallet__ctl { flex: none; flex-wrap: nowrap; margin-left: 0; }
   /* El saldo nunca se recorta (D-4A-06): ancho de su contenido, sin ellipsis ni overflow. El espacio se gana en nav/logo/chip. */
   .header__wallet .wallet__bal { flex: none; min-width: max-content; overflow: visible; text-overflow: clip; }
   .header__wallet .chip { white-space: nowrap; max-width: 6rem; }
-  .header__net { justify-self: end; }
   .menu-btn { display: none; }
   .header__nav { display: flex; align-items: center; padding: 0; gap: var(--space-2); min-width: max-content; }
   .header__links { display: flex; gap: 0; }

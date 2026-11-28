@@ -105,10 +105,6 @@ export function Header({ route }: { route: Route }) {
         <Link to={paths.home} className="header__logo" aria-label={t('chrome.logoHome')}>
           <Logo />
         </Link>
-        <span className="netbadge header__net" data-testid="network-badge" title={t('chrome.networkHint')}>
-          <span className="netbadge__dot" aria-hidden="true" />
-          {t('badge.testnet')}
-        </span>
         <button
           ref={menuBtn}
           type="button"
@@ -163,8 +159,14 @@ export function Header({ route }: { route: Route }) {
             </div>
           </div>
         </nav>
-        <div className="header__wallet">
-          <WalletBox />
+        <div className="header__end">
+          <div className="header__wallet">
+            <WalletBox />
+          </div>
+          <span className="netbadge header__net" data-testid="network-badge" title={t('chrome.networkHint')}>
+            <span className="netbadge__dot" aria-hidden="true" />
+            {t('badge.testnet')}
+          </span>
         </div>
       </div>
     </header>
